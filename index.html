@@ -11,41 +11,35 @@
     body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}
     .wrap{max-width:1240px;margin:0 auto;padding:0 14px}
 
-    #toast{position:fixed;bottom:92px;right:22px;z-index:10060;background:#16a34a;color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.3);border:2px solid #bbf7d0;opacity:0;pointer-events:none;transform:translateY(14px);transition:all .22s ease}
+    #toast{position:fixed;bottom:130px;right:18px;z-index:10060;background:#16a34a;color:#fff;font-weight:800;padding:11px 16px;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.3);border:2px solid #bbf7d0;opacity:0;pointer-events:none;transform:translateY(12px);transition:all .2s ease}
     #toast.show{opacity:1;transform:translateY(0)}
 
     #maintOverlay{display:none;position:fixed;inset:0;z-index:10050;background:rgba(7,34,71,.78);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px}
     body.maint-locked:not(.staff) #maintOverlay{display:flex}
     body.maint-locked:not(.staff){overflow:hidden}
-    .maint-card{width:100%;max-width:520px;background:#fff;border-radius:18px;padding:28px 24px;text-align:center;border:3px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.38);display:grid;gap:14px}
-    .maint-icon{width:68px;height:68px;margin:0 auto;border-radius:50%;background:#eff6ff;border:2px solid var(--navy2);display:grid;place-items:center;font-size:2rem}
-    .maint-card h2{margin:0;color:var(--navy);font-size:1.45rem}
-    .maint-card p{margin:0;color:#334155;line-height:1.65;font-weight:600}
-    .maint-pill{display:inline-block;margin:0 auto;background:#fef9c3;color:#854d0e;border:1px solid #fde047;padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:800}
+    .maint-card{width:100%;max-width:520px;background:#fff;border-radius:18px;padding:26px 22px;text-align:center;border:3px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.38);display:grid;gap:12px}
 
-    .float-fab{position:fixed;right:18px;bottom:18px;z-index:9980;display:flex;gap:10px;align-items:center}
-    body.maint-locked:not(.staff) .float-fab{display:none}
-    .fab-btn{width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-weight:900;border:3px solid #fff;box-shadow:0 10px 24px rgba(15,23,42,.32);cursor:pointer}
-    .fab-btn.call{background:#0284c7}
-    .fab-btn.wa{background:#16a34a}
+    /* Stacked vertical pill buttons for Call & WhatsApp */
+    .float-stack{position:fixed;right:14px;bottom:16px;z-index:9980;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+    body.maint-locked:not(.staff) .float-stack{display:none}
+    .pill-btn{min-width:136px;height:46px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;font-weight:900;font-size:.9rem;border:2.5px solid #fff;box-shadow:0 10px 24px rgba(15,23,42,.3);cursor:pointer}
+    .pill-btn.call{background:#0284c7}
+    .pill-btn.wa{background:#16a34a}
+    .pill-edit{display:none;background:#0f172a;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:3px 9px;font-size:.72rem;font-weight:800;cursor:pointer}
+    body.staff .pill-edit{display:inline-block}
 
     .top{background:var(--navy);color:#fff;font-size:.85rem;padding:6px 0}
     .top .wrap,.hdr,.ftr-bot .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-    .auth-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
     .auth-links button.gold-pill{background:var(--gold);color:var(--navy);border:none;font-weight:800;cursor:pointer;border-radius:999px;padding:4px 12px}
 
     header{position:sticky;top:0;z-index:500;background:#fff;border-bottom:3px solid var(--navy);padding:9px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
     body.staff header{top:46px}
     .brand{display:flex;align-items:center;gap:10px}
-    .bname{font-size:1.55rem;font-weight:900;color:var(--navy);line-height:1.05}
+    .bname{font-size:1.5rem;font-weight:900;color:var(--navy);line-height:1.05}
     .bname span{color:var(--red)}
     nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
     .nav-item a{text-decoration:none;color:var(--text);font-weight:700;font-size:.9rem;padding:7px 12px;border-radius:8px}
     .nav-item a.on{background:var(--navy);color:#fff}
-
-    .dual-edit{display:none;gap:4px;align-items:center}
-    body.staff .dual-edit{display:flex}
-    .eb{background:#0f172a;color:#fff;border:1px solid var(--gold);border-radius:5px;padding:3px 7px;font-size:.72rem;cursor:pointer;font-weight:800}
 
     .shape-card{border-radius:12px}
     .shape-square{border-radius:4px}
@@ -54,16 +48,15 @@
     .shape-heart{clip-path:polygon(50% 88%,14% 52%,14% 26%,32% 14%,50% 28%,68% 14%,86% 26%,86% 52%)}
 
     .hero{position:relative;background:linear-gradient(90deg,#072247,#0d3b75 58%,#1d5ba8);background-size:cover;background-position:center;color:#fff;border-bottom:4px solid var(--gold);overflow:hidden}
-    .hero-inner{min-height:335px;padding:24px 50px;display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:center}
+    .hero-inner{min-height:335px;padding:24px 50px;display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:center;transition:opacity .45s ease,transform .45s ease}
+    .hero-inner.swiping{opacity:.35;transform:translateX(-14px)}
     .hero h1{margin:0;font-size:clamp(1.6rem,3.1vw,2.5rem);line-height:1.15}
     .ribbon{display:inline-block;margin:10px 0;background:var(--gold);color:var(--navy);font-weight:900;padding:5px 16px;border-radius:6px;transform:skewX(-8deg)}
     .checks{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:6px 14px;font-weight:800}
 
     .cta-box{position:relative;background:var(--gold);color:var(--navy);border-radius:14px;padding:16px;text-align:center;font-weight:900;border:3px solid #fff;cursor:pointer;overflow:hidden;display:grid;gap:6px;place-items:center;min-height:215px}
-    .cta-box.full-cover{padding:0}
     .cta-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
-    .cta-content{position:relative;z-index:2;display:grid;gap:6px;place-items:center;width:100%;height:100%;padding:14px}
-    .cta-box.full-cover .cta-content.has-overlay{background:linear-gradient(180deg,rgba(15,23,42,.22),rgba(15,23,42,.62));text-shadow:0 2px 8px rgba(0,0,0,.6)}
+    .cta-content{position:relative;z-index:2;display:grid;gap:6px;place-items:center;width:100%;height:100%;padding:14px;background:linear-gradient(180deg,rgba(15,23,42,.18),rgba(15,23,42,.55));color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.65)}
 
     .hero-tools{display:none;gap:6px;flex-wrap:wrap;margin-top:12px}
     body.staff .hero-tools{display:flex}
@@ -79,16 +72,15 @@
     .grid2{display:grid;grid-template-columns:2.15fr 1.05fr;gap:14px;margin:14px auto;align-items:stretch}
     .panel{background:#fff;border:2px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
     .phdr{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:10px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-    .courses{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
+    .courses{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 
     .ccard{border:1.5px solid #cbd5e1;padding:12px;text-align:center;background:#f8fafc;display:grid;gap:6px;justify-items:center;align-content:start;position:relative;min-height:225px}
     .logo-hit{width:88px;height:88px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px solid var(--gold);background:#fff;cursor:pointer;flex-shrink:0}
     .btn-enroll{background:var(--navy);color:#fff;border:none;padding:7px 15px;border-radius:999px;font-weight:800;font-size:.85rem;cursor:pointer;text-decoration:none;display:inline-block}
 
     .nlist{list-style:none;margin:0;padding:12px;display:grid;gap:10px;flex:1}
-    .nlist li{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:6px;min-height:66px}
+    .nlist li{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:6px}
     .nlist li.top-notice{border:2px solid var(--red);background:#fff5f5;padding:13px}
-    .n-top{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.9rem}
     .badge{background:var(--red);color:#fff;font-size:.72rem;padding:2px 7px;border-radius:4px;font-weight:900}
 
     .bot3{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;margin:14px auto 16px}
@@ -110,7 +102,6 @@
     body.staff .cbox{cursor:grab;outline:2px dashed var(--gold)}
     .cbox.round-box{width:140px;height:140px;border-radius:50%}
     .cbox.banner-box{width:100%;min-height:105px;border-radius:12px}
-    .cbox img{max-width:100%;max-height:85px;object-fit:contain}
 
     footer{background:var(--navy);color:#fff;padding-top:20px}
     .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding-bottom:16px}
@@ -124,20 +115,18 @@
     .b.del{background:#dc2626}
     .b.active-toggle{background:#0284c7;border-color:#bae6fd}
 
-    #toolDrawer{display:none;background:#1e293b;color:#fff;padding:10px 14px;border-bottom:2px solid var(--gold);gap:8px;flex-wrap:wrap;align-items:center}
-    #toolDrawer.open{display:flex}
+    .edit-strip{display:none;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:4px}
+    body.staff .edit-strip{display:flex}
 
-    #ctxMenu{display:none;position:fixed;z-index:10002;background:#0f172a;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:6px;min-width:210px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+    #ctxMenu{display:none;position:fixed;z-index:10002;background:#0f172a;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:6px;min-width:215px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
     #ctxMenu button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:none;padding:7px 10px;border-radius:6px;font-weight:700;cursor:pointer;font-size:.84rem}
     #ctxMenu button:hover{background:#1e293b}
 
     .modal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px}
     .modal.open{display:flex}
-    .mcard{background:#fff;color:var(--text);width:100%;max-width:520px;border-radius:14px;padding:20px;display:grid;gap:12px;border:2px solid var(--navy);max-height:90vh;overflow:auto}
+    .mcard{background:#fff;color:var(--text);width:100%;max-width:540px;border-radius:14px;padding:20px;display:grid;gap:12px;border:2px solid var(--navy);max-height:90vh;overflow:auto}
     .row{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:.85rem;font-weight:700}
     .prev{position:relative;height:190px;background:#0f172a;border:2px dashed var(--navy2);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .batch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-    .batch-box{border:1.5px solid var(--navy2);border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:6px}
     @media(max-width:900px){.hero-inner,.grid2,.bot3{grid-template-columns:1fr}.hero-inner{padding:20px 42px}}
   </style>
 </head>
@@ -146,8 +135,7 @@
 
   <div id="maintOverlay">
     <div class="maint-card">
-      <div class="maint-icon">🛠️</div>
-      <div class="maint-pill">Staff Mode Active</div>
+      <div style="font-size:2rem">🛠️</div>
       <h2>এখন ওয়েবসাইটে কাজ চলছে</h2>
       <p id="maintMessage">আমাদের টিম এখন আপডেটের কাজ করছে। কাজ শেষ হলে অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করো।</p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
@@ -157,34 +145,33 @@
     </div>
   </div>
 
-  <div class="float-fab">
-    <button type="button" class="fab-btn call" title="Call" onclick="triggerCall()">📞</button>
-    <a id="fabWaLink" class="fab-btn wa" title="WhatsApp" href="#" target="_blank" rel="noopener">💬</a>
+  <!-- Vertical stacked Call & WhatsApp pill buttons -->
+  <div class="float-stack">
+    <button type="button" class="pill-edit" onclick="editContactSetup()">✎ Edit Call / WA</button>
+    <button type="button" class="pill-btn call" onclick="triggerCall()">📞 Call Now</button>
+    <a id="fabWaLink" class="pill-btn wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
   </div>
 
   <div id="bar">
     <strong>ADMIN:</strong>
     <button type="button" class="b active-toggle" id="maintBtn" onclick="toggleMaintenance()">Maint Lock: ON</button>
-    <button type="button" class="b gold" onclick="toggleTools()">Tools</button>
-    <button type="button" class="b gold" onclick="addSuccessStudent()">+ Success Student</button>
+    <button type="button" class="b active-toggle" id="autoSwipeBtn" onclick="toggleAutoSwipe()">Auto Swipe: ON</button>
+    <button type="button" class="b gold" onclick="editSwipeSpeed()">Swipe Sec</button>
+    <button type="button" class="b gold" onclick="addCustomBox('round')">+ Circle</button>
+    <button type="button" class="b gold" onclick="addCustomBox('square')">+ Box</button>
+    <button type="button" class="b gold" onclick="addCustomBox('banner')">+ Banner</button>
+    <button type="button" class="b gold" onclick="addSuccessStudent()">+ Student</button>
     <button type="button" class="b gold" onclick="addCourse()">+ Course</button>
     <button type="button" class="b gold" onclick="addNotice()">+ Notice</button>
-    <button type="button" class="b" onclick="editContactSetup()">Contact / WA</button>
-    <button type="button" class="b" onclick="resetCustomPos()">Reset Boxes</button>
+    <button type="button" class="b" onclick="editContactSetup()">Call / WA</button>
     <button type="button" class="b ok" onclick="saveState()">Save</button>
-    <button type="button" class="b gold" onclick="saveAndExitStaff()">Save &amp; Exit Staff</button>
-  </div>
-
-  <div id="toolDrawer">
-    <strong>Custom Boxes:</strong>
-    <button type="button" class="b gold" onclick="addCustomBox('round')">+ Circle Box</button>
-    <button type="button" class="b gold" onclick="addCustomBox('square')">+ Square Box</button>
-    <button type="button" class="b gold" onclick="addCustomBox('banner')">+ Banner Box</button>
+    <button type="button" class="b gold" onclick="saveAndExitStaff()">Save &amp; Exit</button>
   </div>
 
   <div id="ctxMenu">
-    <button type="button" onclick="ctxAction('img')">Change Image / Crop</button>
+    <button type="button" onclick="ctxAction('img')">Image / Pan / Zoom</button>
     <button type="button" onclick="ctxAction('color')">Color Picker</button>
+    <button type="button" onclick="ctxAction('size')">Size / Scale</button>
     <button type="button" onclick="ctxAction('shape-round')">Circle Shape</button>
     <button type="button" onclick="ctxAction('shape-square')">Square Shape</button>
     <button type="button" onclick="ctxAction('shape-star')">Star Shape</button>
@@ -193,21 +180,14 @@
     <button type="button" onclick="ctxAction('del')" style="color:#fca5a5">Delete</button>
   </div>
 
-  <!-- Staff User ID & Password Login Modal (No PIN hint) -->
   <div class="modal" id="staffLoginModal">
     <div class="mcard">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <strong>Staff Login</strong>
         <button type="button" class="b del" onclick="closeModal('staffLoginModal')">✕</button>
       </div>
-      <div class="row">
-        <span>User ID</span>
-        <input type="text" id="staffIdInp" autocomplete="username" placeholder="Enter User ID" style="padding:10px;border:1.5px solid var(--navy);border-radius:8px" onkeydown="if(event.key==='Enter')verifyStaffLogin()">
-      </div>
-      <div class="row">
-        <span>Password</span>
-        <input type="password" id="staffPassInp" autocomplete="current-password" placeholder="Enter Password" style="padding:10px;border:1.5px solid var(--navy);border-radius:8px" onkeydown="if(event.key==='Enter')verifyStaffLogin()">
-      </div>
+      <div class="row"><span>User ID</span><input type="text" id="staffIdInp" autocomplete="username" placeholder="Enter User ID" style="padding:10px;border:1.5px solid var(--navy);border-radius:8px" onkeydown="if(event.key==='Enter')verifyStaffLogin()"></div>
+      <div class="row"><span>Password</span><input type="password" id="staffPassInp" autocomplete="current-password" placeholder="Enter Password" style="padding:10px;border:1.5px solid var(--navy);border-radius:8px" onkeydown="if(event.key==='Enter')verifyStaffLogin()"></div>
       <div id="staffLoginMsg" style="color:#dc2626;font-weight:700;display:none">User ID বা Password সঠিক নয়।</div>
       <div style="display:flex;gap:8px;justify-content:flex-end">
         <button type="button" class="b" onclick="closeModal('staffLoginModal')">Cancel</button>
@@ -222,8 +202,8 @@
         <strong>Color Picker</strong>
         <button type="button" class="b del" onclick="closeModal('colorModal')">✕</button>
       </div>
-      <div class="row"><span>Pick Color</span><input type="color" id="colorWheel" value="#0a2d5c" style="width:72px;height:44px;cursor:pointer" oninput="colorText.value=this.value"></div>
-      <div class="row"><span>Hex / Name</span><input type="text" id="colorText" value="#0a2d5c" style="padding:8px" oninput="syncWheelFromText()"></div>
+      <div class="row"><span>Pick Color</span><input type="color" id="colorWheel" value="#0a2d5c" style="width:72px;height:44px" oninput="colorText.value=this.value"></div>
+      <div class="row"><span>Hex / Name</span><input type="text" id="colorText" value="#0a2d5c" style="padding:8px"></div>
       <div style="display:flex;gap:8px;justify-content:flex-end">
         <button type="button" class="b" onclick="applyColor('')">Reset</button>
         <button type="button" class="b ok" onclick="applyColor(colorText.value.trim())">Apply</button>
@@ -234,12 +214,14 @@
   <div class="modal" id="mediaModal">
     <div class="mcard">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong id="mediaTitle">Image Upload (Auto Compressed)</strong>
+        <strong>Image Edit (Pan / Zoom / Shape)</strong>
         <button type="button" class="b del" onclick="closeModal('mediaModal')">✕</button>
       </div>
       <div class="prev" id="mPrev"></div>
       <div class="row"><span>Upload Image</span><input type="file" accept="image/*" onchange="onCompressedFile(event)"></div>
-      <div class="row"><span>Zoom</span><input type="range" id="mScale" min="0.6" max="2" step="0.05" value="1" oninput="syncPrev()"></div>
+      <div class="row"><span>Zoom</span><input type="range" id="mScale" min="0.5" max="2.4" step="0.05" value="1" oninput="syncPrev()"></div>
+      <div class="row"><span>Move Left/Right</span><input type="range" id="mPanX" min="-120" max="120" step="2" value="0" oninput="syncPrev()"></div>
+      <div class="row"><span>Move Up/Down</span><input type="range" id="mPanY" min="-120" max="120" step="2" value="0" oninput="syncPrev()"></div>
       <div class="row"><span>Shape</span>
         <select id="mShape" onchange="syncPrev()">
           <option value="card">Rounded Card</option>
@@ -256,25 +238,10 @@
     </div>
   </div>
 
-  <div class="modal" id="enrollModal">
-    <div class="mcard">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong id="enrollTitle">Batches</strong>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="b gold staff-only" onclick="addBatchBox()">+ Add Batch</button>
-          <button type="button" class="b del" onclick="closeModal('enrollModal')">✕</button>
-        </div>
-      </div>
-      <div class="batch-grid" id="enrollGrid"></div>
-    </div>
-  </div>
-
   <div class="top">
     <div class="wrap">
       <div>Dream Big... Prepare Well... Get Success...</div>
-      <div class="auth-links">
-        <button type="button" class="gold-pill" onclick="openStaffLogin()">Staff Login</button>
-      </div>
+      <div class="auth-links"><button type="button" class="gold-pill" onclick="openStaffLogin()">Staff Login</button></div>
     </div>
   </div>
 
@@ -294,14 +261,15 @@
   <section class="hero" id="heroBanner" oncontextmenu="openCtx(event,'hero')">
     <button type="button" class="arr l" onclick="cycleSlide(-1)">‹</button>
     <button type="button" class="arr r" onclick="cycleSlide(1)">›</button>
-    <div class="wrap hero-inner">
+    <div class="wrap hero-inner" id="heroInner">
       <div>
         <h1 id="heroTitle"></h1>
         <div class="ribbon" id="heroRibbon"></div>
         <div class="checks" id="heroChecks"></div>
         <div class="hero-tools">
-          <button type="button" class="b gold" onclick="editSlideText()">Edit Slide Text</button>
+          <button type="button" class="b gold" onclick="editSlideText()">Edit Text</button>
           <button type="button" class="b" onclick="openMedia('hero')">Banner BG</button>
+          <button type="button" class="b" onclick="openColor('hero')">Banner Color</button>
           <button type="button" class="b" onclick="openMedia('cta')">CTA Image</button>
         </div>
       </div>
@@ -333,17 +301,14 @@
   </div>
 
   <section class="wrap panel" id="successSec">
-    <div class="phdr">
-      <span>🏆 Our Success Students &amp; Reviews</span>
-      <button type="button" class="b gold staff-only" onclick="addSuccessStudent()">+ Add Student</button>
-    </div>
+    <div class="phdr"><span>🏆 Our Success Students &amp; Reviews</span></div>
     <div class="success-grid" id="successGrid"></div>
   </section>
 
   <section class="wrap" id="customZone">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <strong style="color:var(--navy)">Custom Boxes (Drag inside canvas)</strong>
-      <small style="color:#475569">Right-click for image, color, shape, delete</small>
+      <strong style="color:var(--navy)">Custom Boxes (Drag / Edit / Resize)</strong>
+      <small style="color:#475569">Right-click for full options</small>
     </div>
     <div class="custom-canvas" id="customCanvas"></div>
   </section>
@@ -364,48 +329,48 @@
   <script>
     const STAFF_ID = "B46729334";
     const STAFF_PASS = "5550";
-    const KEY = "YSA_PORTAL_V15";
+    const KEY = "YSA_PORTAL_V16";
 
     const DEF = {
       maintenanceMode:false,
       maintenanceMessage:"আমাদের টিম এখন আপডেটের কাজ করছে। কাজ শেষ হলে অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করো।",
-      contactPhone:"", contactWA:"#", contactText:"yuvasuccessacademy@gmail.com | West Bengal",
-      logo:{img:"",scale:1,shape:"round",color:"#ffffff"},
+      autoSwipe:true,
+      swipeSec:4,
+      contactPhone:"",
+      contactWA:"https://wa.me/",
+      contactText:"yuvasuccessacademy@gmail.com | West Bengal",
+      logo:{img:"",scale:1,panX:0,panY:0,shape:"round",color:"#ffffff"},
       slideIdx:0,
       slides:[
-        {bgColor:"#072247",bgImg:"",main:"Prepare for Government Jobs",brand:"Yuva Success Academy",ribbon:"Crack Your Dream Exam!",checks:["WBPSC","SSC","GD","Rail","PSC Clerkship","Other Govt. Exams"],cta:{img:"",scale:1,shape:"card",bg:"#f5b700",title:"Join Our Academy",sub:"Build a Better Future",fullCover:true}},
-        {bgColor:"#111827",bgImg:"",main:"WBP & KP Special Batch",brand:"Yuva Success Academy",ribbon:"Live + Recorded Classes",checks:["WBP Constable","KP SI","Mock Tests","Daily GK"],cta:{img:"",scale:1,shape:"card",bg:"#eab308",title:"Enroll Today",sub:"Limited Seats",fullCover:true}}
+        {bgColor:"#072247",bgImg:"",main:"Prepare for Government Jobs",brand:"Yuva Success Academy",ribbon:"Crack Your Dream Exam!",checks:["WBPSC","SSC","GD","Rail","PSC Clerkship","Other Govt. Exams"],cta:{img:"",scale:1,panX:0,panY:0,shape:"card",bg:"#f5b700",title:"Join Our Academy",sub:"Build a Better Future"}},
+        {bgColor:"#0d3b75",bgImg:"",main:"WBP & KP Special Batch",brand:"Yuva Success Academy",ribbon:"Live + Recorded Classes",checks:["WBP Constable","KP SI","Mock Tests","Daily GK"],cta:{img:"",scale:1,panX:0,panY:0,shape:"card",bg:"#eab308",title:"Enroll Today",sub:"Limited Seats"}}
       ],
       nav:[{label:"Home",link:"top"},{label:"Courses",link:"coursesSec"},{label:"Success Stories",link:"successSec"},{label:"Notice",link:"noticeSec"}],
       strips:["Live Classes & Recorded Videos","Study Material (Free PDF)","Mock Test & Quiz","Expert Guidance & Strategy","Active Community"],
       courses:[
-        {title:"WBPSC",sub:"Prelims + Mains",img:"",scale:1,shape:"card",color:"",batches:[]},
-        {title:"SSC",sub:"Complete Preparation",img:"",scale:1,shape:"card",color:"",batches:[]},
-        {title:"Railway",sub:"NTPC / Group D",img:"",scale:1,shape:"card",color:"",batches:[]},
-        {title:"PSC Clerkship",sub:"Special Batch",img:"",scale:1,shape:"card",color:"",batches:[]}
+        {title:"WBPSC",sub:"Prelims + Mains",img:"",scale:1,panX:0,panY:0,size:1,shape:"card",color:""},
+        {title:"SSC",sub:"Complete Preparation",img:"",scale:1,panX:0,panY:0,size:1,shape:"card",color:""},
+        {title:"Railway",sub:"NTPC / Group D",img:"",scale:1,panX:0,panY:0,size:1,shape:"card",color:""},
+        {title:"PSC Clerkship",sub:"Special Batch",img:"",scale:1,panX:0,panY:0,size:1,shape:"card",color:""}
       ],
       notices:[
         {text:"WBP Constable Form Fill Up Notice",top:true,color:""},
         {text:"PSC Clerkship Exam Date Soon",top:false,color:""},
         {text:"Railway NTPC New Vacancy Notification",top:false,color:""}
       ],
-      features:[
-        "Expert Faculty & Quality Content",
-        "Easy Learning with Simple Tricks",
-        "Regular Mock Test",
-        "Exam Oriented Study Plan"
-      ],
-      live:{title:"Live Classes",text:"Join Our Live Class!",btnText:"Join Live",img:"",color:"#082752",overlay:65},
-      yt:{title:"Subscribe Our YouTube Channel",sub:"Get Free Classes, Tips & Tricks",btnText:"Subscribe Now →",url:"#",img:"",color:"#b91c1c",overlay:65},
+      features:["Expert Faculty & Quality Content","Easy Learning with Simple Tricks","Regular Mock Test","Exam Oriented Study Plan"],
+      live:{title:"Live Classes",text:"Join Our Live Class!",btnText:"Join Live",img:"",color:"#082752"},
+      yt:{title:"Subscribe Our YouTube Channel",sub:"Get Free Classes, Tips & Tricks",btnText:"Subscribe Now →",url:"#",img:"",color:"#b91c1c"},
       successStudents:[
-        {name:"অরিজিৎ মণ্ডল",exam:"WBP Constable",rank:"Selected 2026",review:"এখানকার প্র্যাকটিস সেট আর গাইডেন্স আমাকে খুব সাহায্য করেছে।",img:""},
-        {name:"সুমিতা দাস",exam:"SSC MTS",rank:"All India Rank Qualified",review:"সহজ ভাষায় ক্লাস ও নিয়মিত মক টেস্টের জন্যই সাফল্য এসেছে।",img:""}
+        {name:"অরিজিৎ মণ্ডল",exam:"WBP Constable",rank:"Selected 2026",review:"এখানকার প্র্যাকটিস সেট আর গাইডেন্স আমাকে খুব সাহায্য করেছে।",img:"",scale:1,panX:0,panY:0},
+        {name:"সুমিতা দাস",exam:"SSC MTS",rank:"All India Rank Qualified",review:"সহজ ভাষায় ক্লাস ও নিয়মিত মক টেস্টের জন্যই সাফল্য এসেছে।",img:"",scale:1,panX:0,panY:0}
       ],
       customBoxes:[]
     };
 
     let state = loadState();
-    let ctxTarget = null, mediaTarget = null, draftImg = "", draftScale = 1, draftShape = "card", enrollIdx = null, toastTimer = null;
+    let ctxTarget = null, mediaTarget = null, colorTarget = null;
+    let draftImg = "", draftScale = 1, draftPanX = 0, draftPanY = 0, draftShape = "card", toastTimer = null;
     const ch = ("BroadcastChannel" in window) ? new BroadcastChannel("ysa_maint_sync") : null;
 
     function loadState(){
@@ -416,52 +381,43 @@
       }catch{ return JSON.parse(JSON.stringify(DEF)); }
     }
     function isStaff(){ return document.body.classList.contains("staff"); }
-    function notify(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove("show"),2400); }
+    function notify(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove("show"),2200); }
     function closeModal(id){ document.getElementById(id).classList.remove("open"); }
 
     function openStaffLogin(){
-      staffLoginMsg.style.display="none";
-      staffIdInp.value="";
-      staffPassInp.value="";
-      staffLoginModal.classList.add("open");
-      setTimeout(()=>staffIdInp.focus(), 50);
+      staffLoginMsg.style.display="none"; staffIdInp.value=""; staffPassInp.value="";
+      staffLoginModal.classList.add("open"); setTimeout(()=>staffIdInp.focus(),50);
     }
     function verifyStaffLogin(){
-      const uid = staffIdInp.value.trim();
-      const pw = staffPassInp.value.trim();
-      if(uid === STAFF_ID && pw === STAFF_PASS){
-        closeModal("staffLoginModal");
-        setStaff(true);
-        notify("Staff Mode Unlocked");
-      }else{
-        staffLoginMsg.style.display="block";
-      }
+      if(staffIdInp.value.trim()===STAFF_ID && staffPassInp.value.trim()===STAFF_PASS){
+        closeModal("staffLoginModal"); setStaff(true); notify("Staff Mode Unlocked");
+      }else staffLoginMsg.style.display="block";
     }
-
     function setStaff(on){
       document.body.classList.toggle("staff",!!on);
       if(on){ state.maintenanceMode=true; persist(true); }
-      else{ toolDrawer.classList.remove("open"); }
       ctxMenu.style.display="none"; render();
     }
-    function toggleTools(){ toolDrawer.classList.toggle("open"); }
-    function toggleMaintenance(){ state.maintenanceMode=!state.maintenanceMode; persist(true); render(); notify(state.maintenanceMode?"Maint Lock ON":"Maint Lock OFF"); }
+    function toggleMaintenance(){ state.maintenanceMode=!state.maintenanceMode; persist(true); render(); }
+    function toggleAutoSwipe(){ state.autoSwipe=!state.autoSwipe; persist(true); render(); notify(state.autoSwipe?"Auto Swipe ON":"Auto Swipe OFF"); }
+    function editSwipeSpeed(){
+      const v = parseFloat(prompt("Auto swipe interval in seconds (e.g. 2, 3, 4):", state.swipeSec||4));
+      if(!isNaN(v) && v>=0.5){ state.swipeSec=v; persist(true); render(); }
+    }
+
     function persist(silent=false){
       try{
         localStorage.setItem(KEY, JSON.stringify(state));
-        if(ch) ch.postMessage({type:"MAINT", mode:!!state.maintenanceMode, msg:state.maintenanceMessage});
-        if(!silent) notify("Saved successfully!");
+        if(ch) ch.postMessage({type:"MAINT",mode:!!state.maintenanceMode,msg:state.maintenanceMessage});
+        if(!silent) notify("Saved!");
         return true;
-      }catch{
-        notify("Storage full! Try smaller images.");
-        return false;
-      }
+      }catch{ notify("Storage full! Smaller image use karo."); return false; }
     }
     function saveState(){ persist(false); }
-    function saveAndExitStaff(){ state.maintenanceMode=false; persist(true); setStaff(false); notify("Saved & exited Staff Mode"); }
+    function saveAndExitStaff(){ state.maintenanceMode=false; persist(true); setStaff(false); notify("Saved & exited"); }
 
     if(ch){
-      ch.onmessage = (e)=>{
+      ch.onmessage=(e)=>{
         if(e.data && e.data.type==="MAINT" && !isStaff()){
           state.maintenanceMode=!!e.data.mode;
           if(e.data.msg) state.maintenanceMessage=e.data.msg;
@@ -470,270 +426,257 @@
       };
     }
 
-    function compressImage(file, maxW=900, quality=0.72, cb){
-      const reader = new FileReader();
-      reader.onload = ()=>{
+    function compressImage(file, maxW=860, quality=0.72, cb){
+      const r = new FileReader();
+      r.onload=()=>{
         const img = new Image();
-        img.onload = ()=>{
-          const ratio = Math.min(1, maxW / img.width);
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.max(1, Math.round(img.width * ratio));
-          canvas.height = Math.max(1, Math.round(img.height * ratio));
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          cb(canvas.toDataURL("image/jpeg", quality));
+        img.onload=()=>{
+          const ratio = Math.min(1, maxW/img.width);
+          const c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.width*ratio));
+          c.height = Math.max(1, Math.round(img.height*ratio));
+          c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+          cb(c.toDataURL("image/jpeg", quality));
         };
-        img.src = reader.result;
+        img.src = r.result;
       };
-      reader.readAsDataURL(file);
+      r.readAsDataURL(file);
     }
 
-    function cycleSlide(d){ state.slideIdx=(state.slideIdx+d+state.slides.length)%state.slides.length; renderHero(); }
+    function cycleSlide(d){
+      heroInner.classList.add("swiping");
+      setTimeout(()=>{
+        state.slideIdx=(state.slideIdx+d+state.slides.length)%state.slides.length;
+        renderHero();
+        heroInner.classList.remove("swiping");
+      }, 220);
+    }
+    setInterval(()=>{
+      if(state.autoSwipe && !isStaff() && state.slides.length>1) cycleSlide(1);
+    }, Math.max(1500, (state.swipeSec||4)*1000));
+
     function editSlideText(){
-      const s = state.slides[state.slideIdx];
-      s.main = prompt("Headline:", s.main) ?? s.main;
-      s.ribbon = prompt("Ribbon:", s.ribbon) ?? s.ribbon;
-      s.cta.title = prompt("CTA Title:", s.cta.title) ?? s.cta.title;
-      s.cta.sub = prompt("CTA Subtitle:", s.cta.sub) ?? s.cta.sub;
+      const s=state.slides[state.slideIdx];
+      s.main=prompt("Headline:",s.main)??s.main;
+      s.ribbon=prompt("Ribbon:",s.ribbon)??s.ribbon;
+      s.cta.title=prompt("CTA Title:",s.cta.title)??s.cta.title;
+      s.cta.sub=prompt("CTA Subtitle:",s.cta.sub)??s.cta.sub;
       renderHero(); persist(true);
     }
 
-    document.addEventListener("click", ()=>ctxMenu.style.display="none");
-    function openCtx(e, target){
+    document.addEventListener("click",()=>ctxMenu.style.display="none");
+    function openCtx(e,target){
       if(!isStaff()) return;
       e.preventDefault(); e.stopPropagation();
-      ctxTarget = target;
-      ctxMenu.style.left = Math.min(e.clientX, window.innerWidth-220)+"px";
-      ctxMenu.style.top = Math.min(e.clientY, window.innerHeight-260)+"px";
-      ctxMenu.style.display = "block";
+      ctxTarget=target;
+      ctxMenu.style.left=Math.min(e.clientX,window.innerWidth-225)+"px";
+      ctxMenu.style.top=Math.min(e.clientY,window.innerHeight-290)+"px";
+      ctxMenu.style.display="block";
     }
-
     function ctxAction(act){
-      const t = ctxTarget; ctxMenu.style.display="none"; if(!t) return;
+      const t=ctxTarget; ctxMenu.style.display="none"; if(!t) return;
       if(act==="img"){ openMedia(t); return; }
       if(act==="color"){ openColor(t); return; }
-      const sh = act.startsWith("shape-") ? act.replace("shape-","") : null;
+      if(act==="size"){
+        if(t.startsWith("course:")){ const c=state.courses[t.split(":")[1]]; const v=parseFloat(prompt("Card size (0.8 to 1.4):",c.size||1)); if(!isNaN(v)) c.size=Math.min(1.4,Math.max(0.8,v)); }
+        else if(t.startsWith("custom:")){ const b=state.customBoxes[t.split(":")[1]]; const v=parseFloat(prompt("Box scale (0.7 to 1.6):",b.scale||1)); if(!isNaN(v)) b.scale=Math.min(1.6,Math.max(0.7,v)); }
+        render(); persist(true); return;
+      }
+      const sh=act.startsWith("shape-")?act.replace("shape-",""):null;
       if(t==="hero"){ if(act==="reset"||act==="del") state.slides[state.slideIdx].bgImg=""; }
-      else if(t==="cta"){ const c=state.slides[state.slideIdx].cta; if(sh)c.shape=sh; if(act==="reset"){c.img="";c.shape="card";} }
-      else if(t==="logo"){ if(sh)state.logo.shape=sh; if(act==="reset"){state.logo.img="";state.logo.shape="round";} }
-      else if(t==="live"){ if(act==="reset"||act==="del") state.live.img=""; }
-      else if(t==="yt"){ if(act==="reset"||act==="del") state.yt.img=""; }
-      else if(t.startsWith("course:")){ const c=state.courses[t.split(":")[1]]; if(sh)c.shape=sh; if(act==="reset"){c.img="";c.color="";c.shape="card";} if(act==="del")state.courses.splice(t.split(":")[1],1); }
+      else if(t==="cta"){ const c=state.slides[state.slideIdx].cta; if(sh)c.shape=sh; if(act==="reset"){c.img="";c.shape="card";c.panX=0;c.panY=0;c.scale=1;} }
+      else if(t==="logo"){ if(sh)state.logo.shape=sh; if(act==="reset"){state.logo.img="";state.logo.shape="round";state.logo.panX=0;state.logo.panY=0;state.logo.scale=1;} }
+      else if(t.startsWith("course:")){ const c=state.courses[t.split(":")[1]]; if(sh)c.shape=sh; if(act==="reset"){c.img="";c.color="";c.shape="card";c.size=1;} if(act==="del")state.courses.splice(t.split(":")[1],1); }
       else if(t.startsWith("notice:")){ const i=t.split(":")[1]; if(act==="del")state.notices.splice(i,1); if(act==="reset")state.notices[i].color=""; }
-      else if(t.startsWith("custom:")){ const i=t.split(":")[1]; if(sh)state.customBoxes[i].shape=sh; if(act==="del")state.customBoxes.splice(i,1); if(act==="reset"){state.customBoxes[i].x=0;state.customBoxes[i].y=0;state.customBoxes[i].color="";} }
+      else if(t.startsWith("custom:")){ const i=t.split(":")[1]; if(sh)state.customBoxes[i].shape=sh; if(act==="del")state.customBoxes.splice(i,1); if(act==="reset"){state.customBoxes[i].x=0;state.customBoxes[i].y=0;state.customBoxes[i].color="";state.customBoxes[i].scale=1;} }
       render(); persist(true);
     }
 
-    let colorTarget=null;
     function openColor(target){
       colorTarget=target;
       let cur="#0a2d5c";
       if(target==="hero") cur=state.slides[state.slideIdx].bgColor||"#072247";
       else if(target==="cta") cur=state.slides[state.slideIdx].cta.bg||"#f5b700";
-      else if(target==="live") cur=state.live.color||"#082752";
-      else if(target==="yt") cur=state.yt.color||"#b91c1c";
       else if(target.startsWith("course:")) cur=state.courses[target.split(":")[1]].color||"#f8fafc";
       else if(target.startsWith("notice:")) cur=state.notices[target.split(":")[1]].color||"#f8fafc";
       else if(target.startsWith("custom:")) cur=state.customBoxes[target.split(":")[1]].color||"#ffffff";
-      colorWheel.value = cur.startsWith("#") && cur.length===7 ? cur : "#0a2d5c";
-      colorText.value = cur;
-      colorModal.classList.add("open");
-    }
-    function syncWheelFromText(){
-      const v=colorText.value.trim();
-      const d=document.createElement("div"); d.style.color=v;
-      if(d.style.color){ const c=document.createElement("canvas").getContext("2d"); c.fillStyle=v; colorWheel.value=c.fillStyle; }
+      colorWheel.value=(cur.startsWith("#")&&cur.length===7)?cur:"#0a2d5c";
+      colorText.value=cur; colorModal.classList.add("open");
     }
     function applyColor(val){
-      const v = val || "";
-      if(colorTarget==="hero") state.slides[state.slideIdx].bgColor = v || "#072247";
-      else if(colorTarget==="cta") state.slides[state.slideIdx].cta.bg = v || "#f5b700";
-      else if(colorTarget==="live") state.live.color = v || "#082752";
-      else if(colorTarget==="yt") state.yt.color = v || "#b91c1c";
-      else if(colorTarget.startsWith("course:")) state.courses[colorTarget.split(":")[1]].color = v;
-      else if(colorTarget.startsWith("notice:")) state.notices[colorTarget.split(":")[1]].color = v;
-      else if(colorTarget.startsWith("custom:")) state.customBoxes[colorTarget.split(":")[1]].color = v;
-      closeModal("colorModal"); render(); persist(true); notify("Color applied");
+      const v=val||"";
+      if(colorTarget==="hero") state.slides[state.slideIdx].bgColor=v||"#072247";
+      else if(colorTarget==="cta") state.slides[state.slideIdx].cta.bg=v||"#f5b700";
+      else if(colorTarget.startsWith("course:")) state.courses[colorTarget.split(":")[1]].color=v;
+      else if(colorTarget.startsWith("notice:")) state.notices[colorTarget.split(":")[1]].color=v;
+      else if(colorTarget.startsWith("custom:")) state.customBoxes[colorTarget.split(":")[1]].color=v;
+      closeModal("colorModal"); render(); persist(true);
     }
 
     function openMedia(target){
-      mediaTarget=target; draftScale=1; draftShape="card"; draftImg="";
+      mediaTarget=target; draftImg=""; draftScale=1; draftPanX=0; draftPanY=0; draftShape="card";
       const s=state.slides[state.slideIdx];
-      if(target==="logo"){ draftImg=state.logo.img; draftScale=state.logo.scale||1; draftShape=state.logo.shape||"round"; }
+      if(target==="logo"){ draftImg=state.logo.img; draftScale=state.logo.scale||1; draftPanX=state.logo.panX||0; draftPanY=state.logo.panY||0; draftShape=state.logo.shape||"round"; }
       else if(target==="hero"){ draftImg=s.bgImg||""; draftShape="square"; }
-      else if(target==="cta"){ draftImg=s.cta.img||""; draftScale=s.cta.scale||1; draftShape=s.cta.shape||"card"; }
-      else if(target==="live"){ draftImg=state.live.img||""; }
-      else if(target==="yt"){ draftImg=state.yt.img||""; }
-      else if(target.startsWith("course:")){ const c=state.courses[target.split(":")[1]]; draftImg=c.img||""; draftScale=c.scale||1; draftShape=c.shape||"card"; }
+      else if(target==="cta"){ draftImg=s.cta.img||""; draftScale=s.cta.scale||1; draftPanX=s.cta.panX||0; draftPanY=s.cta.panY||0; draftShape=s.cta.shape||"card"; }
+      else if(target.startsWith("course:")){ const c=state.courses[target.split(":")[1]]; draftImg=c.img||""; draftScale=c.scale||1; draftPanX=c.panX||0; draftPanY=c.panY||0; draftShape=c.shape||"card"; }
       else if(target.startsWith("custom:")){ const b=state.customBoxes[target.split(":")[1]]; draftImg=b.img||""; draftShape=b.shape||"card"; }
-      else if(target.startsWith("student:")){ const st=state.successStudents[target.split(":")[1]]; draftImg=st.img||""; draftShape="round"; }
-      mScale.value=draftScale; mShape.value=draftShape; syncPrev(); mediaModal.classList.add("open");
+      else if(target.startsWith("student:")){ const st=state.successStudents[target.split(":")[1]]; draftImg=st.img||""; draftScale=st.scale||1; draftPanX=st.panX||0; draftPanY=st.panY||0; draftShape="round"; }
+      mScale.value=draftScale; mPanX.value=draftPanX; mPanY.value=draftPanY; mShape.value=draftShape;
+      syncPrev(); mediaModal.classList.add("open");
     }
-    function onCompressedFile(e){
-      const f=e.target.files[0]; if(!f) return;
-      compressImage(f, 880, 0.72, (dataUrl)=>{ draftImg=dataUrl; syncPrev(); });
-    }
+    function onCompressedFile(e){ const f=e.target.files[0]; if(!f) return; compressImage(f,860,0.72,u=>{draftImg=u;syncPrev();}); }
     function clearImg(){ draftImg=""; syncPrev(); }
     function syncPrev(){
-      draftScale=+mScale.value; draftShape=mShape.value;
+      draftScale=+mScale.value; draftPanX=+mPanX.value; draftPanY=+mPanY.value; draftShape=mShape.value;
       mPrev.innerHTML = draftImg
-        ? `<img class="shape-${draftShape}" src="${draftImg}" style="max-width:100%;max-height:170px;transform:scale(${draftScale})">`
+        ? `<img class="shape-${draftShape}" src="${draftImg}" style="max-width:100%;max-height:170px;transform:translate(${draftPanX}px,${draftPanY}px) scale(${draftScale})">`
         : `<span style="color:#fff;font-weight:700">No image selected</span>`;
     }
     function applyMedia(){
       const s=state.slides[state.slideIdx];
-      if(mediaTarget==="logo"){ state.logo.img=draftImg; state.logo.scale=draftScale; state.logo.shape=draftShape; }
-      else if(mediaTarget==="hero"){ s.bgImg=draftImg; }
-      else if(mediaTarget==="cta"){ s.cta.img=draftImg; s.cta.scale=draftScale; s.cta.shape=draftShape; }
-      else if(mediaTarget==="live"){ state.live.img=draftImg; }
-      else if(mediaTarget==="yt"){ state.yt.img=draftImg; }
-      else if(mediaTarget.startsWith("course:")){ const c=state.courses[mediaTarget.split(":")[1]]; c.img=draftImg; c.scale=draftScale; c.shape=draftShape; }
-      else if(mediaTarget.startsWith("custom:")){ const b=state.customBoxes[mediaTarget.split(":")[1]]; b.img=draftImg; b.shape=draftShape; }
-      else if(mediaTarget.startsWith("student:")){ state.successStudents[mediaTarget.split(":")[1]].img=draftImg; }
+      if(mediaTarget==="logo") Object.assign(state.logo,{img:draftImg,scale:draftScale,panX:draftPanX,panY:draftPanY,shape:draftShape});
+      else if(mediaTarget==="hero") s.bgImg=draftImg;
+      else if(mediaTarget==="cta") Object.assign(s.cta,{img:draftImg,scale:draftScale,panX:draftPanX,panY:draftPanY,shape:draftShape});
+      else if(mediaTarget.startsWith("course:")) Object.assign(state.courses[mediaTarget.split(":")[1]],{img:draftImg,scale:draftScale,panX:draftPanX,panY:draftPanY,shape:draftShape});
+      else if(mediaTarget.startsWith("custom:")) Object.assign(state.customBoxes[mediaTarget.split(":")[1]],{img:draftImg,shape:draftShape});
+      else if(mediaTarget.startsWith("student:")) Object.assign(state.successStudents[mediaTarget.split(":")[1]],{img:draftImg,scale:draftScale,panX:draftPanX,panY:draftPanY});
       closeModal("mediaModal"); render(); persist(true);
     }
 
-    function addCourse(){ const title=prompt("Course name:"); if(!title) return; state.courses.push({title,sub:"Special Batch",img:"",scale:1,shape:"card",color:"",batches:[]}); render(); persist(true); }
+    function addCourse(){ const title=prompt("Course name:"); if(!title) return; state.courses.push({title,sub:"Special Batch",img:"",scale:1,panX:0,panY:0,size:1,shape:"card",color:""}); render(); persist(true); }
     function addNotice(){ const text=prompt("Notice text:"); if(!text) return; state.notices.forEach(n=>n.top=false); state.notices.unshift({text,top:true,color:""}); render(); persist(true); }
     function addSuccessStudent(){
       const name=prompt("Student Name:","রাহুল বিশ্বাস"); if(!name) return;
-      const exam=prompt("Exam / Post:","WBP SI") || "Govt. Exam";
-      const review=prompt("Review:","খুব ভালো গাইডেন্স পেয়েছি।") || "";
-      state.successStudents.unshift({name,exam,rank:"Selected",review,img:""});
+      const exam=prompt("Exam / Post:","WBP SI")||"Govt. Exam";
+      const review=prompt("Review:","খুব ভালো গাইডেন্স পেয়েছি।")||"";
+      state.successStudents.unshift({name,exam,rank:"Selected",review,img:"",scale:1,panX:0,panY:0});
       render(); persist(true);
     }
     function addCustomBox(type){
-      const title=prompt("Box label:", type==="banner"?"Announcement Banner":"Custom Box") || "Box";
-      state.customBoxes.push({type,title,img:"",color:"#ffffff",shape:type==="round"?"round":"card",x:0,y:0});
+      const title=prompt("Box label:",type==="banner"?"Announcement Banner":"Custom Box")||"Box";
+      state.customBoxes.push({type,title,img:"",color:"#ffffff",shape:type==="round"?"round":"card",scale:1,x:0,y:0});
       render(); persist(true);
     }
-    function resetCustomPos(){ state.customBoxes.forEach(b=>{b.x=0;b.y=0;}); render(); persist(true); }
     function editContactSetup(){
-      state.contactPhone = prompt("Phone:", state.contactPhone||"") ?? state.contactPhone;
-      state.contactWA = prompt("WhatsApp Link:", state.contactWA||"#") ?? state.contactWA;
-      state.contactText = prompt("Footer Contact:", state.contactText) ?? state.contactText;
-      state.maintenanceMessage = prompt("Maintenance Popup Text:", state.maintenanceMessage) ?? state.maintenanceMessage;
+      state.contactPhone=prompt("Phone Number (e.g. +919876543210):",state.contactPhone||"")??state.contactPhone;
+      state.contactWA=prompt("WhatsApp Link (e.g. https://wa.me/919876543210):",state.contactWA||"https://wa.me/")??state.contactWA;
+      state.contactText=prompt("Footer Contact:",state.contactText)??state.contactText;
+      state.maintenanceMessage=prompt("Maintenance Popup Text:",state.maintenanceMessage)??state.maintenanceMessage;
       render(); persist(true);
     }
     function triggerCall(){
       const num=(state.contactPhone||"").replace(/[^\d+]/g,"");
-      if(!num){ alert("Staff Mode → Contact / WA-তে ফোন নম্বর সেট করো।"); return; }
+      if(!num){ editContactSetup(); return; }
       window.location.href="tel:"+num;
-    }
-    function openEnroll(i){
-      enrollIdx=i; const c=state.courses[i];
-      enrollTitle.textContent=c.title+" Batches";
-      renderEnroll(); enrollModal.classList.add("open");
-    }
-    function addBatchBox(){
-      const title=prompt("Batch name:") || "New Batch";
-      state.courses[enrollIdx].batches.push({title,info:"Live + Recorded"});
-      renderEnroll(); persist(true);
-    }
-    function renderEnroll(){
-      const list=state.courses[enrollIdx].batches||[];
-      enrollGrid.innerHTML = list.length
-        ? list.map(b=>`<div class="batch-box"><strong>${b.title}</strong><small>${b.info||""}</small></div>`).join("")
-        : "<div style='grid-column:1/-1;text-align:center;font-weight:700'>No batches available right now.</div>";
     }
 
     function bindCanvasDrag(el, idx){
-      if(!isStaff()) return;
-      let startX=0, startY=0, baseX=state.customBoxes[idx].x||0, baseY=state.customBoxes[idx].y||0, moved=false;
+      if(!isStaff()||!el) return;
+      let sx=0,sy=0,bx=state.customBoxes[idx].x||0,by=state.customBoxes[idx].y||0,moved=false;
       el.onpointerdown=(e)=>{
-        if(e.button!==0) return;
-        e.stopPropagation(); moved=false; startX=e.clientX; startY=e.clientY;
-        baseX=state.customBoxes[idx].x||0; baseY=state.customBoxes[idx].y||0;
+        if(e.button!==0||e.target.tagName==="BUTTON") return;
+        e.stopPropagation(); moved=false; sx=e.clientX; sy=e.clientY;
+        bx=state.customBoxes[idx].x||0; by=state.customBoxes[idx].y||0;
         el.setPointerCapture(e.pointerId);
-        const onMove=(ev)=>{
-          const dx=ev.clientX-startX, dy=ev.clientY-startY;
-          if(Math.hypot(dx,dy)>4) moved=true;
-          el.style.transform=`translate(${baseX+dx}px,${baseY+dy}px)`;
-        };
+        const onMove=(ev)=>{ const dx=ev.clientX-sx,dy=ev.clientY-sy; if(Math.hypot(dx,dy)>4)moved=true; el.style.transform=`translate(${bx+dx}px,${by+dy}px) scale(${state.customBoxes[idx].scale||1})`; };
         const onUp=(ev)=>{
-          el.releasePointerCapture(ev.pointerId);
-          el.removeEventListener("pointermove",onMove);
-          el.removeEventListener("pointerup",onUp);
-          if(moved){
-            state.customBoxes[idx].x = Math.round(baseX+(ev.clientX-startX));
-            state.customBoxes[idx].y = Math.round(baseY+(ev.clientY-startY));
-            persist(true);
-          }
+          el.releasePointerCapture(ev.pointerId); el.removeEventListener("pointermove",onMove); el.removeEventListener("pointerup",onUp);
+          if(moved){ state.customBoxes[idx].x=Math.round(bx+(ev.clientX-sx)); state.customBoxes[idx].y=Math.round(by+(ev.clientY-sy)); persist(true); }
         };
-        el.addEventListener("pointermove",onMove);
-        el.addEventListener("pointerup",onUp);
+        el.addEventListener("pointermove",onMove); el.addEventListener("pointerup",onUp);
       };
     }
 
     function renderHero(){
       const s=state.slides[state.slideIdx];
       heroBanner.style.backgroundColor=s.bgColor||"#072247";
-      heroBanner.style.backgroundImage=s.bgImg?`linear-gradient(rgba(7,34,71,.55),rgba(7,34,71,.55)),url('${s.bgImg}')`:"";
+      heroBanner.style.backgroundImage=s.bgImg?`linear-gradient(rgba(7,34,71,.5),rgba(7,34,71,.5)),url('${s.bgImg}')`:"";
       heroTitle.innerHTML=`${s.main}<br><span style="color:var(--gold)">${s.brand}</span>`;
       heroRibbon.textContent=s.ribbon;
       heroChecks.innerHTML=(s.checks||[]).map(x=>`<div>✔ ${x}</div>`).join("");
-      ctaBox.className=`cta-box shape-${s.cta.shape||'card'} ${s.cta.img?'full-cover':''}`;
+      ctaBox.className=`cta-box shape-${s.cta.shape||'card'}`;
       ctaBox.style.background=s.cta.bg||"var(--gold)";
-      ctaBox.innerHTML=`${s.cta.img?`<img class="cta-bg-img" src="${s.cta.img}" style="transform:scale(${s.cta.scale||1})">`:""}<div class="cta-content ${s.cta.img?'has-overlay':''}"><div style="font-size:1.25rem">${s.cta.title}</div><small>${s.cta.sub}</small></div>`;
+      ctaBox.innerHTML=`${s.cta.img?`<img class="cta-bg-img" src="${s.cta.img}" style="transform:translate(${s.cta.panX||0}px,${s.cta.panY||0}px) scale(${s.cta.scale||1})">`:""}<div class="cta-content"><div style="font-size:1.25rem">${s.cta.title}</div><small>${s.cta.sub}</small></div>`;
       slideDots.innerHTML=state.slides.map((_,i)=>`<button type="button" class="sdot ${i===state.slideIdx?'on':''}" onclick="state.slideIdx=${i};renderHero()"></button>`).join("");
     }
 
     function render(){
       document.body.classList.toggle("maint-locked",!!state.maintenanceMode);
       maintBtn.textContent="Maint Lock: "+(state.maintenanceMode?"ON":"OFF");
+      autoSwipeBtn.textContent="Auto Swipe: "+(state.autoSwipe?"ON":"OFF");
       maintMessage.textContent=state.maintenanceMessage;
       fabWaLink.href=state.contactWA||"#";
-      document.querySelectorAll(".staff-only").forEach(el=>el.style.display=isStaff()?"inline-block":"none");
       document.body.classList.toggle("has-custom",state.customBoxes.length>0);
 
       logoSlot.className=`logo-hit shape-${state.logo.shape||'round'}`;
       logoSlot.style.background=state.logo.color||"#fff";
-      logoSlot.innerHTML=state.logo.img?`<img src="${state.logo.img}" style="width:100%;height:100%;object-fit:cover;transform:scale(${state.logo.scale||1})">`:`<strong style="color:var(--navy)">YSA</strong>`;
+      logoSlot.innerHTML=state.logo.img?`<img src="${state.logo.img}" style="width:100%;height:100%;object-fit:cover;transform:translate(${state.logo.panX||0}px,${state.logo.panY||0}px) scale(${state.logo.scale||1})">`:`<strong style="color:var(--navy)">YSA</strong>`;
 
       navRow.innerHTML=state.nav.map((n,i)=>`<span class="nav-item"><a href="#${n.link}" class="${i===0?'on':''}">${n.label}</a></span>`).join("");
       renderHero();
-
       stripGrid.innerHTML=state.strips.map(t=>`<div class="sitem"><span>★</span><span>${t}</span></div>`).join("");
 
       coursesGrid.innerHTML=state.courses.map((c,i)=>`
-        <div class="ccard shape-${c.shape||'card'}" style="${c.color?`background:${c.color}`:''}" oncontextmenu="openCtx(event,'course:${i}')">
-          <div class="logo-hit shape-round" onclick="isStaff()&&openMedia('course:${i}')">${c.img?`<img src="${c.img}" style="width:100%;height:100%;object-fit:cover">`:`<strong>${c.title}</strong>`}</div>
+        <div class="ccard shape-${c.shape||'card'}" style="${c.color?`background:${c.color};`:''}transform:scale(${c.size||1})" oncontextmenu="openCtx(event,'course:${i}')">
+          <div class="logo-hit shape-round" onclick="isStaff()&&openMedia('course:${i}')">${c.img?`<img src="${c.img}" style="width:100%;height:100%;object-fit:cover;transform:translate(${c.panX||0}px,${c.panY||0}px) scale(${c.scale||1})">`:`<strong>${c.title}</strong>`}</div>
           <strong>${c.title}</strong><small>${c.sub}</small>
-          <button type="button" class="btn-enroll" onclick="openEnroll(${i})">Enroll Now →</button>
+          <div class="edit-strip">
+            <button type="button" class="b" onclick="state.courses[${i}].title=prompt('Title:',state.courses[${i}].title)??state.courses[${i}].title;state.courses[${i}].sub=prompt('Subtitle:',state.courses[${i}].sub)??state.courses[${i}].sub;render();persist(true)">Text</button>
+            <button type="button" class="b" onclick="openColor('course:${i}')">Color</button>
+            <button type="button" class="b" onclick="openMedia('course:${i}')">Img</button>
+            <button type="button" class="b del" onclick="state.courses.splice(${i},1);render();persist(true)">Del</button>
+          </div>
         </div>`).join("");
 
-      noticeList.innerHTML=state.notices.map((n,i)=>`<li class="${n.top?'top-notice':''}" style="${n.color?`background:${n.color}`:''}" oncontextmenu="openCtx(event,'notice:${i}')"><div class="n-top"><span class="badge">${n.top?'LATEST':'NEW'}</span><span>${n.text}</span></div></li>`).join("");
-      featList.innerHTML=state.features.map(f=>`<li style="min-height:auto;padding:8px">✔ ${f}</li>`).join("");
+      noticeList.innerHTML=state.notices.map((n,i)=>`
+        <li class="${n.top?'top-notice':''}" style="${n.color?`background:${n.color}`:''}" oncontextmenu="openCtx(event,'notice:${i}')">
+          <div><span class="badge">${n.top?'LATEST':'NEW'}</span> <strong>${n.text}</strong></div>
+          <div class="edit-strip" style="justify-content:flex-start">
+            <button type="button" class="b" onclick="state.notices[${i}].text=prompt('Notice:',state.notices[${i}].text)??state.notices[${i}].text;render();persist(true)">Edit</button>
+            <button type="button" class="b" onclick="openColor('notice:${i}')">Color</button>
+            <button type="button" class="b del" onclick="state.notices.splice(${i},1);render();persist(true)">Del</button>
+          </div>
+        </li>`).join("");
+
+      featList.innerHTML=state.features.map((f,i)=>`
+        <li style="min-height:auto;padding:8px">✔ ${f}
+          <div class="edit-strip" style="justify-content:flex-start">
+            <button type="button" class="b" onclick="state.features[${i}]=prompt('Feature:',state.features[${i}])??state.features[${i}];render();persist(true)">Edit</button>
+          </div>
+        </li>`).join("");
 
       liveBox.style.backgroundColor=state.live.color||"#082752";
       liveBox.style.backgroundImage=state.live.img?`linear-gradient(rgba(8,39,82,.65),rgba(20,77,148,.65)),url('${state.live.img}')`:"";
-      liveBox.innerHTML=`<strong>${state.live.title}</strong><div style="font-size:1.2rem;font-weight:900">${state.live.text}</div><button type="button" class="btn-enroll" style="background:var(--gold);color:var(--navy);width:max-content">${state.live.btnText}</button>`;
+      liveBox.innerHTML=`<strong>${state.live.title}</strong><div style="font-size:1.2rem;font-weight:900">${state.live.text}</div><div class="edit-strip" style="justify-content:flex-start"><button type="button" class="b" onclick="state.live.text=prompt('Live text:',state.live.text)??state.live.text;render();persist(true)">Edit</button></div>`;
 
       ytBox.style.backgroundColor=state.yt.color||"#b91c1c";
       ytBox.style.backgroundImage=state.yt.img?`linear-gradient(rgba(185,28,28,.65),rgba(185,28,28,.65)),url('${state.yt.img}')`:"";
-      ytBox.innerHTML=`<strong>${state.yt.title}</strong><small>${state.yt.sub}</small><a href="${state.yt.url||'#'}" target="_blank" rel="noopener">${state.yt.btnText}</a>`;
+      ytBox.innerHTML=`<strong>${ytTitleText()}</strong><small>${state.yt.sub}</small><a href="${state.yt.url||'#'}" target="_blank" rel="noopener">${state.yt.btnText}</a><div class="edit-strip"><button type="button" class="b" onclick="state.yt.url=prompt('YouTube URL:',state.yt.url||'#')??state.yt.url;render();persist(true)">URL</button></div>`;
 
       successGrid.innerHTML=state.successStudents.map((st,i)=>`
         <div class="scard">
           <div class="scard-top">
-            <img class="savatar" src="${st.img||'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><rect width=%2264%22 height=%2264%22 fill=%22%230a2d5c%22/><text x=%2232%22 y=%2240%22 fill=%22%23f5b700%22 font-size=%2222%22 text-anchor=%22middle%22>★</text></svg>'}" onclick="isStaff()&&openMedia('student:${i}')" style="cursor:${isStaff()?'pointer':'default'}">
+            <img class="savatar" src="${st.img||'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><rect width=%2264%22 height=%2264%22 fill=%22%230a2d5c%22/><text x=%2232%22 y=%2240%22 fill=%22%23f5b700%22 font-size=%2222%22 text-anchor=%22middle%22>★</text></svg>'}" style="transform:translate(${st.panX||0}px,${st.panY||0}px) scale(${st.scale||1})" onclick="isStaff()&&openMedia('student:${i}')">
             <div><strong>${st.name}</strong><br><small>${st.exam}</small><br><span class="srank">${st.rank}</span></div>
           </div>
           <small style="color:#334155;line-height:1.5">${st.review}</small>
-          <div class="dual-edit" style="display:${isStaff()?'flex':'none'};gap:6px">
-            <button type="button" class="eb" onclick="state.successStudents[${i}].name=prompt('Name:',state.successStudents[${i}].name)??state.successStudents[${i}].name;state.successStudents[${i}].review=prompt('Review:',state.successStudents[${i}].review)??state.successStudents[${i}].review;render();persist(true)">✎ Edit</button>
-            <button type="button" class="eb" style="background:#dc2626" onclick="state.successStudents.splice(${i},1);render();persist(true)">Delete</button>
+          <div class="edit-strip" style="justify-content:flex-start">
+            <button type="button" class="b" onclick="state.successStudents[${i}].name=prompt('Name:',state.successStudents[${i}].name)??state.successStudents[${i}].name;state.successStudents[${i}].review=prompt('Review:',state.successStudents[${i}].review)??state.successStudents[${i}].review;render();persist(true)">Edit</button>
+            <button type="button" class="b" onclick="openMedia('student:${i}')">Img</button>
+            <button type="button" class="b del" onclick="state.successStudents.splice(${i},1);render();persist(true)">Del</button>
           </div>
         </div>`).join("");
 
       customCanvas.innerHTML=state.customBoxes.map((b,i)=>`
-        <div class="cbox ${b.type==='round'?'round-box':''} ${b.type==='banner'?'banner-box':''} shape-${b.shape||'card'}" id="cbox-${i}" style="background:${b.color||'#fff'};transform:translate(${b.x||0}px,${b.y||0}px)" oncontextmenu="openCtx(event,'custom:${i}')">
-          ${b.img?`<img src="${b.img}" alt="">`:""}<strong>${b.title}</strong>
+        <div class="cbox ${b.type==='round'?'round-box':''} ${b.type==='banner'?'banner-box':''} shape-${b.shape||'card'}" id="cbox-${i}" style="background:${b.color||'#fff'};transform:translate(${b.x||0}px,${b.y||0}px) scale(${b.scale||1})" oncontextmenu="openCtx(event,'custom:${i}')">
+          ${b.img?`<img src="${b.img}" alt="" style="max-width:100%;max-height:85px;object-fit:contain">`:""}<strong>${b.title}</strong>
+          <div class="edit-strip"><button type="button" class="b" onclick="state.customBoxes[${i}].title=prompt('Label:',state.customBoxes[${i}].title)??state.customBoxes[${i}].title;render();persist(true)">Text</button><button type="button" class="b del" onclick="state.customBoxes.splice(${i},1);render();persist(true)">Del</button></div>
         </div>`).join("");
       state.customBoxes.forEach((_,i)=>bindCanvasDrag(document.getElementById("cbox-"+i),i));
-
       ftrContact.textContent=state.contactText+(state.contactPhone?` | Tel: ${state.contactPhone}`:"");
     }
+    function ytTitleText(){ return state.yt.title || "Subscribe Our YouTube Channel"; }
     render();
   </script>
 </body>
