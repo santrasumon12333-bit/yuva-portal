@@ -654,7 +654,62 @@
       ctaBox.innerHTML=`${s.cta.img?`<img class="cta-bg-img" src="${s.cta.img}" style="transform:translate(${s.cta.panX||0}px,${s.cta.panY||0}px) scale(${s.cta.scale||1})">`:""}<div class="cta-content"><div style="font-size:1.25rem">${s.cta.title}</div><small>${s.cta.sub}</small></div>`;
       slideDots.innerHTML=state.slides.map((_,i)=>`<button type="button" class="sdot ${i===state.slideIdx?'on':''}" onclick="state.slideIdx=${i};renderHero();applyAllTransforms()"></button>`).join("");
     }
+const historyStack = [JSON.stringify(state)];
+let historyIdx = 0;
+let isApplyingHistory = false;
 
+function pushHistory() {
+  if (isApplyingHistory) return;
+  const snap = JSON.stringify(state);
+  if (historyStack[historyIdx] === snap) return;
+  historyStack.splice(historyIdx + 1);
+  historyStack.push(snap);
+  if (historyStack.length > 30) historyStack.shift();
+  historyIdx = historyStack.length - 1;
+  syncHistoryButtons();
+}
+
+function syncHistoryButtons() {
+  const u = document.getElementById("undoBtn");
+  const r = document.getElementById("redoBtn");
+  if (u) u.disabled = historyIdx <= 0;
+  if (r) r.disabled = historyIdx >= historyStack.length - 1;
+}
+
+function undoState() {
+  if (historyIdx <= 0) return;
+  historyIdx--;
+  isApplyingHistory = true;
+  state = Object.assign(JSON.parse(JSON.stringify(DEF)), JSON.parse(historyStack[historyIdx]));
+  localStorage.setItem(KEY, historyStack[historyIdx]);
+  render();
+  isApplyingHistory = false;
+  syncHistoryButtons();
+  if (typeof notify === "function") notify("Undo করা হয়েছে");
+}
+
+function redoState() {
+  if (historyIdx >= historyStack.length - 1) return;
+  historyIdx++;
+  isApplyingHistory = true;
+  state = Object.assign(JSON.parse(JSON.stringify(DEF)), JSON.parse(historyStack[historyIdx]));
+  localStorage.setItem(KEY, historyStack[historyIdx]);
+  render();
+  isApplyingHistory = false;
+  syncHistoryButtons();
+  if (typeof notify === "function") notify("Redo করা হয়েছে");
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!document.body.classList.contains("staff")) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.shiftKey) {
+    e.preventDefault();
+    undoState();
+  } else if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "y" || (e.shiftKey && e.key.toLowerCase() === "z"))) {
+    e.preventDefault();
+    redoState();
+  }
+});
     function render(){
       document.body.classList.toggle("maint-locked",!!state.maintenanceMode);
       maintBtn.textContent="Maint Lock: "+(state.maintenanceMode?"ON":"OFF");
@@ -669,7 +724,7 @@
 
       navRow.innerHTML=state.nav.map((n,i)=>`<span class="nav-item"><a href="#${n.link}" class="${i===0?'on':''}">${n.label}</a></span>`).join("");
       renderHero();
-
+syncHistoryButtons();
       stripGrid.innerHTML=state.strips.map((t,i)=>`<div class="sitem movable" data-mkey="strip:${i}"><div>★ ${t}</div><div class="edit-strip" style="justify-content:flex-start"><button class="b" onclick="state.strips[${i}]=prompt('Text:',state.strips[${i}])??state.strips[${i}];render();persist(true)">Edit</button><button class="b del" onclick="state.strips.splice(${i},1);render();persist(true)">Del</button></div></div>`).join("");
 
       coursesGrid.innerHTML=state.courses.map((c,i)=>`
