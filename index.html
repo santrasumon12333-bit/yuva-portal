@@ -3,109 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yuva Success Academy | Official Portal</title>
+  <title>Yuva Success Academy | Visual Portal</title>
   <style>
     :root{--navy:#0a2d5c;--navy2:#124382;--gold:#f5b700;--red:#dc2626;--bg:#eef3f8;--border:#93b4d8;--text:#0f172a}
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}
+    body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text)}
     .wrap{max-width:1240px;margin:0 auto;padding:0 14px}
-
-    #toast{position:fixed;bottom:130px;right:18px;z-index:10060;background:#16a34a;color:#fff;font-weight:800;padding:11px 16px;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.3);border:2px solid #bbf7d0;opacity:0;pointer-events:none;transform:translateY(12px);transition:all .2s ease}
-    #toast.show{opacity:1;transform:translateY(0)}
-
-    #maintOverlay{display:none;position:fixed;inset:0;z-index:10050;background:rgba(7,34,71,.78);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px}
-    body.maint-locked:not(.staff) #maintOverlay{display:flex}
-    body.maint-locked:not(.staff){overflow:hidden}
-    .maint-card{width:100%;max-width:520px;background:#fff;border-radius:18px;padding:26px 22px;text-align:center;border:3px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.38);display:grid;gap:12px}
-
-    /* Stacked vertical pill buttons for Call & WhatsApp */
-    .float-stack{position:fixed;right:14px;bottom:16px;z-index:9980;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-    body.maint-locked:not(.staff) .float-stack{display:none}
-    .pill-btn{min-width:136px;height:46px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;font-weight:900;font-size:.9rem;border:2.5px solid #fff;box-shadow:0 10px 24px rgba(15,23,42,.3);cursor:pointer}
-    .pill-btn.call{background:#0284c7}
-    .pill-btn.wa{background:#16a34a}
-    .pill-edit{display:none;background:#0f172a;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:3px 9px;font-size:.72rem;font-weight:800;cursor:pointer}
-    body.staff .pill-edit{display:inline-block}
-
-    .top{background:var(--navy);color:#fff;font-size:.85rem;padding:6px 0}
-    .top .wrap,.hdr,.ftr-bot .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-    .auth-links button.gold-pill{background:var(--gold);color:var(--navy);border:none;font-weight:800;cursor:pointer;border-radius:999px;padding:4px 12px}
-
-    header{position:sticky;top:0;z-index:500;background:#fff;border-bottom:3px solid var(--navy);padding:9px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-    body.staff header{top:46px}
-    .brand{display:flex;align-items:center;gap:10px}
-    .bname{font-size:1.5rem;font-weight:900;color:var(--navy);line-height:1.05}
-    .bname span{color:var(--red)}
-    nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-    .nav-item a{text-decoration:none;color:var(--text);font-weight:700;font-size:.9rem;padding:7px 12px;border-radius:8px}
-    .nav-item a.on{background:var(--navy);color:#fff}
-
-    .shape-card{border-radius:12px}
-    .shape-square{border-radius:4px}
-    .shape-round{border-radius:50%}
-    .shape-star{clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-    .shape-heart{clip-path:polygon(50% 88%,14% 52%,14% 26%,32% 14%,50% 28%,68% 14%,86% 26%,86% 52%)}
-
-    .hero{position:relative;background:linear-gradient(90deg,#072247,#0d3b75 58%,#1d5ba8);background-size:cover;background-position:center;color:#fff;border-bottom:4px solid var(--gold);overflow:hidden}
-    .hero-inner{min-height:335px;padding:24px 50px;display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:center;transition:opacity .45s ease,transform .45s ease}
-    .hero-inner.swiping{opacity:.35;transform:translateX(-14px)}
-    .hero h1{margin:0;font-size:clamp(1.6rem,3.1vw,2.5rem);line-height:1.15}
-    .ribbon{display:inline-block;margin:10px 0;background:var(--gold);color:var(--navy);font-weight:900;padding:5px 16px;border-radius:6px;transform:skewX(-8deg)}
-    .checks{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:6px 14px;font-weight:800}
-
-    .cta-box{position:relative;background:var(--gold);color:var(--navy);border-radius:14px;padding:16px;text-align:center;font-weight:900;border:3px solid #fff;cursor:pointer;overflow:hidden;display:grid;gap:6px;place-items:center;min-height:215px}
-    .cta-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
-    .cta-content{position:relative;z-index:2;display:grid;gap:6px;place-items:center;width:100%;height:100%;padding:14px;background:linear-gradient(180deg,rgba(15,23,42,.18),rgba(15,23,42,.55));color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.65)}
-
-    .hero-tools{display:none;gap:6px;flex-wrap:wrap;margin-top:12px}
-    body.staff .hero-tools{display:flex}
-    .slide-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:6}
-    .sdot{width:10px;height:10px;border-radius:50%;border:1.5px solid #fff;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
-    .sdot.on{background:var(--gold);transform:scale(1.2)}
-    .arr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;font-size:1.3rem;cursor:pointer;z-index:6}
-    .arr.l{left:10px}.arr.r{right:10px}
-
-    .strip{margin:14px auto;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px}
-    .sitem{display:flex;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;font-weight:700;min-height:62px}
-
-    .grid2{display:grid;grid-template-columns:2.15fr 1.05fr;gap:14px;margin:14px auto;align-items:stretch}
-    .panel{background:#fff;border:2px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-    .phdr{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:10px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-    .courses{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-
-    .ccard{border:1.5px solid #cbd5e1;padding:12px;text-align:center;background:#f8fafc;display:grid;gap:6px;justify-items:center;align-content:start;position:relative;min-height:225px}
-    .logo-hit{width:88px;height:88px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px solid var(--gold);background:#fff;cursor:pointer;flex-shrink:0}
-    .btn-enroll{background:var(--navy);color:#fff;border:none;padding:7px 15px;border-radius:999px;font-weight:800;font-size:.85rem;cursor:pointer;text-decoration:none;display:inline-block}
-
-    .nlist{list-style:none;margin:0;padding:12px;display:grid;gap:10px;flex:1}
-    .nlist li{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:6px}
-    .nlist li.top-notice{border:2px solid var(--red);background:#fff5f5;padding:13px}
-    .badge{background:var(--red);color:#fff;font-size:.72rem;padding:2px 7px;border-radius:4px;font-weight:900}
-
-    .bot3{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;margin:14px auto 16px}
-    .live{background:linear-gradient(135deg,#082752,#144d94);background-size:cover;background-position:center;color:#fff;border:3px solid var(--red);border-radius:12px;padding:18px;display:grid;gap:8px;align-content:center;min-height:175px;position:relative;overflow:hidden}
-    .yt{background:linear-gradient(180deg,#ef4444,#b91c1c);background-size:cover;background-position:center;color:#fff;border-radius:12px;padding:18px;text-align:center;display:grid;gap:8px;align-content:center;justify-items:center;min-height:175px;position:relative;overflow:hidden}
-    .yt a{background:#fff;color:var(--red);text-decoration:none;padding:7px 14px;border-radius:8px;font-weight:900}
-
-    #successSec{margin:14px auto 18px}
-    .success-grid{padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-    .scard{border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;display:grid;gap:8px}
-    .scard-top{display:flex;gap:10px;align-items:center}
-    .savatar{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold);background:#fff;flex-shrink:0}
-    .srank{display:inline-block;background:#fef9c3;color:#854d0e;border:1px solid #fde047;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:800}
-
-    #customZone{display:none;margin:14px auto 24px;background:#fff;border:2px dashed var(--navy);border-radius:14px;padding:16px}
-    body.staff #customZone,.has-custom #customZone{display:block}
-    .custom-canvas{position:relative;min-height:240px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
-    .cbox{background:#fff;border:2px solid var(--navy2);padding:12px;display:grid;gap:6px;place-items:center;text-align:center;min-width:130px;min-height:120px;position:relative;user-select:none}
-    body.staff .cbox{cursor:grab;outline:2px dashed var(--gold)}
-    .cbox.round-box{width:140px;height:140px;border-radius:50%}
-    .cbox.banner-box{width:100%;min-height:105px;border-radius:12px}
-
-    footer{background:var(--navy);color:#fff;padding-top:20px}
-    .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding-bottom:16px}
-    .ftr-bot{background:#061b38;padding:10px 0;font-size:.85rem}
 
     #bar{display:none;position:sticky;top:0;z-index:999;background:#0f172a;color:#fff;padding:8px 14px;border-bottom:3px solid var(--gold);gap:6px;flex-wrap:wrap;align-items:center}
     body.staff #bar{display:flex}
@@ -113,570 +16,133 @@
     .b.gold{background:var(--gold);color:var(--navy)}
     .b.ok{background:#16a34a}
     .b.del{background:#dc2626}
-    .b.active-toggle{background:#0284c7;border-color:#bae6fd}
 
-    .edit-strip{display:none;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:4px}
-    body.staff .edit-strip{display:flex}
+    header{background:#fff;border-bottom:3px solid var(--navy);padding:10px 0}
+    .hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .bname{font-size:1.5rem;font-weight:900;color:var(--navy)}
+    .bname span{color:var(--red)}
 
-    #ctxMenu{display:none;position:fixed;z-index:10002;background:#0f172a;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:6px;min-width:215px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
-    #ctxMenu button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:none;padding:7px 10px;border-radius:6px;font-weight:700;cursor:pointer;font-size:.84rem}
-    #ctxMenu button:hover{background:#1e293b}
+    .canvas{position:relative;min-height:640px;margin:16px auto;background:#fff;border:2px solid var(--border);border-radius:14px;overflow:hidden}
+    .item{position:absolute;min-width:140px;min-height:70px;padding:12px;border:2px solid var(--navy2);background:#f8fafc;color:var(--text);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;user-select:none}
+    .item.circle{border-radius:50%;width:150px;height:150px}
+    .item.pill{border-radius:999px;padding:10px 20px;min-height:auto}
+    .item.banner{width:100%;left:0!important;border-radius:0}
+    body.staff .item{outline:2px dashed var(--gold);cursor:grab}
+    body.staff .item.selected{outline:3px solid var(--red)}
 
-    .modal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px}
+    .tools{display:none;gap:4px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+    body.staff .tools{display:flex}
+
+    .resize-handle{display:none;position:absolute;right:2px;bottom:2px;width:14px;height:14px;background:var(--gold);border:1px solid #0f172a;cursor:nwse-resize}
+    body.staff .resize-handle{display:block}
+
+    .modal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);align-items:center;justify-content:center;padding:14px}
     .modal.open{display:flex}
-    .mcard{background:#fff;color:var(--text);width:100%;max-width:540px;border-radius:14px;padding:20px;display:grid;gap:12px;border:2px solid var(--navy);max-height:90vh;overflow:auto}
-    .row{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:.85rem;font-weight:700}
-    .prev{position:relative;height:190px;background:#0f172a;border:2px dashed var(--navy2);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    @media(max-width:900px){.hero-inner,.grid2,.bot3{grid-template-columns:1fr}.hero-inner{padding:20px 42px}}
+    .mcard{background:#fff;width:100%;max-width:420px;border-radius:14px;padding:18px;display:grid;gap:10px;border:2px solid var(--navy)}
+    input{padding:9px;border:1.5px solid var(--navy);border-radius:8px}
   </style>
 </head>
 <body>
-  <div id="toast">Saved</div>
-
-  <div id="maintOverlay">
-    <div class="maint-card">
-      <div style="font-size:2rem">🛠️</div>
-      <h2>এখন ওয়েবসাইটে কাজ চলছে</h2>
-      <p id="maintMessage">আমাদের টিম এখন আপডেটের কাজ করছে। কাজ শেষ হলে অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করো।</p>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <button type="button" class="b" onclick="location.reload()">Refresh</button>
-        <button type="button" class="b gold" onclick="openStaffLogin()">Staff Login</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Vertical stacked Call & WhatsApp pill buttons -->
-  <div class="float-stack">
-    <button type="button" class="pill-edit" onclick="editContactSetup()">✎ Edit Call / WA</button>
-    <button type="button" class="pill-btn call" onclick="triggerCall()">📞 Call Now</button>
-    <a id="fabWaLink" class="pill-btn wa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
-  </div>
-
   <div id="bar">
-    <strong>ADMIN:</strong>
-    <button type="button" class="b active-toggle" id="maintBtn" onclick="toggleMaintenance()">Maint Lock: ON</button>
-    <button type="button" class="b active-toggle" id="autoSwipeBtn" onclick="toggleAutoSwipe()">Auto Swipe: ON</button>
-    <button type="button" class="b gold" onclick="editSwipeSpeed()">Swipe Sec</button>
-    <button type="button" class="b gold" onclick="addCustomBox('round')">+ Circle</button>
-    <button type="button" class="b gold" onclick="addCustomBox('square')">+ Box</button>
-    <button type="button" class="b gold" onclick="addCustomBox('banner')">+ Banner</button>
-    <button type="button" class="b gold" onclick="addSuccessStudent()">+ Student</button>
-    <button type="button" class="b gold" onclick="addCourse()">+ Course</button>
-    <button type="button" class="b gold" onclick="addNotice()">+ Notice</button>
-    <button type="button" class="b" onclick="editContactSetup()">Call / WA</button>
-    <button type="button" class="b ok" onclick="saveState()">Save</button>
-    <button type="button" class="b gold" onclick="saveAndExitStaff()">Save &amp; Exit</button>
-  </div>
-
-  <div id="ctxMenu">
-    <button type="button" onclick="ctxAction('img')">Image / Pan / Zoom</button>
-    <button type="button" onclick="ctxAction('color')">Color Picker</button>
-    <button type="button" onclick="ctxAction('size')">Size / Scale</button>
-    <button type="button" onclick="ctxAction('shape-round')">Circle Shape</button>
-    <button type="button" onclick="ctxAction('shape-square')">Square Shape</button>
-    <button type="button" onclick="ctxAction('shape-star')">Star Shape</button>
-    <button type="button" onclick="ctxAction('shape-heart')">Heart Shape</button>
-    <button type="button" onclick="ctxAction('reset')">Reset Style</button>
-    <button type="button" onclick="ctxAction('del')" style="color:#fca5a5">Delete</button>
-  </div>
-
-  <div class="modal" id="staffLoginModal">
-    <div class="mcard">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>Staff Login</strong>
-        <button type="button" class="b del" onclick="closeModal('staffLoginModal')">✕</button>
-      </div>
-      <div class="row"><span>User ID</span><input type="text" id="staffIdInp" autocomplete="username" placeholder="Enter User ID" style="padding:10px;border:1.5px solid var(--navy);border-radius:8px" onkeydown="if(event.key==='Enter')verifyStaffLogin()"></div>
-      <div class="row"><span>Password</span><input type="password" id="staffPassInp" autocomplete="current-password" placeholder="Enter Password" style="padding:10px;border:1.5px solid var(--navy);border-radius:8px" onkeydown="if(event.key==='Enter')verifyStaffLogin()"></div>
-      <div id="staffLoginMsg" style="color:#dc2626;font-weight:700;display:none">User ID বা Password সঠিক নয়।</div>
-      <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="b" onclick="closeModal('staffLoginModal')">Cancel</button>
-        <button type="button" class="b ok" onclick="verifyStaffLogin()">Login</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="colorModal">
-    <div class="mcard">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>Color Picker</strong>
-        <button type="button" class="b del" onclick="closeModal('colorModal')">✕</button>
-      </div>
-      <div class="row"><span>Pick Color</span><input type="color" id="colorWheel" value="#0a2d5c" style="width:72px;height:44px" oninput="colorText.value=this.value"></div>
-      <div class="row"><span>Hex / Name</span><input type="text" id="colorText" value="#0a2d5c" style="padding:8px"></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="b" onclick="applyColor('')">Reset</button>
-        <button type="button" class="b ok" onclick="applyColor(colorText.value.trim())">Apply</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="mediaModal">
-    <div class="mcard">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>Image Edit (Pan / Zoom / Shape)</strong>
-        <button type="button" class="b del" onclick="closeModal('mediaModal')">✕</button>
-      </div>
-      <div class="prev" id="mPrev"></div>
-      <div class="row"><span>Upload Image</span><input type="file" accept="image/*" onchange="onCompressedFile(event)"></div>
-      <div class="row"><span>Zoom</span><input type="range" id="mScale" min="0.5" max="2.4" step="0.05" value="1" oninput="syncPrev()"></div>
-      <div class="row"><span>Move Left/Right</span><input type="range" id="mPanX" min="-120" max="120" step="2" value="0" oninput="syncPrev()"></div>
-      <div class="row"><span>Move Up/Down</span><input type="range" id="mPanY" min="-120" max="120" step="2" value="0" oninput="syncPrev()"></div>
-      <div class="row"><span>Shape</span>
-        <select id="mShape" onchange="syncPrev()">
-          <option value="card">Rounded Card</option>
-          <option value="round">Circle</option>
-          <option value="square">Square</option>
-          <option value="star">Star</option>
-          <option value="heart">Heart</option>
-        </select>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="b" onclick="clearImg()">Clear</button>
-        <button type="button" class="b ok" onclick="applyMedia()">Apply</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="top">
-    <div class="wrap">
-      <div>Dream Big... Prepare Well... Get Success...</div>
-      <div class="auth-links"><button type="button" class="gold-pill" onclick="openStaffLogin()">Staff Login</button></div>
-    </div>
+    <strong>STAFF:</strong>
+    <button type="button" class="b gold" onclick="addItem('box')">+ Box</button>
+    <button type="button" class="b gold" onclick="addItem('circle')">+ Circle</button>
+    <button type="button" class="b gold" onclick="addItem('pill')">+ Pill</button>
+    <button type="button" class="b gold" onclick="addItem('banner')">+ Banner</button>
+    <button type="button" class="b ok" onclick="saveAll()">Save</button>
+    <button type="button" class="b del" onclick="exitStaff()">Exit</button>
   </div>
 
   <header>
     <div class="wrap hdr">
-      <div class="brand">
-        <div id="logoSlot" class="logo-hit shape-round" onclick="isStaff()&&openMedia('logo')" oncontextmenu="openCtx(event,'logo')"></div>
-        <div>
-          <div class="bname">Yuva <span>Success</span> Academy</div>
-          <small style="font-weight:700;color:var(--navy2)">Your Success Our Mission</small>
-        </div>
-      </div>
-      <nav id="navRow"></nav>
+      <div class="bname">Yuva <span>Success</span> Academy</div>
+      <button type="button" class="b gold" onclick="openLogin()">Staff Login</button>
     </div>
   </header>
 
-  <section class="hero" id="heroBanner" oncontextmenu="openCtx(event,'hero')">
-    <button type="button" class="arr l" onclick="cycleSlide(-1)">‹</button>
-    <button type="button" class="arr r" onclick="cycleSlide(1)">›</button>
-    <div class="wrap hero-inner" id="heroInner">
-      <div>
-        <h1 id="heroTitle"></h1>
-        <div class="ribbon" id="heroRibbon"></div>
-        <div class="checks" id="heroChecks"></div>
-        <div class="hero-tools">
-          <button type="button" class="b gold" onclick="editSlideText()">Edit Text</button>
-          <button type="button" class="b" onclick="openMedia('hero')">Banner BG</button>
-          <button type="button" class="b" onclick="openColor('hero')">Banner Color</button>
-          <button type="button" class="b" onclick="openMedia('cta')">CTA Image</button>
-        </div>
-      </div>
-      <div class="cta-box" id="ctaBox" onclick="isStaff()?openMedia('cta'):coursesSec.scrollIntoView({behavior:'smooth'})" oncontextmenu="event.stopPropagation();openCtx(event,'cta')"></div>
-    </div>
-    <div class="slide-dots" id="slideDots"></div>
-  </section>
+  <main class="wrap">
+    <div class="canvas" id="canvas"></div>
+  </main>
 
-  <div class="wrap strip" id="stripGrid"></div>
-
-  <div class="wrap grid2">
-    <section class="panel" id="coursesSec">
-      <div class="phdr"><span>Our Courses</span></div>
-      <div class="courses" id="coursesGrid"></div>
-    </section>
-    <aside class="panel" id="noticeSec">
-      <div class="phdr"><span>Latest Notice</span></div>
-      <ul class="nlist" id="noticeList"></ul>
-    </aside>
-  </div>
-
-  <div class="wrap bot3">
-    <section class="panel">
-      <div class="phdr"><span>Our Special Features</span></div>
-      <ul class="nlist" id="featList"></ul>
-    </section>
-    <div class="live" id="liveBox" oncontextmenu="openCtx(event,'live')"></div>
-    <div class="yt" id="ytBox" oncontextmenu="openCtx(event,'yt')"></div>
-  </div>
-
-  <section class="wrap panel" id="successSec">
-    <div class="phdr"><span>🏆 Our Success Students &amp; Reviews</span></div>
-    <div class="success-grid" id="successGrid"></div>
-  </section>
-
-  <section class="wrap" id="customZone">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <strong style="color:var(--navy)">Custom Boxes (Drag / Edit / Resize)</strong>
-      <small style="color:#475569">Right-click for full options</small>
-    </div>
-    <div class="custom-canvas" id="customCanvas"></div>
-  </section>
-
-  <footer>
-    <div class="wrap fgrid">
-      <div><strong>Yuva <span style="color:var(--gold)">Success</span> Academy</strong><br><small>Your Success Our Mission</small></div>
-      <div><strong>Contact Us</strong><br><small id="ftrContact">yuvasuccessacademy@gmail.com | West Bengal</small></div>
-    </div>
-    <div class="ftr-bot">
-      <div class="wrap">
-        <span>© 2027 Yuva Success Academy</span>
-        <button type="button" class="b gold" onclick="openStaffLogin()">Staff Login</button>
+  <div class="modal" id="loginModal">
+    <div class="mcard">
+      <strong>Staff Login</strong>
+      <input id="uid" placeholder="User ID" autocomplete="username">
+      <input id="pwd" type="password" placeholder="Password" autocomplete="current-password">
+      <div id="err" style="color:#dc2626;font-weight:700;display:none">ভুল ID বা Password</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="b" onclick="loginModal.classList.remove('open')">Cancel</button>
+        <button type="button" class="b ok" onclick="doLogin()">Login</button>
       </div>
     </div>
-  </footer>
+  </div>
 
   <script>
-    const STAFF_ID = "B46729334";
-    const STAFF_PASS = "5550";
-    const KEY = "YSA_PORTAL_V16";
-
-    const DEF = {
-      maintenanceMode:false,
-      maintenanceMessage:"আমাদের টিম এখন আপডেটের কাজ করছে। কাজ শেষ হলে অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করো।",
-      autoSwipe:true,
-      swipeSec:4,
-      contactPhone:"",
-      contactWA:"https://wa.me/",
-      contactText:"yuvasuccessacademy@gmail.com | West Bengal",
-      logo:{img:"",scale:1,panX:0,panY:0,shape:"round",color:"#ffffff"},
-      slideIdx:0,
-      slides:[
-        {bgColor:"#072247",bgImg:"",main:"Prepare for Government Jobs",brand:"Yuva Success Academy",ribbon:"Crack Your Dream Exam!",checks:["WBPSC","SSC","GD","Rail","PSC Clerkship","Other Govt. Exams"],cta:{img:"",scale:1,panX:0,panY:0,shape:"card",bg:"#f5b700",title:"Join Our Academy",sub:"Build a Better Future"}},
-        {bgColor:"#0d3b75",bgImg:"",main:"WBP & KP Special Batch",brand:"Yuva Success Academy",ribbon:"Live + Recorded Classes",checks:["WBP Constable","KP SI","Mock Tests","Daily GK"],cta:{img:"",scale:1,panX:0,panY:0,shape:"card",bg:"#eab308",title:"Enroll Today",sub:"Limited Seats"}}
-      ],
-      nav:[{label:"Home",link:"top"},{label:"Courses",link:"coursesSec"},{label:"Success Stories",link:"successSec"},{label:"Notice",link:"noticeSec"}],
-      strips:["Live Classes & Recorded Videos","Study Material (Free PDF)","Mock Test & Quiz","Expert Guidance & Strategy","Active Community"],
-      courses:[
-        {title:"WBPSC",sub:"Prelims + Mains",img:"",scale:1,panX:0,panY:0,size:1,shape:"card",color:""},
-        {title:"SSC",sub:"Complete Preparation",img:"",scale:1,panX:0,panY:0,size:1,shape:"card",color:""},
-        {title:"Railway",sub:"NTPC / Group D",img:"",scale:1,panX:0,panY:0,size:1,shape:"card",color:""},
-        {title:"PSC Clerkship",sub:"Special Batch",img:"",scale:1,panX:0,panY:0,size:1,shape:"card",color:""}
-      ],
-      notices:[
-        {text:"WBP Constable Form Fill Up Notice",top:true,color:""},
-        {text:"PSC Clerkship Exam Date Soon",top:false,color:""},
-        {text:"Railway NTPC New Vacancy Notification",top:false,color:""}
-      ],
-      features:["Expert Faculty & Quality Content","Easy Learning with Simple Tricks","Regular Mock Test","Exam Oriented Study Plan"],
-      live:{title:"Live Classes",text:"Join Our Live Class!",btnText:"Join Live",img:"",color:"#082752"},
-      yt:{title:"Subscribe Our YouTube Channel",sub:"Get Free Classes, Tips & Tricks",btnText:"Subscribe Now →",url:"#",img:"",color:"#b91c1c"},
-      successStudents:[
-        {name:"অরিজিৎ মণ্ডল",exam:"WBP Constable",rank:"Selected 2026",review:"এখানকার প্র্যাকটিস সেট আর গাইডেন্স আমাকে খুব সাহায্য করেছে।",img:"",scale:1,panX:0,panY:0},
-        {name:"সুমিতা দাস",exam:"SSC MTS",rank:"All India Rank Qualified",review:"সহজ ভাষায় ক্লাস ও নিয়মিত মক টেস্টের জন্যই সাফল্য এসেছে।",img:"",scale:1,panX:0,panY:0}
-      ],
-      customBoxes:[]
-    };
-
-    let state = loadState();
-    let ctxTarget = null, mediaTarget = null, colorTarget = null;
-    let draftImg = "", draftScale = 1, draftPanX = 0, draftPanY = 0, draftShape = "card", toastTimer = null;
-    const ch = ("BroadcastChannel" in window) ? new BroadcastChannel("ysa_maint_sync") : null;
-
-    function loadState(){
-      try{
-        const raw = localStorage.getItem(KEY);
-        if(!raw) return JSON.parse(JSON.stringify(DEF));
-        return Object.assign(JSON.parse(JSON.stringify(DEF)), JSON.parse(raw));
-      }catch{ return JSON.parse(JSON.stringify(DEF)); }
-    }
+    const STAFF_ID = "B46729334", STAFF_PASS = "5550", KEY = "YSA_VISUAL_V1";
+    const DEF = [
+      {id:1,type:"banner",text:"Prepare for Government Jobs — Yuva Success Academy",x:0,y:0,w:1200,h:78,bg:"#0a2d5c",color:"#ffffff"},
+      {id:2,type:"box",text:"WBPSC Course",x:30,y:110,w:240,h:130,bg:"#ffffff",color:"#0f172a"},
+      {id:3,type:"circle",text:"Live Class",x:310,y:110,w:150,h:150,bg:"#f5b700",color:"#0a2d5c"},
+      {id:4,type:"pill",text:"📞 Call Now",x:980,y:440,w:190,h:48,bg:"#0284c7",color:"#ffffff"},
+      {id:5,type:"pill",text:"💬 WhatsApp",x:980,y:500,w:190,h:48,bg:"#16a34a",color:"#ffffff"}
+    ];
+    let items = load();
+    function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || structuredClone(DEF); }catch{ return structuredClone(DEF); } }
     function isStaff(){ return document.body.classList.contains("staff"); }
-    function notify(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove("show"),2200); }
-    function closeModal(id){ document.getElementById(id).classList.remove("open"); }
-
-    function openStaffLogin(){
-      staffLoginMsg.style.display="none"; staffIdInp.value=""; staffPassInp.value="";
-      staffLoginModal.classList.add("open"); setTimeout(()=>staffIdInp.focus(),50);
+    function openLogin(){ uid.value=""; pwd.value=""; err.style.display="none"; loginModal.classList.add("open"); }
+    function doLogin(){
+      if(uid.value.trim()===STAFF_ID && pwd.value.trim()===STAFF_PASS){
+        loginModal.classList.remove("open"); document.body.classList.add("staff"); render();
+      }else err.style.display="block";
     }
-    function verifyStaffLogin(){
-      if(staffIdInp.value.trim()===STAFF_ID && staffPassInp.value.trim()===STAFF_PASS){
-        closeModal("staffLoginModal"); setStaff(true); notify("Staff Mode Unlocked");
-      }else staffLoginMsg.style.display="block";
+    function exitStaff(){ document.body.classList.remove("staff"); render(); }
+    function saveAll(){ localStorage.setItem(KEY, JSON.stringify(items)); alert("Saved!"); }
+    function addItem(type){
+      const text = prompt("লেখা দাও:", type==="circle"?"New Circle":"New Box") || "Item";
+      items.push({id:Date.now(),type,text,x:40,y:280,w:type==="circle"?150:220,h:type==="circle"?150:110,bg:"#ffffff",color:"#0f172a"});
+      render(); saveAll();
     }
-    function setStaff(on){
-      document.body.classList.toggle("staff",!!on);
-      if(on){ state.maintenanceMode=true; persist(true); }
-      ctxMenu.style.display="none"; render();
-    }
-    function toggleMaintenance(){ state.maintenanceMode=!state.maintenanceMode; persist(true); render(); }
-    function toggleAutoSwipe(){ state.autoSwipe=!state.autoSwipe; persist(true); render(); notify(state.autoSwipe?"Auto Swipe ON":"Auto Swipe OFF"); }
-    function editSwipeSpeed(){
-      const v = parseFloat(prompt("Auto swipe interval in seconds (e.g. 2, 3, 4):", state.swipeSec||4));
-      if(!isNaN(v) && v>=0.5){ state.swipeSec=v; persist(true); render(); }
-    }
-
-    function persist(silent=false){
-      try{
-        localStorage.setItem(KEY, JSON.stringify(state));
-        if(ch) ch.postMessage({type:"MAINT",mode:!!state.maintenanceMode,msg:state.maintenanceMessage});
-        if(!silent) notify("Saved!");
-        return true;
-      }catch{ notify("Storage full! Smaller image use karo."); return false; }
-    }
-    function saveState(){ persist(false); }
-    function saveAndExitStaff(){ state.maintenanceMode=false; persist(true); setStaff(false); notify("Saved & exited"); }
-
-    if(ch){
-      ch.onmessage=(e)=>{
-        if(e.data && e.data.type==="MAINT" && !isStaff()){
-          state.maintenanceMode=!!e.data.mode;
-          if(e.data.msg) state.maintenanceMessage=e.data.msg;
-          render();
-        }
-      };
-    }
-
-    function compressImage(file, maxW=860, quality=0.72, cb){
-      const r = new FileReader();
-      r.onload=()=>{
-        const img = new Image();
-        img.onload=()=>{
-          const ratio = Math.min(1, maxW/img.width);
-          const c = document.createElement("canvas");
-          c.width = Math.max(1, Math.round(img.width*ratio));
-          c.height = Math.max(1, Math.round(img.height*ratio));
-          c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-          cb(c.toDataURL("image/jpeg", quality));
-        };
-        img.src = r.result;
-      };
-      r.readAsDataURL(file);
-    }
-
-    function cycleSlide(d){
-      heroInner.classList.add("swiping");
-      setTimeout(()=>{
-        state.slideIdx=(state.slideIdx+d+state.slides.length)%state.slides.length;
-        renderHero();
-        heroInner.classList.remove("swiping");
-      }, 220);
-    }
-    setInterval(()=>{
-      if(state.autoSwipe && !isStaff() && state.slides.length>1) cycleSlide(1);
-    }, Math.max(1500, (state.swipeSec||4)*1000));
-
-    function editSlideText(){
-      const s=state.slides[state.slideIdx];
-      s.main=prompt("Headline:",s.main)??s.main;
-      s.ribbon=prompt("Ribbon:",s.ribbon)??s.ribbon;
-      s.cta.title=prompt("CTA Title:",s.cta.title)??s.cta.title;
-      s.cta.sub=prompt("CTA Subtitle:",s.cta.sub)??s.cta.sub;
-      renderHero(); persist(true);
-    }
-
-    document.addEventListener("click",()=>ctxMenu.style.display="none");
-    function openCtx(e,target){
-      if(!isStaff()) return;
-      e.preventDefault(); e.stopPropagation();
-      ctxTarget=target;
-      ctxMenu.style.left=Math.min(e.clientX,window.innerWidth-225)+"px";
-      ctxMenu.style.top=Math.min(e.clientY,window.innerHeight-290)+"px";
-      ctxMenu.style.display="block";
-    }
-    function ctxAction(act){
-      const t=ctxTarget; ctxMenu.style.display="none"; if(!t) return;
-      if(act==="img"){ openMedia(t); return; }
-      if(act==="color"){ openColor(t); return; }
-      if(act==="size"){
-        if(t.startsWith("course:")){ const c=state.courses[t.split(":")[1]]; const v=parseFloat(prompt("Card size (0.8 to 1.4):",c.size||1)); if(!isNaN(v)) c.size=Math.min(1.4,Math.max(0.8,v)); }
-        else if(t.startsWith("custom:")){ const b=state.customBoxes[t.split(":")[1]]; const v=parseFloat(prompt("Box scale (0.7 to 1.6):",b.scale||1)); if(!isNaN(v)) b.scale=Math.min(1.6,Math.max(0.7,v)); }
-        render(); persist(true); return;
-      }
-      const sh=act.startsWith("shape-")?act.replace("shape-",""):null;
-      if(t==="hero"){ if(act==="reset"||act==="del") state.slides[state.slideIdx].bgImg=""; }
-      else if(t==="cta"){ const c=state.slides[state.slideIdx].cta; if(sh)c.shape=sh; if(act==="reset"){c.img="";c.shape="card";c.panX=0;c.panY=0;c.scale=1;} }
-      else if(t==="logo"){ if(sh)state.logo.shape=sh; if(act==="reset"){state.logo.img="";state.logo.shape="round";state.logo.panX=0;state.logo.panY=0;state.logo.scale=1;} }
-      else if(t.startsWith("course:")){ const c=state.courses[t.split(":")[1]]; if(sh)c.shape=sh; if(act==="reset"){c.img="";c.color="";c.shape="card";c.size=1;} if(act==="del")state.courses.splice(t.split(":")[1],1); }
-      else if(t.startsWith("notice:")){ const i=t.split(":")[1]; if(act==="del")state.notices.splice(i,1); if(act==="reset")state.notices[i].color=""; }
-      else if(t.startsWith("custom:")){ const i=t.split(":")[1]; if(sh)state.customBoxes[i].shape=sh; if(act==="del")state.customBoxes.splice(i,1); if(act==="reset"){state.customBoxes[i].x=0;state.customBoxes[i].y=0;state.customBoxes[i].color="";state.customBoxes[i].scale=1;} }
-      render(); persist(true);
-    }
-
-    function openColor(target){
-      colorTarget=target;
-      let cur="#0a2d5c";
-      if(target==="hero") cur=state.slides[state.slideIdx].bgColor||"#072247";
-      else if(target==="cta") cur=state.slides[state.slideIdx].cta.bg||"#f5b700";
-      else if(target.startsWith("course:")) cur=state.courses[target.split(":")[1]].color||"#f8fafc";
-      else if(target.startsWith("notice:")) cur=state.notices[target.split(":")[1]].color||"#f8fafc";
-      else if(target.startsWith("custom:")) cur=state.customBoxes[target.split(":")[1]].color||"#ffffff";
-      colorWheel.value=(cur.startsWith("#")&&cur.length===7)?cur:"#0a2d5c";
-      colorText.value=cur; colorModal.classList.add("open");
-    }
-    function applyColor(val){
-      const v=val||"";
-      if(colorTarget==="hero") state.slides[state.slideIdx].bgColor=v||"#072247";
-      else if(colorTarget==="cta") state.slides[state.slideIdx].cta.bg=v||"#f5b700";
-      else if(colorTarget.startsWith("course:")) state.courses[colorTarget.split(":")[1]].color=v;
-      else if(colorTarget.startsWith("notice:")) state.notices[colorTarget.split(":")[1]].color=v;
-      else if(colorTarget.startsWith("custom:")) state.customBoxes[colorTarget.split(":")[1]].color=v;
-      closeModal("colorModal"); render(); persist(true);
-    }
-
-    function openMedia(target){
-      mediaTarget=target; draftImg=""; draftScale=1; draftPanX=0; draftPanY=0; draftShape="card";
-      const s=state.slides[state.slideIdx];
-      if(target==="logo"){ draftImg=state.logo.img; draftScale=state.logo.scale||1; draftPanX=state.logo.panX||0; draftPanY=state.logo.panY||0; draftShape=state.logo.shape||"round"; }
-      else if(target==="hero"){ draftImg=s.bgImg||""; draftShape="square"; }
-      else if(target==="cta"){ draftImg=s.cta.img||""; draftScale=s.cta.scale||1; draftPanX=s.cta.panX||0; draftPanY=s.cta.panY||0; draftShape=s.cta.shape||"card"; }
-      else if(target.startsWith("course:")){ const c=state.courses[target.split(":")[1]]; draftImg=c.img||""; draftScale=c.scale||1; draftPanX=c.panX||0; draftPanY=c.panY||0; draftShape=c.shape||"card"; }
-      else if(target.startsWith("custom:")){ const b=state.customBoxes[target.split(":")[1]]; draftImg=b.img||""; draftShape=b.shape||"card"; }
-      else if(target.startsWith("student:")){ const st=state.successStudents[target.split(":")[1]]; draftImg=st.img||""; draftScale=st.scale||1; draftPanX=st.panX||0; draftPanY=st.panY||0; draftShape="round"; }
-      mScale.value=draftScale; mPanX.value=draftPanX; mPanY.value=draftPanY; mShape.value=draftShape;
-      syncPrev(); mediaModal.classList.add("open");
-    }
-    function onCompressedFile(e){ const f=e.target.files[0]; if(!f) return; compressImage(f,860,0.72,u=>{draftImg=u;syncPrev();}); }
-    function clearImg(){ draftImg=""; syncPrev(); }
-    function syncPrev(){
-      draftScale=+mScale.value; draftPanX=+mPanX.value; draftPanY=+mPanY.value; draftShape=mShape.value;
-      mPrev.innerHTML = draftImg
-        ? `<img class="shape-${draftShape}" src="${draftImg}" style="max-width:100%;max-height:170px;transform:translate(${draftPanX}px,${draftPanY}px) scale(${draftScale})">`
-        : `<span style="color:#fff;font-weight:700">No image selected</span>`;
-    }
-    function applyMedia(){
-      const s=state.slides[state.slideIdx];
-      if(mediaTarget==="logo") Object.assign(state.logo,{img:draftImg,scale:draftScale,panX:draftPanX,panY:draftPanY,shape:draftShape});
-      else if(mediaTarget==="hero") s.bgImg=draftImg;
-      else if(mediaTarget==="cta") Object.assign(s.cta,{img:draftImg,scale:draftScale,panX:draftPanX,panY:draftPanY,shape:draftShape});
-      else if(mediaTarget.startsWith("course:")) Object.assign(state.courses[mediaTarget.split(":")[1]],{img:draftImg,scale:draftScale,panX:draftPanX,panY:draftPanY,shape:draftShape});
-      else if(mediaTarget.startsWith("custom:")) Object.assign(state.customBoxes[mediaTarget.split(":")[1]],{img:draftImg,shape:draftShape});
-      else if(mediaTarget.startsWith("student:")) Object.assign(state.successStudents[mediaTarget.split(":")[1]],{img:draftImg,scale:draftScale,panX:draftPanX,panY:draftPanY});
-      closeModal("mediaModal"); render(); persist(true);
-    }
-
-    function addCourse(){ const title=prompt("Course name:"); if(!title) return; state.courses.push({title,sub:"Special Batch",img:"",scale:1,panX:0,panY:0,size:1,shape:"card",color:""}); render(); persist(true); }
-    function addNotice(){ const text=prompt("Notice text:"); if(!text) return; state.notices.forEach(n=>n.top=false); state.notices.unshift({text,top:true,color:""}); render(); persist(true); }
-    function addSuccessStudent(){
-      const name=prompt("Student Name:","রাহুল বিশ্বাস"); if(!name) return;
-      const exam=prompt("Exam / Post:","WBP SI")||"Govt. Exam";
-      const review=prompt("Review:","খুব ভালো গাইডেন্স পেয়েছি।")||"";
-      state.successStudents.unshift({name,exam,rank:"Selected",review,img:"",scale:1,panX:0,panY:0});
-      render(); persist(true);
-    }
-    function addCustomBox(type){
-      const title=prompt("Box label:",type==="banner"?"Announcement Banner":"Custom Box")||"Box";
-      state.customBoxes.push({type,title,img:"",color:"#ffffff",shape:type==="round"?"round":"card",scale:1,x:0,y:0});
-      render(); persist(true);
-    }
-    function editContactSetup(){
-      state.contactPhone=prompt("Phone Number (e.g. +919876543210):",state.contactPhone||"")??state.contactPhone;
-      state.contactWA=prompt("WhatsApp Link (e.g. https://wa.me/919876543210):",state.contactWA||"https://wa.me/")??state.contactWA;
-      state.contactText=prompt("Footer Contact:",state.contactText)??state.contactText;
-      state.maintenanceMessage=prompt("Maintenance Popup Text:",state.maintenanceMessage)??state.maintenanceMessage;
-      render(); persist(true);
-    }
-    function triggerCall(){
-      const num=(state.contactPhone||"").replace(/[^\d+]/g,"");
-      if(!num){ editContactSetup(); return; }
-      window.location.href="tel:"+num;
-    }
-
-    function bindCanvasDrag(el, idx){
-      if(!isStaff()||!el) return;
-      let sx=0,sy=0,bx=state.customBoxes[idx].x||0,by=state.customBoxes[idx].y||0,moved=false;
-      el.onpointerdown=(e)=>{
-        if(e.button!==0||e.target.tagName==="BUTTON") return;
-        e.stopPropagation(); moved=false; sx=e.clientX; sy=e.clientY;
-        bx=state.customBoxes[idx].x||0; by=state.customBoxes[idx].y||0;
-        el.setPointerCapture(e.pointerId);
-        const onMove=(ev)=>{ const dx=ev.clientX-sx,dy=ev.clientY-sy; if(Math.hypot(dx,dy)>4)moved=true; el.style.transform=`translate(${bx+dx}px,${by+dy}px) scale(${state.customBoxes[idx].scale||1})`; };
-        const onUp=(ev)=>{
-          el.releasePointerCapture(ev.pointerId); el.removeEventListener("pointermove",onMove); el.removeEventListener("pointerup",onUp);
-          if(moved){ state.customBoxes[idx].x=Math.round(bx+(ev.clientX-sx)); state.customBoxes[idx].y=Math.round(by+(ev.clientY-sy)); persist(true); }
-        };
-        el.addEventListener("pointermove",onMove); el.addEventListener("pointerup",onUp);
-      };
-    }
-
-    function renderHero(){
-      const s=state.slides[state.slideIdx];
-      heroBanner.style.backgroundColor=s.bgColor||"#072247";
-      heroBanner.style.backgroundImage=s.bgImg?`linear-gradient(rgba(7,34,71,.5),rgba(7,34,71,.5)),url('${s.bgImg}')`:"";
-      heroTitle.innerHTML=`${s.main}<br><span style="color:var(--gold)">${s.brand}</span>`;
-      heroRibbon.textContent=s.ribbon;
-      heroChecks.innerHTML=(s.checks||[]).map(x=>`<div>✔ ${x}</div>`).join("");
-      ctaBox.className=`cta-box shape-${s.cta.shape||'card'}`;
-      ctaBox.style.background=s.cta.bg||"var(--gold)";
-      ctaBox.innerHTML=`${s.cta.img?`<img class="cta-bg-img" src="${s.cta.img}" style="transform:translate(${s.cta.panX||0}px,${s.cta.panY||0}px) scale(${s.cta.scale||1})">`:""}<div class="cta-content"><div style="font-size:1.25rem">${s.cta.title}</div><small>${s.cta.sub}</small></div>`;
-      slideDots.innerHTML=state.slides.map((_,i)=>`<button type="button" class="sdot ${i===state.slideIdx?'on':''}" onclick="state.slideIdx=${i};renderHero()"></button>`).join("");
-    }
+    function editText(id){ const it=items.find(x=>x.id===id); it.text=prompt("নতুন লেখা:",it.text)??it.text; render(); saveAll(); }
+    function editBg(id){ const it=items.find(x=>x.id===id); const c=prompt("রঙ (যেমন #0a2d5c বা red):",it.bg)??it.bg; it.bg=c; render(); saveAll(); }
+    function delItem(id){ items=items.filter(x=>x.id!==id); render(); saveAll(); }
 
     function render(){
-      document.body.classList.toggle("maint-locked",!!state.maintenanceMode);
-      maintBtn.textContent="Maint Lock: "+(state.maintenanceMode?"ON":"OFF");
-      autoSwipeBtn.textContent="Auto Swipe: "+(state.autoSwipe?"ON":"OFF");
-      maintMessage.textContent=state.maintenanceMessage;
-      fabWaLink.href=state.contactWA||"#";
-      document.body.classList.toggle("has-custom",state.customBoxes.length>0);
-
-      logoSlot.className=`logo-hit shape-${state.logo.shape||'round'}`;
-      logoSlot.style.background=state.logo.color||"#fff";
-      logoSlot.innerHTML=state.logo.img?`<img src="${state.logo.img}" style="width:100%;height:100%;object-fit:cover;transform:translate(${state.logo.panX||0}px,${state.logo.panY||0}px) scale(${state.logo.scale||1})">`:`<strong style="color:var(--navy)">YSA</strong>`;
-
-      navRow.innerHTML=state.nav.map((n,i)=>`<span class="nav-item"><a href="#${n.link}" class="${i===0?'on':''}">${n.label}</a></span>`).join("");
-      renderHero();
-      stripGrid.innerHTML=state.strips.map(t=>`<div class="sitem"><span>★</span><span>${t}</span></div>`).join("");
-
-      coursesGrid.innerHTML=state.courses.map((c,i)=>`
-        <div class="ccard shape-${c.shape||'card'}" style="${c.color?`background:${c.color};`:''}transform:scale(${c.size||1})" oncontextmenu="openCtx(event,'course:${i}')">
-          <div class="logo-hit shape-round" onclick="isStaff()&&openMedia('course:${i}')">${c.img?`<img src="${c.img}" style="width:100%;height:100%;object-fit:cover;transform:translate(${c.panX||0}px,${c.panY||0}px) scale(${c.scale||1})">`:`<strong>${c.title}</strong>`}</div>
-          <strong>${c.title}</strong><small>${c.sub}</small>
-          <div class="edit-strip">
-            <button type="button" class="b" onclick="state.courses[${i}].title=prompt('Title:',state.courses[${i}].title)??state.courses[${i}].title;state.courses[${i}].sub=prompt('Subtitle:',state.courses[${i}].sub)??state.courses[${i}].sub;render();persist(true)">Text</button>
-            <button type="button" class="b" onclick="openColor('course:${i}')">Color</button>
-            <button type="button" class="b" onclick="openMedia('course:${i}')">Img</button>
-            <button type="button" class="b del" onclick="state.courses.splice(${i},1);render();persist(true)">Del</button>
+      canvas.innerHTML = items.map(it=>`
+        <div class="item ${it.type}" data-id="${it.id}" style="left:${it.x}px;top:${it.y}px;width:${it.type==='banner'?'100%':it.w+'px'};height:${it.h}px;background:${it.bg};color:${it.color}">
+          <strong>${it.text}</strong>
+          <div class="tools">
+            <button type="button" class="b" onclick="event.stopPropagation();editText(${it.id})">Text</button>
+            <button type="button" class="b" onclick="event.stopPropagation();editBg(${it.id})">Color</button>
+            <button type="button" class="b del" onclick="event.stopPropagation();delItem(${it.id})">Del</button>
           </div>
-        </div>`).join("");
+          <div class="resize-handle" data-resize="${it.id}"></div>
+        </div>
+      `).join("");
 
-      noticeList.innerHTML=state.notices.map((n,i)=>`
-        <li class="${n.top?'top-notice':''}" style="${n.color?`background:${n.color}`:''}" oncontextmenu="openCtx(event,'notice:${i}')">
-          <div><span class="badge">${n.top?'LATEST':'NEW'}</span> <strong>${n.text}</strong></div>
-          <div class="edit-strip" style="justify-content:flex-start">
-            <button type="button" class="b" onclick="state.notices[${i}].text=prompt('Notice:',state.notices[${i}].text)??state.notices[${i}].text;render();persist(true)">Edit</button>
-            <button type="button" class="b" onclick="openColor('notice:${i}')">Color</button>
-            <button type="button" class="b del" onclick="state.notices.splice(${i},1);render();persist(true)">Del</button>
-          </div>
-        </li>`).join("");
-
-      featList.innerHTML=state.features.map((f,i)=>`
-        <li style="min-height:auto;padding:8px">✔ ${f}
-          <div class="edit-strip" style="justify-content:flex-start">
-            <button type="button" class="b" onclick="state.features[${i}]=prompt('Feature:',state.features[${i}])??state.features[${i}];render();persist(true)">Edit</button>
-          </div>
-        </li>`).join("");
-
-      liveBox.style.backgroundColor=state.live.color||"#082752";
-      liveBox.style.backgroundImage=state.live.img?`linear-gradient(rgba(8,39,82,.65),rgba(20,77,148,.65)),url('${state.live.img}')`:"";
-      liveBox.innerHTML=`<strong>${state.live.title}</strong><div style="font-size:1.2rem;font-weight:900">${state.live.text}</div><div class="edit-strip" style="justify-content:flex-start"><button type="button" class="b" onclick="state.live.text=prompt('Live text:',state.live.text)??state.live.text;render();persist(true)">Edit</button></div>`;
-
-      ytBox.style.backgroundColor=state.yt.color||"#b91c1c";
-      ytBox.style.backgroundImage=state.yt.img?`linear-gradient(rgba(185,28,28,.65),rgba(185,28,28,.65)),url('${state.yt.img}')`:"";
-      ytBox.innerHTML=`<strong>${ytTitleText()}</strong><small>${state.yt.sub}</small><a href="${state.yt.url||'#'}" target="_blank" rel="noopener">${state.yt.btnText}</a><div class="edit-strip"><button type="button" class="b" onclick="state.yt.url=prompt('YouTube URL:',state.yt.url||'#')??state.yt.url;render();persist(true)">URL</button></div>`;
-
-      successGrid.innerHTML=state.successStudents.map((st,i)=>`
-        <div class="scard">
-          <div class="scard-top">
-            <img class="savatar" src="${st.img||'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><rect width=%2264%22 height=%2264%22 fill=%22%230a2d5c%22/><text x=%2232%22 y=%2240%22 fill=%22%23f5b700%22 font-size=%2222%22 text-anchor=%22middle%22>★</text></svg>'}" style="transform:translate(${st.panX||0}px,${st.panY||0}px) scale(${st.scale||1})" onclick="isStaff()&&openMedia('student:${i}')">
-            <div><strong>${st.name}</strong><br><small>${st.exam}</small><br><span class="srank">${st.rank}</span></div>
-          </div>
-          <small style="color:#334155;line-height:1.5">${st.review}</small>
-          <div class="edit-strip" style="justify-content:flex-start">
-            <button type="button" class="b" onclick="state.successStudents[${i}].name=prompt('Name:',state.successStudents[${i}].name)??state.successStudents[${i}].name;state.successStudents[${i}].review=prompt('Review:',state.successStudents[${i}].review)??state.successStudents[${i}].review;render();persist(true)">Edit</button>
-            <button type="button" class="b" onclick="openMedia('student:${i}')">Img</button>
-            <button type="button" class="b del" onclick="state.successStudents.splice(${i},1);render();persist(true)">Del</button>
-          </div>
-        </div>`).join("");
-
-      customCanvas.innerHTML=state.customBoxes.map((b,i)=>`
-        <div class="cbox ${b.type==='round'?'round-box':''} ${b.type==='banner'?'banner-box':''} shape-${b.shape||'card'}" id="cbox-${i}" style="background:${b.color||'#fff'};transform:translate(${b.x||0}px,${b.y||0}px) scale(${b.scale||1})" oncontextmenu="openCtx(event,'custom:${i}')">
-          ${b.img?`<img src="${b.img}" alt="" style="max-width:100%;max-height:85px;object-fit:contain">`:""}<strong>${b.title}</strong>
-          <div class="edit-strip"><button type="button" class="b" onclick="state.customBoxes[${i}].title=prompt('Label:',state.customBoxes[${i}].title)??state.customBoxes[${i}].title;render();persist(true)">Text</button><button type="button" class="b del" onclick="state.customBoxes.splice(${i},1);render();persist(true)">Del</button></div>
-        </div>`).join("");
-      state.customBoxes.forEach((_,i)=>bindCanvasDrag(document.getElementById("cbox-"+i),i));
-      ftrContact.textContent=state.contactText+(state.contactPhone?` | Tel: ${state.contactPhone}`:"");
+      if(!isStaff()) return;
+      canvas.querySelectorAll(".item").forEach(el=>{
+        const id = +el.dataset.id, it = items.find(x=>x.id===id);
+        el.onpointerdown = (e)=>{
+          if(e.target.tagName==="BUTTON") return;
+          const isResize = e.target.dataset.resize === String(id);
+          const sx=e.clientX, sy=e.clientY, ox=it.x, oy=it.y, ow=it.w, oh=it.h;
+          el.setPointerCapture(e.pointerId);
+          const move = (ev)=>{
+            if(isResize){
+              it.w = Math.max(90, ow + ev.clientX - sx);
+              it.h = Math.max(50, oh + ev.clientY - sy);
+              el.style.width = it.w+"px"; el.style.height = it.h+"px";
+            }else if(it.type!=="banner"){
+              it.x = Math.max(0, ox + ev.clientX - sx);
+              it.y = Math.max(0, oy + ev.clientY - sy);
+              el.style.left = it.x+"px"; el.style.top = it.y+"px";
+            }
+          };
+          const up = ()=>{ el.removeEventListener("pointermove",move); el.removeEventListener("pointerup",up); localStorage.setItem(KEY, JSON.stringify(items)); };
+          el.addEventListener("pointermove",move); el.addEventListener("pointerup",up);
+        };
+      });
     }
-    function ytTitleText(){ return state.yt.title || "Subscribe Our YouTube Channel"; }
     render();
   </script>
 </body>
