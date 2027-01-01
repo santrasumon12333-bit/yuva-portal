@@ -779,152 +779,64 @@ syncHistoryButtons();
     }
     render();
   </script>
-  <script>
+ <script>
 (function () {
-  if (!window.state || typeof window.render !== "function") return;
-
-  // 1. Enroll Outdoor বাটন (না থাকলে যোগ করবে)
-  const ensureEnrollOutdoor = () => {
-    if (document.getElementById("enrollOutdoorBtn")) return;
-    const btn = document.createElement("a");
-    btn.id = "enrollOutdoorBtn";
-    btn.href = "#courses";
-    btn.textContent = "Enroll Outdoor";
-    btn.style.cssText =
-      "position:fixed;left:14px;bottom:16px;z-index:9985;background:#f5b700;color:#0a2d5c;font-weight:800;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22);";
-    document.body.appendChild(btn);
-  };
-
-  // 2. Subscribe বক্সে Del/Hide বাটন যোগ করা
-  const addSubscribeDelete = () => {
-    document.querySelectorAll("*").forEach((el) => {
-      if (el.dataset.subPatched) return;
-      const txt = (el.innerText || "").trim();
-      if (
-        el.childElementCount <= 6 &&
-        txt.includes("Subscribe Our YouTube Channel") &&
-        txt.includes("Subscribe Now")
-      ) {
-        el.dataset.subPatched = "1";
-        el.style.position = "relative";
-        const del = document.createElement("button");
-        del.type = "button";
-        del.textContent = "Del";
-        del.style.cssText =
-          "position:absolute;top:8px;right:8px;z-index:20;background:#dc2626;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:700;cursor:pointer;";
-        del.onclick = (e) => {
-          e.stopPropagation();
-          state.hideSubscribeBox = true;
-          if (typeof saveState === "function") saveState();
-          render();
-        };
-        el.appendChild(del);
-      }
-    });
-    if (state.hideSubscribeBox) {
-      document.querySelectorAll("*").forEach((el) => {
-        const txt = (el.innerText || "").trim();
-        if (
-          el.childElementCount <= 7 &&
-          txt.includes("Subscribe Our YouTube Channel") &&
-          txt.includes("Subscribe Now")
-        ) {
-          el.style.display = "none";
-        }
-      });
+  function runFixes() {
+    if (!document.getElementById("enrollOutdoorBtn")) {
+      const btn = document.createElement("a");
+      btn.id = "enrollOutdoorBtn";
+      btn.href = "#courses";
+      btn.textContent = "Enroll Outdoor";
+      btn.style.cssText = "position:fixed;left:14px;bottom:16px;z-index:99999;background:#f5b700;color:#0a2d5c;font-weight:800;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);";
+      document.body.appendChild(btn);
     }
-  };
 
-  // 3. স্টাডি/কোর্স কার্ডে "+ Add Material" বাটন ও লিস্ট
-  const addCourseMaterials = () => {
-    if (!Array.isArray(state.courseMaterials)) state.courseMaterials = {};
     document.querySelectorAll("button").forEach((b) => {
       if (b.textContent.trim() !== "Edit") return;
       const card = b.parentElement;
-      if (!card || card.dataset.matPatched) return;
-      const label = (card.innerText || "").split("\n")[0].trim();
-      if (
-        !/Live Classes|Study Material|Mock Test|Expert Guidance|Active Community/i.test(label)
-      ) return;
-      card.dataset.matPatched = "1";
+      if (!card || card.dataset.matDone) return;
+      const txt = card.innerText || "";
+      if (!/Live Classes|Study Material|Mock Test|Expert Guidance|Active Community/i.test(txt)) return;
+      card.dataset.matDone = "1";
 
       const addBtn = document.createElement("button");
       addBtn.type = "button";
       addBtn.textContent = "+ Material";
-      addBtn.style.cssText =
-        "margin-left:6px;background:#0a2d5c;color:#fff;border:none;border-radius:6px;padding:4px 8px;font-weight:700;cursor:pointer;";
+      addBtn.style.cssText = "margin-left:6px;background:#0a2d5c;color:#fff;border:none;border-radius:6px;padding:4px 8px;font-weight:700;cursor:pointer;";
       addBtn.onclick = (e) => {
         e.stopPropagation();
         const title = prompt("মেটেরিয়ালের নাম লেখো:");
         if (!title) return;
-        const url = prompt("PDF / ভিডিও / লিঙ্ক URL দাও (ঐচ্ছিক):") || "";
-        state.courseMaterials[label] = state.courseMaterials[label] || [];
-        state.courseMaterials[label].push({ title, url });
-        if (typeof saveState === "function") saveState();
-        render();
+        const url = prompt("লিংক / PDF URL (ঐচ্ছিক):") || "";
+        const item = document.createElement(url ? "a" : "span");
+        item.textContent = "📄 " + title;
+        if (url) { item.href = url; item.target = "_blank"; item.rel = "noopener"; }
+        item.style.cssText = "display:inline-block;margin:6px 6px 0 0;font-size:12px;background:#eef3f8;color:#0a2d5c;padding:3px 8px;border-radius:999px;text-decoration:none;";
+        card.appendChild(item);
       };
       b.insertAdjacentElement("afterend", addBtn);
+    });
 
-      const items = state.courseMaterials[label] || [];
-      if (items.length) {
-        const list = document.createElement("div");
-        list.style.cssText = "margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;";
-        items.forEach((it) => {
-          const a = document.createElement(it.url ? "a" : "span");
-          a.textContent = "📄 " + it.title;
-          if (it.url) { a.href = it.url; a.target = "_blank"; a.rel = "noopener"; }
-          a.style.cssText =
-            "font-size:12px;background:#eef3f8;color:#0a2d5c;padding:3px 8px;border-radius:999px;text-decoration:none;";
-          list.appendChild(a);
-        });
-        card.appendChild(list);
+    document.querySelectorAll("*").forEach((el) => {
+      if (el.dataset.subDelDone) return;
+      const t = (el.innerText || "").trim();
+      if (el.childElementCount <= 6 && t.includes("Subscribe Our YouTube Channel") && t.includes("Subscribe Now")) {
+        el.dataset.subDelDone = "1";
+        el.style.position = "relative";
+        const del = document.createElement("button");
+        del.type = "button";
+        del.textContent = "Del";
+        del.style.cssText = "position:absolute;top:8px;right:8px;z-index:50;background:#dc2626;color:#fff;border:none;border-radius:6px;padding:4px 9px;font-weight:700;cursor:pointer;";
+        del.onclick = (e) => { e.stopPropagation(); el.style.display = "none"; };
+        el.appendChild(del);
       }
     });
-  };
+  }
 
-  // 4. হিরোর ভেতরের লেখা/বক্স সরানোর (Alt+Drag) ও ইমেজ transform ধরে রাখার হেল্পার
-  const enableHeroMove = () => {
-    const targets = document.querySelectorAll(
-      ".hero-card, .hero-overlay, [class*='hero'] h1, [class*='hero'] h2, [class*='hero'] p"
-    );
-    targets.forEach((el, idx) => {
-      if (el.dataset.dragReady) return;
-      el.dataset.dragReady = "1";
-      const key = "heroPos_" + idx;
-      if (state[key]) {
-        el.style.transform = `translate(${state[key].x}px, ${state[key].y}px)`;
-      }
-      el.addEventListener("mousedown", (e) => {
-        if (!document.body.classList.contains("staff") || !e.altKey) return;
-        e.preventDefault();
-        const startX = e.clientX, startY = e.clientY;
-        const base = state[key] || { x: 0, y: 0 };
-        const onMove = (ev) => {
-          const x = base.x + (ev.clientX - startX);
-          const y = base.y + (ev.clientY - startY);
-          el.style.transform = `translate(${x}px, ${y}px)`;
-          state[key] = { x, y };
-        };
-        const onUp = () => {
-          window.removeEventListener("mousemove", onMove);
-          window.removeEventListener("mouseup", onUp);
-          if (typeof saveState === "function") saveState();
-        };
-        window.addEventListener("mousemove", onMove);
-        window.addEventListener("mouseup", onUp);
-      });
-    });
-  };
-
-  const origRender = window.render;
-  window.render = function () {
-    origRender.apply(this, arguments);
-    ensureEnrollOutdoor();
-    addSubscribeDelete();
-    addCourseMaterials();
-    enableHeroMove();
-  };
-  window.render();
+  window.addEventListener("load", () => {
+    runFixes();
+    setInterval(runFixes, 1200);
+  });
 })();
 </script>
 </body>
