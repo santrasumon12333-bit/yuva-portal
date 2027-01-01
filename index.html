@@ -19,7 +19,6 @@
     body.maint-locked:not(.staff){overflow:hidden}
     .maint-card{width:100%;max-width:520px;background:#fff;border-radius:18px;padding:26px 22px;text-align:center;border:3px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.38);display:grid;gap:12px}
 
-    /* Stacked vertical pill buttons for Call & WhatsApp */
     .float-stack{position:fixed;right:14px;bottom:16px;z-index:9980;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
     body.maint-locked:not(.staff) .float-stack{display:none}
     .pill-btn{min-width:142px;height:46px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:#fff;font-weight:900;font-size:.9rem;border:2.5px solid #fff;box-shadow:0 10px 24px rgba(15,23,42,.3);cursor:pointer}
@@ -47,7 +46,6 @@
     .shape-star{clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
     .shape-heart{clip-path:polygon(50% 88%,14% 52%,14% 26%,32% 14%,50% 28%,68% 14%,86% 26%,86% 52%)}
 
-    /* Universal Movable & Resizable wrapper */
     .movable{position:relative;transition:box-shadow .15s ease}
     body.staff .movable{outline:2px dashed rgba(245,183,0,.85);cursor:grab;z-index:5}
     body.staff .movable:active{cursor:grabbing;z-index:30}
@@ -86,12 +84,13 @@
     .btn-enroll{background:var(--navy);color:#fff;border:none;padding:7px 15px;border-radius:999px;font-weight:800;font-size:.85rem;cursor:pointer;text-decoration:none;display:inline-block}
 
     .nlist{list-style:none;margin:0;padding:12px;display:grid;gap:10px;flex:1}
-    .nlist li{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:6px}
+    .nlist li{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:6px;cursor:pointer}
     .nlist li.top-notice{border:2px solid var(--red);background:#fff5f5;padding:13px}
+    .n-banner{width:100%;max-height:110px;object-fit:cover;border-radius:8px}
     .badge{background:var(--red);color:#fff;font-size:.72rem;padding:2px 7px;border-radius:4px;font-weight:900}
 
     .bot3{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;margin:14px auto 16px}
-    .live{background:linear-gradient(135deg,#082752,#144d94);background-size:cover;background-position:center;color:#fff;border:3px solid var(--red);border-radius:12px;padding:18px;display:grid;gap:8px;align-content:center;min-height:175px;overflow:hidden}
+    .live{background:linear-gradient(135deg,#082752,#144d94);background-size:cover;background-position:center;color:#fff;border:3px solid var(--red);border-radius:12px;padding:18px;display:grid;gap:8px;align-content:center;min-height:175px;overflow:hidden;cursor:pointer}
     .yt{background:linear-gradient(180deg,#ef4444,#b91c1c);background-size:cover;background-position:center;color:#fff;border-radius:12px;padding:18px;text-align:center;display:grid;gap:8px;align-content:center;justify-items:center;min-height:175px;overflow:hidden}
     .yt a{background:#fff;color:var(--red);text-decoration:none;padding:7px 14px;border-radius:8px;font-weight:900}
 
@@ -104,7 +103,7 @@
 
     #customZone{display:none;margin:14px auto 24px;background:#fff;border:2px dashed var(--navy);border-radius:14px;padding:16px}
     body.staff #customZone,.has-custom #customZone{display:block}
-    .custom-canvas{position:relative;min-height:220px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+    .custom-canvas{position:relative;min-height:200px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
     .cbox{background:#fff;border:2px solid var(--navy2);padding:12px;display:grid;gap:6px;place-items:center;text-align:center;min-width:140px;min-height:110px}
     .cbox.round-box{width:150px;height:150px;border-radius:50%}
     .cbox.pill-box{border-radius:999px;min-height:56px;padding:8px 18px}
@@ -131,11 +130,12 @@
 
     .modal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px}
     .modal.open{display:flex}
-    .mcard{background:#fff;color:var(--text);width:100%;max-width:540px;border-radius:14px;padding:20px;display:grid;gap:12px;border:2px solid var(--navy);max-height:90vh;overflow:auto}
+    .mcard{background:#fff;color:var(--text);width:100%;max-width:600px;border-radius:14px;padding:20px;display:grid;gap:12px;border:2px solid var(--navy);max-height:90vh;overflow:auto}
     .row{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:.85rem;font-weight:700}
     .prev{position:relative;height:190px;background:#0f172a;border:2px dashed var(--navy2);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .batch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+    .batch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
     .batch-box{border:1.5px solid var(--navy2);border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:6px}
+    .batch-box img{width:100%;height:105px;object-fit:cover;border-radius:8px;background:#e2e8f0}
     @media(max-width:900px){.hero-inner,.grid2,.bot3{grid-template-columns:1fr}.hero-inner{padding:20px 42px}}
   </style>
 </head>
@@ -154,7 +154,6 @@
     </div>
   </div>
 
-  <!-- Stacked Call & WhatsApp Pill Buttons -->
   <div class="float-stack">
     <button type="button" class="pill-edit" onclick="editContactSetup()">✎ Edit Call / WA</button>
     <button type="button" class="pill-btn call" onclick="triggerCall()">📞 Call Now</button>
@@ -165,16 +164,17 @@
     <strong>ADMIN:</strong>
     <button type="button" class="b active-toggle" id="maintBtn" onclick="toggleMaintenance()">Maint Lock: ON</button>
     <button type="button" class="b active-toggle" id="autoSwipeBtn" onclick="toggleAutoSwipe()">Auto Swipe: ON</button>
-    <button type="button" class="b gold" onclick="editSwipeSpeed()">Swipe Sec</button>
+    <button type="button" class="b gold" onclick="addSlide()">+ Slide</button>
+    <button type="button" class="b del" onclick="delSlide()">- Slide</button>
     <button type="button" class="b gold" onclick="addCustomBox('round')">+ Circle</button>
     <button type="button" class="b gold" onclick="addCustomBox('square')">+ Box</button>
-    <button type="button" class="b gold" onclick="addCustomBox('pill')">+ Pill</button>
     <button type="button" class="b gold" onclick="addCustomBox('banner')">+ Banner</button>
     <button type="button" class="b gold" onclick="addSuccessStudent()">+ Student</button>
     <button type="button" class="b gold" onclick="addCourse()">+ Course</button>
     <button type="button" class="b gold" onclick="addNotice()">+ Notice</button>
-    <button type="button" class="b" onclick="editContactSetup()">Call / WA</button>
-    <button type="button" class="b" onclick="resetTransforms()">Reset Layout</button>
+    <button type="button" class="b" onclick="exportBackup()">Backup JSON</button>
+    <button type="button" class="b" onclick="importBackupInp.click()">Restore JSON</button>
+    <input type="file" id="importBackupInp" accept="application/json" style="display:none" onchange="importBackup(event)">
     <button type="button" class="b ok" onclick="saveState()">Save</button>
     <button type="button" class="b gold" onclick="saveAndExitStaff()">Save &amp; Exit</button>
   </div>
@@ -192,59 +192,33 @@
 
   <div class="modal" id="staffLoginModal">
     <div class="mcard">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>Staff Login</strong>
-        <button type="button" class="b del" onclick="closeModal('staffLoginModal')">✕</button>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Staff Login</strong><button type="button" class="b del" onclick="closeModal('staffLoginModal')">✕</button></div>
       <div class="row"><span>User ID</span><input type="text" id="staffIdInp" autocomplete="username" placeholder="Enter User ID" style="padding:10px;border:1.5px solid var(--navy);border-radius:8px" onkeydown="if(event.key==='Enter')verifyStaffLogin()"></div>
       <div class="row"><span>Password</span><input type="password" id="staffPassInp" autocomplete="current-password" placeholder="Enter Password" style="padding:10px;border:1.5px solid var(--navy);border-radius:8px" onkeydown="if(event.key==='Enter')verifyStaffLogin()"></div>
       <div id="staffLoginMsg" style="color:#dc2626;font-weight:700;display:none">User ID বা Password সঠিক নয়।</div>
-      <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="b" onclick="closeModal('staffLoginModal')">Cancel</button>
-        <button type="button" class="b ok" onclick="verifyStaffLogin()">Login</button>
-      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="b" onclick="closeModal('staffLoginModal')">Cancel</button><button type="button" class="b ok" onclick="verifyStaffLogin()">Login</button></div>
     </div>
   </div>
 
   <div class="modal" id="colorModal">
     <div class="mcard">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>Color Picker</strong>
-        <button type="button" class="b del" onclick="closeModal('colorModal')">✕</button>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Color Picker</strong><button type="button" class="b del" onclick="closeModal('colorModal')">✕</button></div>
       <div class="row"><span>Pick Color</span><input type="color" id="colorWheel" value="#0a2d5c" style="width:72px;height:44px" oninput="colorText.value=this.value"></div>
       <div class="row"><span>Hex / Name</span><input type="text" id="colorText" value="#0a2d5c" style="padding:8px"></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="b" onclick="applyColor('')">Reset</button>
-        <button type="button" class="b ok" onclick="applyColor(colorText.value.trim())">Apply</button>
-      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="b" onclick="applyColor('')">Reset</button><button type="button" class="b ok" onclick="applyColor(colorText.value.trim())">Apply</button></div>
     </div>
   </div>
 
   <div class="modal" id="mediaModal">
     <div class="mcard">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>Image Edit (Pan / Zoom / Shape)</strong>
-        <button type="button" class="b del" onclick="closeModal('mediaModal')">✕</button>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong>Image Edit (Pan / Zoom / Shape)</strong><button type="button" class="b del" onclick="closeModal('mediaModal')">✕</button></div>
       <div class="prev" id="mPrev"></div>
       <div class="row"><span>Upload Image</span><input type="file" accept="image/*" onchange="onCompressedFile(event)"></div>
       <div class="row"><span>Zoom</span><input type="range" id="mScale" min="0.5" max="2.4" step="0.05" value="1" oninput="syncPrev()"></div>
-      <div class="row"><span>Move Left/Right</span><input type="range" id="mPanX" min="-120" max="120" step="2" value="0" oninput="syncPrev()"></div>
-      <div class="row"><span>Move Up/Down</span><input type="range" id="mPanY" min="-120" max="120" step="2" value="0" oninput="syncPrev()"></div>
-      <div class="row"><span>Shape</span>
-        <select id="mShape" onchange="syncPrev()">
-          <option value="card">Rounded Card</option>
-          <option value="round">Circle</option>
-          <option value="square">Square</option>
-          <option value="star">Star</option>
-          <option value="heart">Heart</option>
-        </select>
-      </div>
-      <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="b" onclick="clearImg()">Clear</button>
-        <button type="button" class="b ok" onclick="applyMedia()">Apply</button>
-      </div>
+      <div class="row"><span>Move X</span><input type="range" id="mPanX" min="-120" max="120" step="2" value="0" oninput="syncPrev()"></div>
+      <div class="row"><span>Move Y</span><input type="range" id="mPanY" min="-120" max="120" step="2" value="0" oninput="syncPrev()"></div>
+      <div class="row"><span>Shape</span><select id="mShape" onchange="syncPrev()"><option value="card">Rounded Card</option><option value="round">Circle</option><option value="square">Square</option><option value="star">Star</option><option value="heart">Heart</option></select></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="b" onclick="clearImg()">Clear</button><button type="button" class="b ok" onclick="applyMedia()">Apply</button></div>
     </div>
   </div>
 
@@ -261,9 +235,29 @@
     </div>
   </div>
 
+  <div class="modal" id="classesModal">
+    <div class="mcard">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>Live &amp; Recorded Classes</strong>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="b gold" id="addClassBtn" onclick="addClassItem()">+ Add Class</button>
+          <button type="button" class="b del" onclick="closeModal('classesModal')">✕</button>
+        </div>
+      </div>
+      <div class="batch-grid" id="classesGrid"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="noticeModal">
+    <div class="mcard">
+      <div style="display:flex;justify-content:space-between;align-items:center"><strong id="noticeModalTitle">Notice</strong><button type="button" class="b del" onclick="closeModal('noticeModal')">✕</button></div>
+      <div id="noticeModalBody" style="display:grid;gap:10px"></div>
+    </div>
+  </div>
+
   <div class="top">
     <div class="wrap">
-      <div>Dream Big... Prepare Well... Get Success...</div>
+      <div class="movable" data-mkey="topText">Dream Big... Prepare Well... Get Success...</div>
       <div class="auth-links"><button type="button" class="gold-pill" onclick="openStaffLogin()">Staff Login</button></div>
     </div>
   </div>
@@ -273,8 +267,8 @@
       <div class="brand">
         <div id="logoSlot" class="logo-hit shape-round movable" data-mkey="logo" onclick="isStaff()&&openMedia('logo')" oncontextmenu="openCtx(event,'logo')"></div>
         <div>
-          <div class="bname">Yuva <span>Success</span> Academy</div>
-          <small style="font-weight:700;color:var(--navy2)">Your Success Our Mission</small>
+          <div class="bname movable" data-mkey="brandName">Yuva <span>Success</span> Academy</div>
+          <small class="movable" data-mkey="tagline" style="font-weight:700;color:var(--navy2)">Your Success Our Mission</small>
         </div>
       </div>
       <nav id="navRow"></nav>
@@ -286,8 +280,8 @@
     <button type="button" class="arr r" onclick="cycleSlide(1)">›</button>
     <div class="wrap hero-inner" id="heroInner">
       <div>
-        <h1 id="heroTitle"></h1>
-        <div class="ribbon" id="heroRibbon"></div>
+        <h1 id="heroTitle" class="movable" data-mkey="heroTitle"></h1>
+        <div class="ribbon movable" data-mkey="heroRibbon" id="heroRibbon"></div>
         <div class="checks" id="heroChecks"></div>
         <div class="hero-tools">
           <button type="button" class="b gold" onclick="editSlideText()">Edit Text</button>
@@ -320,7 +314,7 @@
       <div class="phdr"><span>Our Special Features</span></div>
       <ul class="nlist" id="featList"></ul>
     </section>
-    <div class="live movable" data-mkey="live" id="liveBox" oncontextmenu="openCtx(event,'live')"></div>
+    <div class="live movable" data-mkey="live" id="liveBox" onclick="openClassesModal()" oncontextmenu="openCtx(event,'live')"></div>
     <div class="yt movable" data-mkey="yt" id="ytBox" oncontextmenu="openCtx(event,'yt')"></div>
   </div>
 
@@ -353,16 +347,14 @@
   <script>
     const STAFF_ID = "B46729334";
     const STAFF_PASS = "5550";
-    const KEY = "YSA_PORTAL_FULL_V17";
+    const KEY = "YSA_PORTAL_V18";
+    const LEGACY_KEYS = ["YSA_PORTAL_FULL_V17","YSA_PORTAL_V16","YSA_PORTAL_V15"];
 
     const DEF = {
       maintenanceMode:false,
       maintenanceMessage:"আমাদের টিম এখন আপডেটের কাজ করছে। কাজ শেষ হলে অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করো।",
-      autoSwipe:true,
-      swipeSec:4,
-      contactPhone:"",
-      contactWA:"https://wa.me/",
-      contactText:"yuvasuccessacademy@gmail.com | West Bengal",
+      autoSwipe:true, swipeSec:4,
+      contactPhone:"", contactWA:"https://wa.me/", contactText:"yuvasuccessacademy@gmail.com | West Bengal",
       transforms:{},
       logo:{img:"",scale:1,panX:0,panY:0,shape:"round",color:"#ffffff"},
       slideIdx:0,
@@ -379,12 +371,16 @@
         {title:"PSC Clerkship",sub:"Special Batch",img:"",scale:1,panX:0,panY:0,shape:"card",color:"",batches:[]}
       ],
       notices:[
-        {text:"WBP Constable Form Fill Up Notice",top:true,color:""},
-        {text:"PSC Clerkship Exam Date Soon",top:false,color:""},
-        {text:"Railway NTPC New Vacancy Notification",top:false,color:""}
+        {text:"WBP Constable Form Fill Up Notice",top:true,color:"",banner:"",details:"বিস্তারিত বিজ্ঞপ্তি ও আবেদন লিংক শীঘ্রই যুক্ত হবে।",url:"#"},
+        {text:"PSC Clerkship Exam Date Soon",top:false,color:"",banner:"",details:"পরীক্ষার সম্ভাব্য সময়সূচি আপডেট করা হবে।",url:"#"},
+        {text:"Railway NTPC New Vacancy Notification",top:false,color:"",banner:"",details:"নতুন বিজ্ঞপ্তির তথ্য এখানে দেখানো হবে।",url:"#"}
       ],
       features:["Expert Faculty & Quality Content","Easy Learning with Simple Tricks","Regular Mock Test","Exam Oriented Study Plan"],
-      live:{title:"Live Classes",text:"Join Our Live Class!",btnText:"Join Live",img:"",color:"#082752"},
+      live:{title:"Live Classes & Recorded Videos",text:"Tap to view classes & links",btnText:"Open Classes",img:"",color:"#082752"},
+      classes:[
+        {title:"Math Foundation Live",type:"Live",desc:"Daily practice class",banner:"",url:"#"},
+        {title:"GK & Current Affairs",type:"Recorded",desc:"Revision video set",banner:"",url:"#"}
+      ],
       yt:{title:"Subscribe Our YouTube Channel",sub:"Get Free Classes, Tips & Tricks",btnText:"Subscribe Now →",url:"#",img:"",color:"#b91c1c"},
       successStudents:[
         {name:"অরিজিৎ মণ্ডল",exam:"WBP Constable",rank:"Selected 2026",review:"এখানকার প্র্যাকটিস সেট আর গাইডেন্স আমাকে খুব সাহায্য করেছে।",img:"",scale:1,panX:0,panY:0},
@@ -400,7 +396,10 @@
 
     function loadState(){
       try{
-        const raw = localStorage.getItem(KEY);
+        let raw = localStorage.getItem(KEY);
+        if(!raw){
+          for(const k of LEGACY_KEYS){ const old = localStorage.getItem(k); if(old){ raw = old; break; } }
+        }
         if(!raw) return JSON.parse(JSON.stringify(DEF));
         return Object.assign(JSON.parse(JSON.stringify(DEF)), JSON.parse(raw));
       }catch{ return JSON.parse(JSON.stringify(DEF)); }
@@ -409,27 +408,34 @@
     function notify(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove("show"),2200); }
     function closeModal(id){ document.getElementById(id).classList.remove("open"); }
 
-    function openStaffLogin(){
-      staffLoginMsg.style.display="none"; staffIdInp.value=""; staffPassInp.value="";
-      staffLoginModal.classList.add("open"); setTimeout(()=>staffIdInp.focus(),50);
+    function exportBackup(){
+      const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "yuva-portal-backup.json";
+      a.click();
+      notify("Backup JSON downloaded!");
     }
+    function importBackup(e){
+      const f = e.target.files[0]; if(!f) return;
+      const r = new FileReader();
+      r.onload = ()=>{
+        try{
+          state = Object.assign(JSON.parse(JSON.stringify(DEF)), JSON.parse(r.result));
+          persist(false); render();
+        }catch{ alert("Invalid JSON file"); }
+      };
+      r.readAsText(f);
+    }
+
+    function openStaffLogin(){ staffLoginMsg.style.display="none"; staffIdInp.value=""; staffPassInp.value=""; staffLoginModal.classList.add("open"); setTimeout(()=>staffIdInp.focus(),50); }
     function verifyStaffLogin(){
-      if(staffIdInp.value.trim()===STAFF_ID && staffPassInp.value.trim()===STAFF_PASS){
-        closeModal("staffLoginModal"); setStaff(true); notify("Staff Mode Unlocked");
-      }else staffLoginMsg.style.display="block";
+      if(staffIdInp.value.trim()===STAFF_ID && staffPassInp.value.trim()===STAFF_PASS){ closeModal("staffLoginModal"); setStaff(true); notify("Staff Mode Unlocked"); }
+      else staffLoginMsg.style.display="block";
     }
-    function setStaff(on){
-      document.body.classList.toggle("staff",!!on);
-      if(on){ state.maintenanceMode=true; persist(true); }
-      ctxMenu.style.display="none"; render();
-    }
+    function setStaff(on){ document.body.classList.toggle("staff",!!on); if(on){ state.maintenanceMode=true; persist(true); } ctxMenu.style.display="none"; render(); }
     function toggleMaintenance(){ state.maintenanceMode=!state.maintenanceMode; persist(true); render(); }
-    function toggleAutoSwipe(){ state.autoSwipe=!state.autoSwipe; persist(true); render(); notify(state.autoSwipe?"Auto Swipe ON":"Auto Swipe OFF"); }
-    function editSwipeSpeed(){
-      const v = parseFloat(prompt("Auto swipe interval in seconds (e.g. 2, 3, 4):", state.swipeSec||4));
-      if(!isNaN(v) && v>=0.5){ state.swipeSec=v; persist(true); render(); }
-    }
-    function resetTransforms(){ state.transforms={}; render(); persist(true); notify("Layout positions & sizes reset"); }
+    function toggleAutoSwipe(){ state.autoSwipe=!state.autoSwipe; persist(true); render(); }
 
     function persist(silent=false){
       try{
@@ -443,84 +449,64 @@
     function saveAndExitStaff(){ state.maintenanceMode=false; persist(true); setStaff(false); notify("Saved & exited"); }
 
     if(ch){
-      ch.onmessage=(e)=>{
-        if(e.data && e.data.type==="MAINT" && !isStaff()){
-          state.maintenanceMode=!!e.data.mode;
-          if(e.data.msg) state.maintenanceMessage=e.data.msg;
-          render();
-        }
-      };
+      ch.onmessage=(e)=>{ if(e.data && e.data.type==="MAINT" && !isStaff()){ state.maintenanceMode=!!e.data.mode; if(e.data.msg) state.maintenanceMessage=e.data.msg; render(); } };
     }
 
     function compressImage(file, maxW=860, quality=0.72, cb){
       const r = new FileReader();
-      r.onload=()=>{
-        const img = new Image();
-        img.onload=()=>{
-          const ratio = Math.min(1, maxW/img.width);
-          const c = document.createElement("canvas");
-          c.width = Math.max(1, Math.round(img.width*ratio));
-          c.height = Math.max(1, Math.round(img.height*ratio));
-          c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-          cb(c.toDataURL("image/jpeg", quality));
-        };
-        img.src = r.result;
-      };
+      r.onload=()=>{ const img = new Image(); img.onload=()=>{ const ratio=Math.min(1,maxW/img.width); const c=document.createElement("canvas"); c.width=Math.max(1,Math.round(img.width*ratio)); c.height=Math.max(1,Math.round(img.height*ratio)); c.getContext("2d").drawImage(img,0,0,c.width,c.height); cb(c.toDataURL("image/jpeg",quality)); }; img.src=r.result; };
       r.readAsDataURL(file);
     }
 
+    function addSlide(){
+      const main = prompt("New Banner Headline:","Special Crash Course") || "Special Banner";
+      const ribbon = prompt("Ribbon:","Limited Seats") || "Offer";
+      state.slides.push({bgColor:"#0a2d5c",bgImg:"",main,brand:"Yuva Success Academy",ribbon,checks:["Live Class","PDF Notes"],cta:{img:"",scale:1,panX:0,panY:0,shape:"card",bg:"#f5b700",title:"Enroll Now",sub:"Start Today"}});
+      state.slideIdx = state.slides.length-1;
+      render(); persist(true);
+    }
+    function delSlide(){
+      if(state.slides.length<=1){ alert("At least 1 slide required."); return; }
+      state.slides.splice(state.slideIdx,1);
+      state.slideIdx = 0;
+      render(); persist(true);
+    }
     function cycleSlide(d){
       heroInner.classList.add("swiping");
-      setTimeout(()=>{
-        state.slideIdx=(state.slideIdx+d+state.slides.length)%state.slides.length;
-        renderHero(); applyAllTransforms();
-        heroInner.classList.remove("swiping");
-      }, 220);
+      setTimeout(()=>{ state.slideIdx=(state.slideIdx+d+state.slides.length)%state.slides.length; renderHero(); applyAllTransforms(); heroInner.classList.remove("swiping"); },220);
     }
-    setInterval(()=>{
-      if(state.autoSwipe && !isStaff() && state.slides.length>1) cycleSlide(1);
-    }, Math.max(1500, (state.swipeSec||4)*1000));
+    setInterval(()=>{ if(state.autoSwipe && !isStaff() && state.slides.length>1) cycleSlide(1); }, Math.max(1500,(state.swipeSec||4)*1000));
 
     function editSlideText(){
       const s=state.slides[state.slideIdx];
-      s.main=prompt("Headline:",s.main)??s.main;
-      s.ribbon=prompt("Ribbon:",s.ribbon)??s.ribbon;
-      s.cta.title=prompt("CTA Title:",s.cta.title)??s.cta.title;
-      s.cta.sub=prompt("CTA Subtitle:",s.cta.sub)??s.cta.sub;
+      s.main=prompt("Headline:",s.main)??s.main; s.ribbon=prompt("Ribbon:",s.ribbon)??s.ribbon;
+      s.cta.title=prompt("CTA Title:",s.cta.title)??s.cta.title; s.cta.sub=prompt("CTA Subtitle:",s.cta.sub)??s.cta.sub;
       renderHero(); applyAllTransforms(); persist(true);
     }
 
     document.addEventListener("click",()=>ctxMenu.style.display="none");
     function openCtx(e,target){
-      if(!isStaff()) return;
-      e.preventDefault(); e.stopPropagation();
-      ctxTarget=target;
-      ctxMenu.style.left=Math.min(e.clientX,window.innerWidth-225)+"px";
-      ctxMenu.style.top=Math.min(e.clientY,window.innerHeight-280)+"px";
-      ctxMenu.style.display="block";
+      if(!isStaff()) return; e.preventDefault(); e.stopPropagation();
+      ctxTarget=target; ctxMenu.style.left=Math.min(e.clientX,window.innerWidth-225)+"px"; ctxMenu.style.top=Math.min(e.clientY,window.innerHeight-280)+"px"; ctxMenu.style.display="block";
     }
     function ctxAction(act){
       const t=ctxTarget; ctxMenu.style.display="none"; if(!t) return;
       if(act==="img"){ openMedia(t); return; }
       if(act==="color"){ openColor(t); return; }
-      if(act==="reset"){
-        delete state.transforms[t];
-        render(); persist(true); return;
-      }
+      if(act==="reset"){ delete state.transforms[t]; render(); persist(true); return; }
       const sh=act.startsWith("shape-")?act.replace("shape-",""):null;
       if(t==="hero"){ if(act==="del") state.slides[state.slideIdx].bgImg=""; }
-      else if(t==="cta"){ const c=state.slides[state.slideIdx].cta; if(sh)c.shape=sh; }
+      else if(t==="cta"){ if(sh)state.slides[state.slideIdx].cta.shape=sh; }
       else if(t==="logo"){ if(sh)state.logo.shape=sh; }
-      else if(t.startsWith("course:")){ const idx=t.split(":")[1]; const c=state.courses[idx]; if(sh)c.shape=sh; if(act==="del")state.courses.splice(idx,1); }
-      else if(t.startsWith("notice:")){ const idx=t.split(":")[1]; if(act==="del")state.notices.splice(idx,1); }
-      else if(t.startsWith("student:")){ const idx=t.split(":")[1]; if(act==="del")state.successStudents.splice(idx,1); }
-      else if(t.startsWith("custom:")){ const idx=t.split(":")[1]; if(sh)state.customBoxes[idx].shape=sh; if(act==="del")state.customBoxes.splice(idx,1); }
+      else if(t.startsWith("course:")){ const i=t.split(":")[1]; if(sh)state.courses[i].shape=sh; if(act==="del")state.courses.splice(i,1); }
+      else if(t.startsWith("notice:")){ const i=t.split(":")[1]; if(act==="del")state.notices.splice(i,1); }
+      else if(t.startsWith("student:")){ const i=t.split(":")[1]; if(act==="del")state.successStudents.splice(i,1); }
+      else if(t.startsWith("custom:")){ const i=t.split(":")[1]; if(sh)state.customBoxes[i].shape=sh; if(act==="del")state.customBoxes.splice(i,1); }
       render(); persist(true);
     }
 
     function openColor(target){
-      colorTarget=target;
-      let cur="#0a2d5c";
+      colorTarget=target; let cur="#0a2d5c";
       if(target==="hero") cur=state.slides[state.slideIdx].bgColor||"#072247";
       else if(target==="cta") cur=state.slides[state.slideIdx].cta.bg||"#f5b700";
       else if(target==="live") cur=state.live.color||"#082752";
@@ -528,8 +514,7 @@
       else if(target.startsWith("course:")) cur=state.courses[target.split(":")[1]].color||"#f8fafc";
       else if(target.startsWith("notice:")) cur=state.notices[target.split(":")[1]].color||"#f8fafc";
       else if(target.startsWith("custom:")) cur=state.customBoxes[target.split(":")[1]].color||"#ffffff";
-      colorWheel.value=(cur.startsWith("#")&&cur.length===7)?cur:"#0a2d5c";
-      colorText.value=cur; colorModal.classList.add("open");
+      colorWheel.value=(cur.startsWith("#")&&cur.length===7)?cur:"#0a2d5c"; colorText.value=cur; colorModal.classList.add("open");
     }
     function applyColor(val){
       const v=val||"";
@@ -554,17 +539,14 @@
       else if(target.startsWith("course:")){ const c=state.courses[target.split(":")[1]]; draftImg=c.img||""; draftScale=c.scale||1; draftPanX=c.panX||0; draftPanY=c.panY||0; draftShape=c.shape||"card"; }
       else if(target.startsWith("custom:")){ const b=state.customBoxes[target.split(":")[1]]; draftImg=b.img||""; draftShape=b.shape||"card"; }
       else if(target.startsWith("student:")){ const st=state.successStudents[target.split(":")[1]]; draftImg=st.img||""; draftScale=st.scale||1; draftPanX=st.panX||0; draftPanY=st.panY||0; draftShape="round"; }
-      mScale.value=draftScale; mPanX.value=draftPanX; mPanY.value=draftPanY; mShape.value=draftShape;
-      syncPrev(); mediaModal.classList.add("open");
+      else if(target.startsWith("noticeBanner:")){ draftImg=state.notices[target.split(":")[1]].banner||""; }
+      else if(target.startsWith("classBanner:")){ draftImg=state.classes[target.split(":")[1]].banner||""; }
+      else if(target.startsWith("batchBanner:")){ const [,ci,bi]=target.split(":"); draftImg=state.courses[ci].batches[bi].banner||""; }
+      mScale.value=draftScale; mPanX.value=draftPanX; mPanY.value=draftPanY; mShape.value=draftShape; syncPrev(); mediaModal.classList.add("open");
     }
     function onCompressedFile(e){ const f=e.target.files[0]; if(!f) return; compressImage(f,860,0.72,u=>{draftImg=u;syncPrev();}); }
     function clearImg(){ draftImg=""; syncPrev(); }
-    function syncPrev(){
-      draftScale=+mScale.value; draftPanX=+mPanX.value; draftPanY=+mPanY.value; draftShape=mShape.value;
-      mPrev.innerHTML = draftImg
-        ? `<img class="shape-${draftShape}" src="${draftImg}" style="max-width:100%;max-height:170px;transform:translate(${draftPanX}px,${draftPanY}px) scale(${draftScale})">`
-        : `<span style="color:#fff;font-weight:700">No image selected</span>`;
-    }
+    function syncPrev(){ draftScale=+mScale.value; draftPanX=+mPanX.value; draftPanY=+mPanY.value; draftShape=mShape.value; mPrev.innerHTML=draftImg?`<img class="shape-${draftShape}" src="${draftImg}" style="max-width:100%;max-height:170px;transform:translate(${draftPanX}px,${draftPanY}px) scale(${draftScale})">`:`<span style="color:#fff;font-weight:700">No image selected</span>`; }
     function applyMedia(){
       const s=state.slides[state.slideIdx];
       if(mediaTarget==="logo") Object.assign(state.logo,{img:draftImg,scale:draftScale,panX:draftPanX,panY:draftPanY,shape:draftShape});
@@ -575,109 +557,88 @@
       else if(mediaTarget.startsWith("course:")) Object.assign(state.courses[mediaTarget.split(":")[1]],{img:draftImg,scale:draftScale,panX:draftPanX,panY:draftPanY,shape:draftShape});
       else if(mediaTarget.startsWith("custom:")) Object.assign(state.customBoxes[mediaTarget.split(":")[1]],{img:draftImg,shape:draftShape});
       else if(mediaTarget.startsWith("student:")) Object.assign(state.successStudents[mediaTarget.split(":")[1]],{img:draftImg,scale:draftScale,panX:draftPanX,panY:draftPanY});
+      else if(mediaTarget.startsWith("noticeBanner:")) state.notices[mediaTarget.split(":")[1]].banner=draftImg;
+      else if(mediaTarget.startsWith("classBanner:")) state.classes[mediaTarget.split(":")[1]].banner=draftImg;
+      else if(mediaTarget.startsWith("batchBanner:")){ const [,ci,bi]=mediaTarget.split(":"); state.courses[ci].batches[bi].banner=draftImg; }
       closeModal("mediaModal"); render(); persist(true);
+      if(classesModal.classList.contains("open")) renderClassesModal();
+      if(enrollModal.classList.contains("open")) renderEnroll();
     }
 
     function addCourse(){ const title=prompt("Course name:"); if(!title) return; state.courses.push({title,sub:"Special Batch",img:"",scale:1,panX:0,panY:0,shape:"card",color:"",batches:[]}); render(); persist(true); }
-    function addNotice(){ const text=prompt("Notice text:"); if(!text) return; state.notices.forEach(n=>n.top=false); state.notices.unshift({text,top:true,color:""}); render(); persist(true); }
-    function addSuccessStudent(){
-      const name=prompt("Student Name:","রাহুল বিশ্বাস"); if(!name) return;
-      const exam=prompt("Exam / Post:","WBP SI")||"Govt. Exam";
-      const review=prompt("Review:","খুব ভালো গাইডেন্স পেয়েছি।")||"";
-      state.successStudents.unshift({name,exam,rank:"Selected",review,img:"",scale:1,panX:0,panY:0});
-      render(); persist(true);
-    }
-    function addCustomBox(type){
-      const title=prompt("Box label:",type==="banner"?"Announcement Banner":"Custom Box")||"Box";
-      state.customBoxes.push({type,title,img:"",color:"#ffffff",shape:type==="round"?"round":(type==="pill"?"card":"card")});
-      render(); persist(true);
-    }
-    function editContactSetup(){
-      state.contactPhone=prompt("Phone Number (e.g. +919876543210):",state.contactPhone||"")??state.contactPhone;
-      state.contactWA=prompt("WhatsApp Link (e.g. https://wa.me/919876543210):",state.contactWA||"https://wa.me/")??state.contactWA;
-      state.contactText=prompt("Footer Contact:",state.contactText)??state.contactText;
-      state.maintenanceMessage=prompt("Maintenance Popup Text:",state.maintenanceMessage)??state.maintenanceMessage;
-      render(); persist(true);
-    }
-    function triggerCall(){
-      const num=(state.contactPhone||"").replace(/[^\d+]/g,"");
-      if(!num){ if(isStaff()) editContactSetup(); else alert("Contact number not set yet."); return; }
-      window.location.href="tel:"+num;
+    function addNotice(){ const text=prompt("Notice text:"); if(!text) return; state.notices.forEach(n=>n.top=false); state.notices.unshift({text,top:true,color:"",banner:"",details:"",url:"#"}); render(); persist(true); }
+    function openNoticeModal(i){
+      const n=state.notices[i];
+      noticeModalTitle.textContent=n.text;
+      noticeModalBody.innerHTML=`${n.banner?`<img src="${n.banner}" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px">`:""}<p style="margin:0;line-height:1.6">${n.details||"কোনো অতিরিক্ত তথ্য নেই।"}</p>${n.url&&n.url!=="#"?`<a class="btn-enroll" href="${n.url}" target="_blank" rel="noopener">Open Link →</a>`:""}`;
+      noticeModal.classList.add("open");
     }
 
-    function openEnroll(i){
-      enrollIdx=i; const c=state.courses[i];
-      enrollTitle.textContent=c.title+" Batches";
-      addBatchBtn.style.display=isStaff()?"inline-block":"none";
-      renderEnroll(); enrollModal.classList.add("open");
+    function openClassesModal(){ addClassBtn.style.display=isStaff()?"inline-block":"none"; renderClassesModal(); classesModal.classList.add("open"); }
+    function addClassItem(){
+      const title=prompt("Class Title:")||"New Class";
+      const type=prompt("Live or Recorded:","Live")||"Live";
+      const url=prompt("Class / Video Link:","https://")||"#";
+      state.classes.push({title,type,desc:"Tap to join",banner:"",url});
+      renderClassesModal(); persist(true);
     }
+    function renderClassesModal(){
+      classesGrid.innerHTML = state.classes.map((cl,i)=>`
+        <div class="batch-box">
+          ${cl.banner?`<img src="${cl.banner}" alt="">`:""}
+          <span class="srank">${cl.type}</span>
+          <strong>${cl.title}</strong>
+          <small>${cl.desc||""}</small>
+          <a class="btn-enroll" href="${cl.url||'#'}" target="_blank" rel="noopener">Watch / Join →</a>
+          ${isStaff()?`<div style="display:flex;gap:4px;flex-wrap:wrap"><button class="b" onclick="openMedia('classBanner:${i}')">Banner</button><button class="b" onclick="state.classes[${i}].url=prompt('URL:',state.classes[${i}].url)??state.classes[${i}].url;renderClassesModal();persist(true)">Link</button><button class="b del" onclick="state.classes.splice(${i},1);renderClassesModal();persist(true)">Del</button></div>`:""}
+        </div>`).join("");
+    }
+
+    function openEnroll(i){ enrollIdx=i; const c=state.courses[i]; enrollTitle.textContent=c.title+" Batches"; addBatchBtn.style.display=isStaff()?"inline-block":"none"; renderEnroll(); enrollModal.classList.add("open"); }
     function addBatchBox(){
       const title=prompt("Batch name:")||"New Batch";
+      const url=prompt("Enroll / Payment Link:","https://")||"#";
       state.courses[enrollIdx].batches=state.courses[enrollIdx].batches||[];
-      state.courses[enrollIdx].batches.push({title,info:"Live + Recorded"});
+      state.courses[enrollIdx].batches.push({title,info:"Live + Recorded",banner:"",url});
       renderEnroll(); persist(true);
     }
     function renderEnroll(){
-      const list=state.courses[enrollIdx].batches||[];
-      enrollGrid.innerHTML=list.length
-        ? list.map(b=>`<div class="batch-box"><strong>${b.title}</strong><small>${b.info||""}</small></div>`).join("")
-        : "<div style='grid-column:1/-1;text-align:center;font-weight:700'>No batches available right now.</div>";
+      const c=state.courses[enrollIdx], list=c.batches||[];
+      enrollGrid.innerHTML = list.length ? list.map((b,bi)=>`
+        <div class="batch-box">
+          ${b.banner?`<img src="${b.banner}" alt="">`:""}
+          <strong>${b.title}</strong>
+          <small>${b.info||""}</small>
+          <a class="btn-enroll" href="${b.url||'#'}" target="_blank" rel="noopener">Enroll Batch →</a>
+          ${isStaff()?`<div style="display:flex;gap:4px;flex-wrap:wrap"><button class="b" onclick="openMedia('batchBanner:${enrollIdx}:${bi}')">Banner</button><button class="b" onclick="state.courses[${enrollIdx}].batches[${bi}].info=prompt('Info:',state.courses[${enrollIdx}].batches[${bi}].info)??state.courses[${enrollIdx}].batches[${bi}].info;renderEnroll();persist(true)">Text</button><button class="b" onclick="state.courses[${enrollIdx}].batches[${bi}].url=prompt('Link:',state.courses[${enrollIdx}].batches[${bi}].url)??state.courses[${enrollIdx}].batches[${bi}].url;renderEnroll();persist(true)">Link</button><button class="b del" onclick="state.courses[${enrollIdx}].batches.splice(${bi},1);renderEnroll();persist(true)">Del</button></div>`:""}
+        </div>`).join("") : "<div style='grid-column:1/-1;text-align:center;font-weight:700'>No batches available right now.</div>";
     }
 
-    /* Universal Drag & Resize for ALL .movable items */
+    function addSuccessStudent(){ const name=prompt("Student Name:","রাহুল বিশ্বাস"); if(!name) return; const exam=prompt("Exam / Post:","WBP SI")||"Govt. Exam"; const review=prompt("Review:","খুব ভালো গাইডেন্স পেয়েছি।")||""; state.successStudents.unshift({name,exam,rank:"Selected",review,img:"",scale:1,panX:0,panY:0}); render(); persist(true); }
+    function addCustomBox(type){ const title=prompt("Box label:",type==="banner"?"Announcement Banner":"Custom Box")||"Box"; state.customBoxes.push({type,title,img:"",color:"#ffffff",shape:type==="round"?"round":"card"}); render(); persist(true); }
+    function editContactSetup(){ state.contactPhone=prompt("Phone Number:",state.contactPhone||"")??state.contactPhone; state.contactWA=prompt("WhatsApp Link:",state.contactWA||"https://wa.me/")??state.contactWA; state.contactText=prompt("Footer Contact:",state.contactText)??state.contactText; state.maintenanceMessage=prompt("Maintenance Popup Text:",state.maintenanceMessage)??state.maintenanceMessage; render(); persist(true); }
+    function triggerCall(){ const num=(state.contactPhone||"").replace(/[^\d+]/g,""); if(!num){ if(isStaff()) editContactSetup(); else alert("Contact number not set yet."); return; } window.location.href="tel:"+num; }
+
     function applyAllTransforms(){
       document.querySelectorAll(".movable").forEach(el=>{
-        const k = el.dataset.mkey;
-        const tr = state.transforms[k] || {x:0,y:0,w:0,h:0};
-        el.style.transform = (tr.x || tr.y) ? `translate(${tr.x}px, ${tr.y}px)` : "";
-        if(tr.w) el.style.width = tr.w + "px";
-        if(tr.h) el.style.height = tr.h + "px";
-        if(!el.querySelector(".r-handle")){
-          const h = document.createElement("div");
-          h.className = "r-handle";
-          el.appendChild(h);
-        }
-        bindUniversalDragResize(el, k);
+        const k=el.dataset.mkey, tr=state.transforms[k]||{x:0,y:0,w:0,h:0};
+        el.style.transform=(tr.x||tr.y)?`translate(${tr.x}px,${tr.y}px)`:"";
+        if(tr.w) el.style.width=tr.w+"px";
+        if(tr.h) el.style.height=tr.h+"px";
+        if(!el.querySelector(".r-handle")){ const h=document.createElement("div"); h.className="r-handle"; el.appendChild(h); }
+        bindUniversalDragResize(el,k);
       });
     }
-
-    function bindUniversalDragResize(el, key){
-      el.onpointerdown = (e)=>{
-        if(!isStaff() || e.button!==0) return;
-        if(e.target.closest("button,a,input,select")) return;
+    function bindUniversalDragResize(el,key){
+      el.onpointerdown=(e)=>{
+        if(!isStaff()||e.button!==0||e.target.closest("button,a,input,select")) return;
         e.stopPropagation();
-        const isResize = e.target.classList.contains("r-handle");
-        const cur = state.transforms[key] || {x:0,y:0,w:0,h:0};
-        const sx = e.clientX, sy = e.clientY;
-        const ox = cur.x || 0, oy = cur.y || 0;
-        const ow = el.offsetWidth, oh = el.offsetHeight;
-        let moved = false;
-        el.setPointerCapture(e.pointerId);
-
-        const onMove = (ev)=>{
-          const dx = ev.clientX - sx, dy = ev.clientY - sy;
-          if(Math.hypot(dx,dy) > 3) moved = true;
-          if(isResize){
-            const nw = Math.max(70, ow + dx);
-            const nh = Math.max(46, oh + dy);
-            el.style.width = nw + "px";
-            el.style.height = nh + "px";
-            state.transforms[key] = {x:ox, y:oy, w:nw, h:nh};
-          }else{
-            const nx = Math.round(ox + dx);
-            const ny = Math.round(oy + dy);
-            el.style.transform = `translate(${nx}px, ${ny}px)`;
-            state.transforms[key] = {x:nx, y:ny, w:cur.w||0, h:cur.h||0};
-          }
-        };
-        const onUp = ()=>{
-          el.releasePointerCapture(e.pointerId);
-          el.removeEventListener("pointermove", onMove);
-          el.removeEventListener("pointerup", onUp);
-          if(moved) persist(true);
-        };
-        el.addEventListener("pointermove", onMove);
-        el.addEventListener("pointerup", onUp);
+        const isResize=e.target.classList.contains("r-handle"), cur=state.transforms[key]||{x:0,y:0,w:0,h:0};
+        const sx=e.clientX,sy=e.clientY,ox=cur.x||0,oy=cur.y||0,ow=el.offsetWidth,oh=el.offsetHeight;
+        let moved=false; el.setPointerCapture(e.pointerId);
+        const onMove=(ev)=>{ const dx=ev.clientX-sx,dy=ev.clientY-sy; if(Math.hypot(dx,dy)>3)moved=true; if(isResize){ const nw=Math.max(70,ow+dx),nh=Math.max(46,oh+dy); el.style.width=nw+"px"; el.style.height=nh+"px"; state.transforms[key]={x:ox,y:oy,w:nw,h:nh}; }else{ const nx=Math.round(ox+dx),ny=Math.round(oy+dy); el.style.transform=`translate(${nx}px,${ny}px)`; state.transforms[key]={x:nx,y:ny,w:cur.w||0,h:cur.h||0}; } };
+        const onUp=()=>{ el.releasePointerCapture(e.pointerId); el.removeEventListener("pointermove",onMove); el.removeEventListener("pointerup",onUp); if(moved)persist(true); };
+        el.addEventListener("pointermove",onMove); el.addEventListener("pointerup",onUp);
       };
     }
 
@@ -687,7 +648,7 @@
       heroBanner.style.backgroundImage=s.bgImg?`linear-gradient(rgba(7,34,71,.5),rgba(7,34,71,.5)),url('${s.bgImg}')`:"";
       heroTitle.innerHTML=`${s.main}<br><span style="color:var(--gold)">${s.brand}</span>`;
       heroRibbon.textContent=s.ribbon;
-      heroChecks.innerHTML=(s.checks||[]).map(x=>`<div>✔ ${x}</div>`).join("");
+      heroChecks.innerHTML=(s.checks||[]).map((x,ci)=>`<div class="movable" data-mkey="chk:${state.slideIdx}:${ci}">✔ ${x} <span class="edit-strip" style="display:${isStaff()?'inline-flex':'none'}"><button class="b" onclick="event.stopPropagation();state.slides[${state.slideIdx}].checks[${ci}]=prompt('Check:',state.slides[${state.slideIdx}].checks[${ci}])??state.slides[${state.slideIdx}].checks[${ci}];render();persist(true)">✎</button><button class="b del" onclick="event.stopPropagation();state.slides[${state.slideIdx}].checks.splice(${ci},1);render();persist(true)">✕</button></span></div>`).join("");
       ctaBox.className=`cta-box movable shape-${s.cta.shape||'card'}`;
       ctaBox.style.background=s.cta.bg||"var(--gold)";
       ctaBox.innerHTML=`${s.cta.img?`<img class="cta-bg-img" src="${s.cta.img}" style="transform:translate(${s.cta.panX||0}px,${s.cta.panY||0}px) scale(${s.cta.scale||1})">`:""}<div class="cta-content"><div style="font-size:1.25rem">${s.cta.title}</div><small>${s.cta.sub}</small></div>`;
@@ -709,49 +670,38 @@
       navRow.innerHTML=state.nav.map((n,i)=>`<span class="nav-item"><a href="#${n.link}" class="${i===0?'on':''}">${n.label}</a></span>`).join("");
       renderHero();
 
-      stripGrid.innerHTML=state.strips.map((t,i)=>`
-        <div class="sitem movable" data-mkey="strip:${i}">
-          <div>★ ${t}</div>
-          <div class="edit-strip" style="justify-content:flex-start"><button type="button" class="b" onclick="state.strips[${i}]=prompt('Text:',state.strips[${i}])??state.strips[${i}];render();persist(true)">Edit</button></div>
-        </div>`).join("");
+      stripGrid.innerHTML=state.strips.map((t,i)=>`<div class="sitem movable" data-mkey="strip:${i}"><div>★ ${t}</div><div class="edit-strip" style="justify-content:flex-start"><button class="b" onclick="state.strips[${i}]=prompt('Text:',state.strips[${i}])??state.strips[${i}];render();persist(true)">Edit</button><button class="b del" onclick="state.strips.splice(${i},1);render();persist(true)">Del</button></div></div>`).join("");
 
       coursesGrid.innerHTML=state.courses.map((c,i)=>`
         <div class="ccard movable shape-${c.shape||'card'}" data-mkey="course:${i}" style="${c.color?`background:${c.color};`:''}" oncontextmenu="openCtx(event,'course:${i}')">
           <div class="logo-hit shape-round" onclick="isStaff()&&openMedia('course:${i}')">${c.img?`<img src="${c.img}" style="width:100%;height:100%;object-fit:cover;transform:translate(${c.panX||0}px,${c.panY||0}px) scale(${c.scale||1})">`:`<strong>${c.title}</strong>`}</div>
           <strong>${c.title}</strong><small>${c.sub}</small>
           <button type="button" class="btn-enroll" onclick="openEnroll(${i})">Enroll Now →</button>
-          <div class="edit-strip">
-            <button type="button" class="b" onclick="state.courses[${i}].title=prompt('Title:',state.courses[${i}].title)??state.courses[${i}].title;state.courses[${i}].sub=prompt('Subtitle:',state.courses[${i}].sub)??state.courses[${i}].sub;render();persist(true)">Text</button>
-            <button type="button" class="b" onclick="openColor('course:${i}')">Color</button>
-            <button type="button" class="b" onclick="openMedia('course:${i}')">Img</button>
-            <button type="button" class="b del" onclick="state.courses.splice(${i},1);render();persist(true)">Del</button>
-          </div>
+          <div class="edit-strip"><button class="b" onclick="state.courses[${i}].title=prompt('Title:',state.courses[${i}].title)??state.courses[${i}].title;state.courses[${i}].sub=prompt('Sub:',state.courses[${i}].sub)??state.courses[${i}].sub;render();persist(true)">Text</button><button class="b" onclick="openColor('course:${i}')">Color</button><button class="b" onclick="openMedia('course:${i}')">Img</button><button class="b del" onclick="state.courses.splice(${i},1);render();persist(true)">Del</button></div>
         </div>`).join("");
 
       noticeList.innerHTML=state.notices.map((n,i)=>`
-        <li class="movable ${n.top?'top-notice':''}" data-mkey="notice:${i}" style="${n.color?`background:${n.color}`:''}" oncontextmenu="openCtx(event,'notice:${i}')">
+        <li class="movable ${n.top?'top-notice':''}" data-mkey="notice:${i}" style="${n.color?`background:${n.color}`:''}" onclick="if(!isStaff())openNoticeModal(${i})" oncontextmenu="openCtx(event,'notice:${i}')">
+          ${n.banner?`<img class="n-banner" src="${n.banner}" alt="">`:""}
           <div><span class="badge">${n.top?'LATEST':'NEW'}</span> <strong>${n.text}</strong></div>
-          <div class="edit-strip" style="justify-content:flex-start">
-            <button type="button" class="b" onclick="state.notices[${i}].text=prompt('Notice:',state.notices[${i}].text)??state.notices[${i}].text;render();persist(true)">Edit</button>
-            <button type="button" class="b" onclick="openColor('notice:${i}')">Color</button>
-            <button type="button" class="b del" onclick="state.notices.splice(${i},1);render();persist(true)">Del</button>
+          <div class="edit-strip" style="justify-content:flex-start" onclick="event.stopPropagation()">
+            <button class="b" onclick="state.notices[${i}].text=prompt('Notice:',state.notices[${i}].text)??state.notices[${i}].text;render();persist(true)">Text</button>
+            <button class="b" onclick="state.notices[${i}].details=prompt('Details:',state.notices[${i}].details||'')??state.notices[${i}].details;state.notices[${i}].url=prompt('URL:',state.notices[${i}].url||'#')??state.notices[${i}].url;persist(true)">Details</button>
+            <button class="b" onclick="openMedia('noticeBanner:${i}')">Banner</button>
+            <button class="b" onclick="openColor('notice:${i}')">Color</button>
+            <button class="b del" onclick="state.notices.splice(${i},1);render();persist(true)">Del</button>
           </div>
         </li>`).join("");
 
-      featList.innerHTML=state.features.map((f,i)=>`
-        <li class="movable" data-mkey="feat:${i}" style="min-height:auto;padding:8px">✔ ${f}
-          <div class="edit-strip" style="justify-content:flex-start">
-            <button type="button" class="b" onclick="state.features[${i}]=prompt('Feature:',state.features[${i}])??state.features[${i}];render();persist(true)">Edit</button>
-          </div>
-        </li>`).join("");
+      featList.innerHTML=state.features.map((f,i)=>`<li class="movable" data-mkey="feat:${i}" style="min-height:auto;padding:8px">✔ ${f}<div class="edit-strip" style="justify-content:flex-start"><button class="b" onclick="state.features[${i}]=prompt('Feature:',state.features[${i}])??state.features[${i}];render();persist(true)">Edit</button><button class="b del" onclick="state.features.splice(${i},1);render();persist(true)">Del</button></div></li>`).join("");
 
       liveBox.style.backgroundColor=state.live.color||"#082752";
       liveBox.style.backgroundImage=state.live.img?`linear-gradient(rgba(8,39,82,.65),rgba(20,77,148,.65)),url('${state.live.img}')`:"";
-      liveBox.innerHTML=`<strong>${state.live.title}</strong><div style="font-size:1.2rem;font-weight:900">${state.live.text}</div><div class="edit-strip" style="justify-content:flex-start"><button type="button" class="b" onclick="state.live.text=prompt('Live text:',state.live.text)??state.live.text;render();persist(true)">Edit</button><button type="button" class="b" onclick="openMedia('live')">Img</button><button type="button" class="b" onclick="openColor('live')">Color</button></div>`;
+      liveBox.innerHTML=`<strong>${state.live.title}</strong><div style="font-size:1.15rem;font-weight:900">${state.live.text}</div><div class="edit-strip" style="justify-content:flex-start" onclick="event.stopPropagation()"><button class="b" onclick="state.live.title=prompt('Title:',state.live.title)??state.live.title;state.live.text=prompt('Subtitle:',state.live.text)??state.live.text;render();persist(true)">Text</button><button class="b" onclick="openMedia('live')">Img</button><button class="b" onclick="openColor('live')">Color</button><button class="b gold" onclick="openClassesModal()">Classes</button></div>`;
 
       ytBox.style.backgroundColor=state.yt.color||"#b91c1c";
       ytBox.style.backgroundImage=state.yt.img?`linear-gradient(rgba(185,28,28,.65),rgba(185,28,28,.65)),url('${state.yt.img}')`:"";
-      ytBox.innerHTML=`<strong>${state.yt.title}</strong><small>${state.yt.sub}</small><a href="${state.yt.url||'#'}" target="_blank" rel="noopener">${state.yt.btnText}</a><div class="edit-strip"><button type="button" class="b" onclick="state.yt.url=prompt('YouTube URL:',state.yt.url||'#')??state.yt.url;render();persist(true)">URL</button><button type="button" class="b" onclick="openMedia('yt')">Img</button><button type="button" class="b" onclick="openColor('yt')">Color</button></div>`;
+      ytBox.innerHTML=`<strong>${state.yt.title}</strong><small>${state.yt.sub}</small><a href="${state.yt.url||'#'}" target="_blank" rel="noopener">${state.yt.btnText}</a><div class="edit-strip"><button class="b" onclick="state.yt.url=prompt('YouTube URL:',state.yt.url||'#')??state.yt.url;render();persist(true)">URL</button><button class="b" onclick="openMedia('yt')">Img</button><button class="b" onclick="openColor('yt')">Color</button></div>`;
 
       successGrid.innerHTML=state.successStudents.map((st,i)=>`
         <div class="scard movable" data-mkey="student:${i}" oncontextmenu="openCtx(event,'student:${i}')">
@@ -760,22 +710,13 @@
             <div><strong>${st.name}</strong><br><small>${st.exam}</small><br><span class="srank">${st.rank}</span></div>
           </div>
           <small style="color:#334155;line-height:1.5">${st.review}</small>
-          <div class="edit-strip" style="justify-content:flex-start">
-            <button type="button" class="b" onclick="state.successStudents[${i}].name=prompt('Name:',state.successStudents[${i}].name)??state.successStudents[${i}].name;state.successStudents[${i}].review=prompt('Review:',state.successStudents[${i}].review)??state.successStudents[${i}].review;render();persist(true)">Edit</button>
-            <button type="button" class="b" onclick="openMedia('student:${i}')">Img</button>
-            <button type="button" class="b del" onclick="state.successStudents.splice(${i},1);render();persist(true)">Del</button>
-          </div>
+          <div class="edit-strip" style="justify-content:flex-start"><button class="b" onclick="state.successStudents[${i}].name=prompt('Name:',state.successStudents[${i}].name)??state.successStudents[${i}].name;state.successStudents[${i}].review=prompt('Review:',state.successStudents[${i}].review)??state.successStudents[${i}].review;render();persist(true)">Edit</button><button class="b" onclick="openMedia('student:${i}')">Img</button><button class="b del" onclick="state.successStudents.splice(${i},1);render();persist(true)">Del</button></div>
         </div>`).join("");
 
       customCanvas.innerHTML=state.customBoxes.map((b,i)=>`
-        <div class="cbox movable ${b.type==='round'?'round-box':''} ${b.type==='pill'?'pill-box':''} ${b.type==='banner'?'banner-box':''} shape-${b.shape||'card'}" data-mkey="custom:${i}" style="background:${b.color||'#fff'}" oncontextmenu="openCtx(event,'custom:${i}')">
+        <div class="cbox movable ${b.type==='round'?'round-box':''} ${b.type==='banner'?'banner-box':''} shape-${b.shape||'card'}" data-mkey="custom:${i}" style="background:${b.color||'#fff'}" oncontextmenu="openCtx(event,'custom:${i}')">
           ${b.img?`<img src="${b.img}" alt="" style="max-width:100%;max-height:85px;object-fit:contain">`:""}<strong>${b.title}</strong>
-          <div class="edit-strip">
-            <button type="button" class="b" onclick="state.customBoxes[${i}].title=prompt('Label:',state.customBoxes[${i}].title)??state.customBoxes[${i}].title;render();persist(true)">Text</button>
-            <button type="button" class="b" onclick="openColor('custom:${i}')">Color</button>
-            <button type="button" class="b" onclick="openMedia('custom:${i}')">Img</button>
-            <button type="button" class="b del" onclick="state.customBoxes.splice(${i},1);render();persist(true)">Del</button>
-          </div>
+          <div class="edit-strip"><button class="b" onclick="state.customBoxes[${i}].title=prompt('Label:',state.customBoxes[${i}].title)??state.customBoxes[${i}].title;render();persist(true)">Text</button><button class="b" onclick="openColor('custom:${i}')">Color</button><button class="b" onclick="openMedia('custom:${i}')">Img</button><button class="b del" onclick="state.customBoxes.splice(${i},1);render();persist(true)">Del</button></div>
         </div>`).join("");
 
       ftrContact.textContent=state.contactText+(state.contactPhone?` | Tel: ${state.contactPhone}`:"");
