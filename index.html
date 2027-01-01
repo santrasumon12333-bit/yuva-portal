@@ -711,7 +711,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
     function render(){
-      document.body.classList.toggle("maint-locked",!!state.maintenanceMode);
+      document.body.classList.remove("maint-locked");
       maintBtn.textContent="Maint Lock: "+(state.maintenanceMode?"ON":"OFF");
       autoSwipeBtn.textContent="Auto Swipe: "+(state.autoSwipe?"ON":"OFF");
       maintMessage.textContent=state.maintenanceMessage;
