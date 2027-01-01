@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,35 +14,25 @@
     #toast{position:fixed;bottom:92px;right:22px;z-index:10060;background:#16a34a;color:#fff;font-weight:800;padding:12px 18px;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.3);border:2px solid #bbf7d0;opacity:0;pointer-events:none;transform:translateY(14px);transition:all .22s ease}
     #toast.show{opacity:1;transform:translateY(0)}
 
-    /* Maintenance Soft Popup Overlay (Blocks Students/Candidates) */
-    #maintOverlay{display:none;position:fixed;inset:0;z-index:10050;background:rgba(7,34,71,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px}
+    #maintOverlay{display:none;position:fixed;inset:0;z-index:10050;background:rgba(7,34,71,.78);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px}
     body.maint-locked:not(.staff) #maintOverlay{display:flex}
     body.maint-locked:not(.staff){overflow:hidden}
     .maint-card{width:100%;max-width:520px;background:#fff;border-radius:18px;padding:28px 24px;text-align:center;border:3px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.38);display:grid;gap:14px}
-    .maint-icon{width:68px;height:68px;margin:0 auto;border-radius:50%;background:#eff6ff;border:2px solid var(--navy2);display:grid;place-items:center;font-size:2rem;animation:softPulse 2.4s ease-in-out infinite}
-    @keyframes softPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+    .maint-icon{width:68px;height:68px;margin:0 auto;border-radius:50%;background:#eff6ff;border:2px solid var(--navy2);display:grid;place-items:center;font-size:2rem}
     .maint-card h2{margin:0;color:var(--navy);font-size:1.45rem}
     .maint-card p{margin:0;color:#334155;line-height:1.65;font-weight:600}
     .maint-pill{display:inline-block;margin:0 auto;background:#fef9c3;color:#854d0e;border:1px solid #fde047;padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:800}
 
-    /* Floating Call & WhatsApp Popups */
     .float-fab{position:fixed;right:18px;bottom:18px;z-index:9980;display:flex;gap:10px;align-items:center}
     body.maint-locked:not(.staff) .float-fab{display:none}
-    .fab-btn{width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-weight:900;border:3px solid #fff;box-shadow:0 10px 24px rgba(15,23,42,.32);cursor:pointer;animation:fabGlow 3.2s ease-in-out infinite}
-    .fab-btn.call{background:#0284c7;animation-delay:0s}
-    .fab-btn.wa{background:#16a34a;animation-delay:1.6s}
-    @keyframes fabGlow{
-      0%,100%{transform:translateY(0) scale(1);box-shadow:0 10px 24px rgba(15,23,42,.32)}
-      50%{transform:translateY(-4px) scale(1.06);box-shadow:0 14px 28px rgba(245,183,0,.45)}
-    }
+    .fab-btn{width:56px;height:56px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#fff;font-weight:900;border:3px solid #fff;box-shadow:0 10px 24px rgba(15,23,42,.32);cursor:pointer}
+    .fab-btn.call{background:#0284c7}
+    .fab-btn.wa{background:#16a34a}
 
     .top{background:var(--navy);color:#fff;font-size:.85rem;padding:6px 0}
     .top .wrap,.hdr,.ftr-bot .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-    .soc-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-    .soc-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;text-decoration:none;border:1.5px solid rgba(255,255,255,.35);overflow:hidden}
     .auth-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-    .auth-links button{background:transparent;border:none;color:#fff;font-weight:700;cursor:pointer;padding:2px 6px}
-    .auth-links button.gold-pill{background:var(--gold);color:var(--navy);border-radius:999px;padding:4px 10px}
+    .auth-links button.gold-pill{background:var(--gold);color:var(--navy);border:none;font-weight:800;cursor:pointer;border-radius:999px;padding:4px 12px}
 
     header{position:sticky;top:0;z-index:500;background:#fff;border-bottom:3px solid var(--navy);padding:9px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
     body.staff header{top:46px}
@@ -50,29 +40,21 @@
     .bname{font-size:1.55rem;font-weight:900;color:var(--navy);line-height:1.05}
     .bname span{color:var(--red)}
     nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-    .nav-item{position:relative;display:inline-flex;align-items:center;gap:3px;user-select:none}
-    .nav-item a{text-decoration:none;color:var(--text);font-weight:700;font-size:.9rem;padding:7px 12px;border-radius:8px;cursor:pointer}
+    .nav-item a{text-decoration:none;color:var(--text);font-weight:700;font-size:.9rem;padding:7px 12px;border-radius:8px}
     .nav-item a.on{background:var(--navy);color:#fff}
 
-    .dual-edit{display:none;gap:2px;align-items:center;margin-left:2px}
-    body.staff .dual-edit{display:inline-flex}
-    .eb{background:#0f172a;color:#fff;border:1px solid var(--gold);border-radius:5px;padding:2px 5px;font-size:.7rem;line-height:1.2;cursor:pointer;font-weight:800}
-    .eb.has{background:#16a34a;border-color:#bbf7d0}
+    .dual-edit{display:none;gap:4px;align-items:center}
+    body.staff .dual-edit{display:flex}
+    .eb{background:#0f172a;color:#fff;border:1px solid var(--gold);border-radius:5px;padding:3px 7px;font-size:.72rem;cursor:pointer;font-weight:800}
 
-    body.staff [data-drag]{cursor:grab;touch-action:none;will-change:transform}
-    body.staff [data-drag].dragging{cursor:grabbing;z-index:900;box-shadow:0 12px 26px rgba(15,23,42,.28);outline:3px solid var(--gold)!important}
-    .swap-target{outline:3px solid var(--red)!important;background:#fef9c3!important}
+    .shape-card{border-radius:12px}
+    .shape-square{border-radius:4px}
+    .shape-round{border-radius:50%}
+    .shape-star{clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+    .shape-heart{clip-path:polygon(50% 88%,14% 52%,14% 26%,32% 14%,50% 28%,68% 14%,86% 26%,86% 52%)}
 
-    #guideLayer{display:none;position:fixed;inset:0;pointer-events:none;z-index:9995}
-    body.staff.guides-on #guideLayer.active{display:block}
-    .g-line-v{position:fixed;top:0;bottom:0;width:1.5px;border-left:2px dashed #ef4444}
-    .g-line-h{position:fixed;left:0;right:0;height:1.5px;border-top:2px dashed #f59e0b}
-    .g-tag{position:fixed;background:#0f172a;color:#f5b700;font-size:11px;font-weight:800;padding:2px 6px;border-radius:4px;transform:translate(-50%,-120%)}
-
-    .hero{position:relative;background:linear-gradient(90deg,#072247,#0d3b75 58%,#1d5ba8);background-size:cover;background-position:center;color:#fff;border-bottom:4px solid var(--gold);overflow:hidden;touch-action:pan-y}
-    .hero-inner{min-height:335px;padding:24px 50px;display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:center;transition:opacity .26s ease,transform .26s ease}
-    .hero-inner.fade{opacity:.35;transform:translateX(12px)}
-    .hero-copy{min-width:0}
+    .hero{position:relative;background:linear-gradient(90deg,#072247,#0d3b75 58%,#1d5ba8);background-size:cover;background-position:center;color:#fff;border-bottom:4px solid var(--gold);overflow:hidden}
+    .hero-inner{min-height:335px;padding:24px 50px;display:grid;grid-template-columns:1.35fr .65fr;gap:18px;align-items:center}
     .hero h1{margin:0;font-size:clamp(1.6rem,3.1vw,2.5rem);line-height:1.15}
     .ribbon{display:inline-block;margin:10px 0;background:var(--gold);color:var(--navy);font-weight:900;padding:5px 16px;border-radius:6px;transform:skewX(-8deg)}
     .checks{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:6px 14px;font-weight:800}
@@ -82,7 +64,6 @@
     .cta-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
     .cta-content{position:relative;z-index:2;display:grid;gap:6px;place-items:center;width:100%;height:100%;padding:14px}
     .cta-box.full-cover .cta-content.has-overlay{background:linear-gradient(180deg,rgba(15,23,42,.22),rgba(15,23,42,.62));text-shadow:0 2px 8px rgba(0,0,0,.6)}
-    body.staff .cta-box:hover{outline:3px solid var(--red)}
 
     .hero-tools{display:none;gap:6px;flex-wrap:wrap;margin-top:12px}
     body.staff .hero-tools{display:flex}
@@ -92,50 +73,44 @@
     .arr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.45);color:#fff;font-size:1.3rem;cursor:pointer;z-index:6}
     .arr.l{left:10px}.arr.r{right:10px}
 
-    .strip{margin:14px auto;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;position:relative}
-    .sitem{display:flex;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;font-weight:700;min-height:62px;cursor:pointer;background-size:cover;background-position:center;position:relative}
-    body.staff .sitem{resize:both;overflow:auto;outline:1.5px dashed var(--navy2)}
+    .strip{margin:14px auto;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px}
+    .sitem{display:flex;gap:8px;align-items:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;font-weight:700;min-height:62px}
 
     .grid2{display:grid;grid-template-columns:2.15fr 1.05fr;gap:14px;margin:14px auto;align-items:stretch}
     .panel{background:#fff;border:2px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
     .phdr{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:10px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-    .courses{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;position:relative}
+    .courses{padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
 
-    .shape-card{border-radius:12px}
-    .shape-square{border-radius:4px}
-    .shape-round{border-radius:50%}
-    .shape-star{clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-    .shape-heart{clip-path:path("M45 80 C45 80 6 53 6 28 C6 14 17 6 29 6 C37 6 42 11 45 17 C48 11 53 6 61 6 C73 6 84 14 84 28 C84 53 45 80 45 80 Z")}
-
-    .ccard{border:1.5px solid #cbd5e1;padding:12px;text-align:center;background:#f8fafc;display:grid;gap:6px;justify-items:center;align-content:start;position:relative;min-width:165px;min-height:225px;cursor:pointer}
-    body.staff .ccard{resize:both;overflow:auto;outline:2px dashed var(--gold)}
+    .ccard{border:1.5px solid #cbd5e1;padding:12px;text-align:center;background:#f8fafc;display:grid;gap:6px;justify-items:center;align-content:start;position:relative;min-height:225px}
     .logo-hit{width:88px;height:88px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px solid var(--gold);background:#fff;cursor:pointer;flex-shrink:0}
-    body.staff .logo-hit:hover{outline:3px solid var(--red)}
     .btn-enroll{background:var(--navy);color:#fff;border:none;padding:7px 15px;border-radius:999px;font-weight:800;font-size:.85rem;cursor:pointer;text-decoration:none;display:inline-block}
 
-    .nlist{list-style:none;margin:0;padding:12px;display:grid;gap:10px;flex:1;position:relative}
-    .nlist li{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:6px;min-height:66px;cursor:pointer}
-    body.staff .nlist li{resize:both;overflow:auto;outline:1.5px dashed var(--navy2)}
-    .nlist li.top-notice{border:2px solid var(--red);background:#fff5f5;padding:13px;min-height:115px}
+    .nlist{list-style:none;margin:0;padding:12px;display:grid;gap:10px;flex:1}
+    .nlist li{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:6px;min-height:66px}
+    .nlist li.top-notice{border:2px solid var(--red);background:#fff5f5;padding:13px}
     .n-top{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.9rem}
-    .n-thumb{width:100%;max-height:220px;object-fit:contain;background:#fff;border-radius:8px}
-    .badge{background:var(--red);color:#fff;font-size:.72rem;padding:2px 7px;border-radius:4px;font-weight:900;flex-shrink:0}
+    .badge{background:var(--red);color:#fff;font-size:.72rem;padding:2px 7px;border-radius:4px;font-weight:900}
 
-    .bot3{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;margin:14px auto 20px;position:relative}
-    .live{background:linear-gradient(135deg,#082752,#144d94);background-size:cover;background-position:center;color:#fff;border:3px solid var(--red);border-radius:12px;padding:18px;display:grid;gap:8px;align-content:center;min-height:175px;cursor:pointer}
-    .yt{background:linear-gradient(180deg,#ef4444,#b91c1c);background-size:cover;background-position:center;color:#fff;border-radius:12px;padding:18px;text-align:center;display:grid;gap:8px;align-content:center;justify-items:center;min-height:175px;cursor:pointer}
+    .bot3{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px;margin:14px auto 16px}
+    .live{background:linear-gradient(135deg,#082752,#144d94);background-size:cover;background-position:center;color:#fff;border:3px solid var(--red);border-radius:12px;padding:18px;display:grid;gap:8px;align-content:center;min-height:175px;position:relative;overflow:hidden}
+    .yt{background:linear-gradient(180deg,#ef4444,#b91c1c);background-size:cover;background-position:center;color:#fff;border-radius:12px;padding:18px;text-align:center;display:grid;gap:8px;align-content:center;justify-items:center;min-height:175px;position:relative;overflow:hidden}
     .yt a{background:#fff;color:var(--red);text-decoration:none;padding:7px 14px;border-radius:8px;font-weight:900}
-    .el-chip{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-    body.staff .live,body.staff .yt,body.staff .panel{resize:both;overflow:auto}
 
-    #customZone{display:none;margin:14px auto 24px;background:#fff;border:2px dashed var(--navy);border-radius:14px;padding:16px;min-height:220px;position:relative}
+    #successSec{margin:14px auto 18px}
+    .success-grid{padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+    .scard{border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;background:#f8fafc;display:grid;gap:8px}
+    .scard-top{display:flex;gap:10px;align-items:center}
+    .savatar{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold);background:#fff;flex-shrink:0}
+    .srank{display:inline-block;background:#fef9c3;color:#854d0e;border:1px solid #fde047;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:800}
+
+    #customZone{display:none;margin:14px auto 24px;background:#fff;border:2px dashed var(--navy);border-radius:14px;padding:16px}
     body.staff #customZone,.has-custom #customZone{display:block}
-    .custom-grid{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-top:10px;position:relative}
-    .cbox{background:#f8fafc;border:2px solid var(--navy2);padding:12px;display:grid;gap:6px;place-items:center;text-align:center;min-width:130px;min-height:120px;position:relative;cursor:pointer}
-    body.staff .cbox{resize:both;overflow:auto;outline:2px dashed var(--gold)}
-    .cbox.round-box{width:150px;height:150px;border-radius:50%}
-    .cbox.banner-box{width:100%;min-height:110px;border-radius:12px}
-    .cbox img{max-width:100%;max-height:100%;object-fit:contain}
+    .custom-canvas{position:relative;min-height:240px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+    .cbox{background:#fff;border:2px solid var(--navy2);padding:12px;display:grid;gap:6px;place-items:center;text-align:center;min-width:130px;min-height:120px;position:relative;user-select:none}
+    body.staff .cbox{cursor:grab;outline:2px dashed var(--gold)}
+    .cbox.round-box{width:140px;height:140px;border-radius:50%}
+    .cbox.banner-box{width:100%;min-height:105px;border-radius:12px}
+    .cbox img{max-width:100%;max-height:85px;object-fit:contain}
 
     footer{background:var(--navy);color:#fff;padding-top:20px}
     .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;padding-bottom:16px}
@@ -152,83 +127,59 @@
     #toolDrawer{display:none;background:#1e293b;color:#fff;padding:10px 14px;border-bottom:2px solid var(--gold);gap:8px;flex-wrap:wrap;align-items:center}
     #toolDrawer.open{display:flex}
 
-    #ctxMenu{display:none;position:fixed;z-index:10002;background:#0f172a;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:6px;min-width:215px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
+    #ctxMenu{display:none;position:fixed;z-index:10002;background:#0f172a;color:#fff;border:2px solid var(--gold);border-radius:10px;padding:6px;min-width:210px;box-shadow:0 12px 28px rgba(0,0,0,.4)}
     #ctxMenu button{display:block;width:100%;text-align:left;background:transparent;color:#fff;border:none;padding:7px 10px;border-radius:6px;font-weight:700;cursor:pointer;font-size:.84rem}
     #ctxMenu button:hover{background:#1e293b}
 
-    .modal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(255,255,255,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:14px}
+    .modal{display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px}
     .modal.open{display:flex}
-    .mcard{background:#fff;color:var(--text);width:100%;max-width:650px;border-radius:14px;padding:18px;display:grid;gap:10px;border:2px solid var(--navy);max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(15,23,42,.28)}
-    .mcard.wide{max-width:860px}
-    .row{display:grid;grid-template-columns:145px 1fr;gap:8px;align-items:center;font-size:.84rem;font-weight:700}
-    .style-pair{display:grid;grid-template-columns:1fr 110px 125px;gap:6px}
-    .prev{position:relative;height:210px;background:#0f172a;border:2px dashed var(--navy2);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
-    .prev.panning{cursor:grabbing}
-    .prev-hint{position:absolute;bottom:8px;right:10px;background:rgba(15,23,42,.75);color:#f5b700;font-size:.72rem;padding:3px 8px;border-radius:6px;pointer-events:none;font-weight:800}
-    .blk{border:1px solid #cbd5e1;border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:8px}
-    .pb-img-frame{width:100%;max-height:240px;overflow:hidden;border-radius:8px;background:#e2e8f0;display:flex;align-items:center;justify-content:center}
-    .view-img-frame{width:100%;overflow:hidden;border-radius:10px;background:#f8fafc;display:flex;align-items:center;justify-content:center}
+    .mcard{background:#fff;color:var(--text);width:100%;max-width:520px;border-radius:14px;padding:20px;display:grid;gap:12px;border:2px solid var(--navy);max-height:90vh;overflow:auto}
+    .row{display:grid;grid-template-columns:130px 1fr;gap:8px;align-items:center;font-size:.85rem;font-weight:700}
+    .prev{position:relative;height:190px;background:#0f172a;border:2px dashed var(--navy2);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
     .batch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-    .batch-box{border:1.5px solid var(--navy2);border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:6px;resize:both;overflow:auto;min-height:110px}
-    .wheel-wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-    .color-wheel{width:64px;height:64px;border-radius:50%;border:3px solid var(--navy);cursor:pointer;padding:0;background:none}
-    @media(max-width:900px){.hero-inner,.grid2,.bot3{grid-template-columns:1fr}.hero-inner{padding:20px 42px}.style-pair{grid-template-columns:1fr}}
+    .batch-box{border:1.5px solid var(--navy2);border-radius:10px;padding:10px;background:#f8fafc;display:grid;gap:6px}
+    @media(max-width:900px){.hero-inner,.grid2,.bot3{grid-template-columns:1fr}.hero-inner{padding:20px 42px}}
   </style>
 </head>
-<body class="guides-on">
-  <div id="guideLayer"></div>
-  <div id="toast">Saved successfully</div>
+<body>
+  <div id="toast">Saved</div>
 
-  <!-- Soft Maintenance Popup for Students / Candidates -->
-  <div id="maintOverlay" role="dialog" aria-modal="true" aria-label="Website Under Maintenance">
+  <div id="maintOverlay">
     <div class="maint-card">
       <div class="maint-icon">🛠️</div>
-      <div class="maint-pill">Staff Mode Active • Update in Progress</div>
+      <div class="maint-pill">Staff Mode Active</div>
       <h2>এখন ওয়েবসাইটে কাজ চলছে</h2>
-      <p id="maintMessage">
-        আমাদের টিম এখন গুরুত্বপূর্ণ আপডেট ও রক্ষণাবেক্ষণের কাজ করছে। যতক্ষণ না কাজ শেষ হচ্ছে, ততক্ষণ কোর্স, ভিডিও বা পোর্টালে অ্যাক্সেস সাময়িকভাবে বন্ধ থাকবে। শীঘ্রই কাজ সম্পূর্ণ হয়ে যাবে—তখন আবার যোগাযোগ করো বা রিফ্রেশ করে দেখো।
-      </p>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px">
-        <button type="button" class="b" onclick="location.reload()">Refresh Status</button>
-        <button type="button" class="b gold" onclick="openPin()">Staff Login</button>
+      <p id="maintMessage">আমাদের টিম এখন আপডেটের কাজ করছে। কাজ শেষ হলে অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করো।</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button type="button" class="b" onclick="location.reload()">Refresh</button>
+        <button type="button" class="b gold" onclick="openStaffLogin()">Staff Login</button>
       </div>
     </div>
   </div>
 
-  <!-- Floating Call & WhatsApp Buttons -->
-  <div class="float-fab" aria-label="Quick Contact">
-    <button type="button" class="fab-btn call" title="Call Now" onclick="triggerCall()">📞</button>
+  <div class="float-fab">
+    <button type="button" class="fab-btn call" title="Call" onclick="triggerCall()">📞</button>
     <a id="fabWaLink" class="fab-btn wa" title="WhatsApp" href="#" target="_blank" rel="noopener">💬</a>
   </div>
 
   <div id="bar">
     <strong>ADMIN:</strong>
-    <button type="button" class="b" id="undoBtn" onclick="undo()">Undo</button>
-    <button type="button" class="b" id="redoBtn" onclick="redo()">Redo</button>
     <button type="button" class="b active-toggle" id="maintBtn" onclick="toggleMaintenance()">Maint Lock: ON</button>
     <button type="button" class="b gold" onclick="toggleTools()">Tools</button>
-    <button type="button" class="b active-toggle" id="guideBtn" onclick="toggleGuides()">Guides: ON</button>
-    <button type="button" class="b gold" onclick="addNav()">+ Menu</button>
+    <button type="button" class="b gold" onclick="addSuccessStudent()">+ Success Student</button>
     <button type="button" class="b gold" onclick="addCourse()">+ Course</button>
     <button type="button" class="b gold" onclick="addNotice()">+ Notice</button>
-    <button type="button" class="b" onclick="editSocials()">Social Links</button>
     <button type="button" class="b" onclick="editContactSetup()">Contact / WA</button>
-    <button type="button" class="b" onclick="editFooter()">Footer</button>
-    <button type="button" class="b" onclick="exportState()">Export JSON</button>
-    <button type="button" class="b" onclick="importState()">Import JSON</button>
-    <button type="button" class="b" onclick="resetPositions()">Reset Layout</button>
+    <button type="button" class="b" onclick="resetCustomPos()">Reset Boxes</button>
     <button type="button" class="b ok" onclick="saveState()">Save</button>
     <button type="button" class="b gold" onclick="saveAndExitStaff()">Save &amp; Exit Staff</button>
   </div>
 
   <div id="toolDrawer">
-    <strong>Extra Shapes &amp; Slots:</strong>
+    <strong>Custom Boxes:</strong>
     <button type="button" class="b gold" onclick="addCustomBox('round')">+ Circle Box</button>
     <button type="button" class="b gold" onclick="addCustomBox('square')">+ Square Box</button>
     <button type="button" class="b gold" onclick="addCustomBox('banner')">+ Banner Box</button>
-    <button type="button" class="b gold" onclick="addCustomBox('thumb')">+ Ad / Thumb</button>
-    <button type="button" class="b" onclick="addCustomBox('star')">+ Star Box</button>
-    <button type="button" class="b" onclick="addCustomBox('heart')">+ Heart Box</button>
   </div>
 
   <div id="ctxMenu">
@@ -236,124 +187,31 @@
     <button type="button" onclick="ctxAction('color')">Color Picker</button>
     <button type="button" onclick="ctxAction('shape-round')">Circle Shape</button>
     <button type="button" onclick="ctxAction('shape-square')">Square Shape</button>
-    <button type="button" class="b" style="display:block;width:100%;text-align:left;background:transparent;border:none;color:#fff;padding:7px 10px" onclick="ctxAction('shape-star')">Star Shape</button>
-    <button type="button" class="b" style="display:block;width:100%;text-align:left;background:transparent;border:none;color:#fff;padding:7px 10px" onclick="ctxAction('shape-heart')">Heart Shape</button>
-    <button type="button" onclick="ctxAction('size')">Reset Size</button>
+    <button type="button" onclick="ctxAction('shape-star')">Star Shape</button>
+    <button type="button" onclick="ctxAction('shape-heart')">Heart Shape</button>
+    <button type="button" onclick="ctxAction('reset')">Reset Style</button>
     <button type="button" onclick="ctxAction('del')" style="color:#fca5a5">Delete</button>
   </div>
 
-  <div class="modal" id="pinModal">
+  <!-- Staff User ID & Password Login Modal (No PIN hint) -->
+  <div class="modal" id="staffLoginModal">
     <div class="mcard">
-      <strong>Staff Login (PIN: 2026)</strong>
-      <input type="password" id="pinInp" placeholder="2026" style="padding:10px;font-size:1.1rem;text-align:center" onkeydown="if(event.key==='Enter')checkPin()">
-      <div id="pinMsg" style="color:#dc2626;font-weight:700;display:none">Invalid PIN.</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>Staff Login</strong>
+        <button type="button" class="b del" onclick="closeModal('staffLoginModal')">✕</button>
+      </div>
+      <div class="row">
+        <span>User ID</span>
+        <input type="text" id="staffIdInp" autocomplete="username" placeholder="Enter User ID" style="padding:10px;border:1.5px solid var(--navy);border-radius:8px" onkeydown="if(event.key==='Enter')verifyStaffLogin()">
+      </div>
+      <div class="row">
+        <span>Password</span>
+        <input type="password" id="staffPassInp" autocomplete="current-password" placeholder="Enter Password" style="padding:10px;border:1.5px solid var(--navy);border-radius:8px" onkeydown="if(event.key==='Enter')verifyStaffLogin()">
+      </div>
+      <div id="staffLoginMsg" style="color:#dc2626;font-weight:700;display:none">User ID বা Password সঠিক নয়।</div>
       <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="b" onclick="closeModal('pinModal')">Cancel</button>
-        <button type="button" class="b ok" onclick="checkPin()">Unlock</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="authModal">
-    <div class="mcard">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong id="authTitle">Student Login / Register</strong>
-        <button type="button" class="b del" onclick="closeModal('authModal')">✕</button>
-      </div>
-      <input type="email" id="authEmail" autocomplete="email" inputmode="email" placeholder="Enter Gmail (e.g. student@gmail.com)" style="padding:10px;border:1.5px solid var(--navy);border-radius:8px">
-      <div id="authMsg" style="font-size:.86rem;font-weight:700;color:var(--navy)"></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="b" onclick="doAuth('register')">Register</button>
-        <button type="button" class="b ok" onclick="doAuth('login')">Login</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Slide Theme & Typography Editor -->
-  <div class="modal" id="slideEditorModal">
-    <div class="mcard wide">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong id="seTitle">Hero Slide Theme Editor</strong>
-        <button type="button" class="b del" onclick="closeModal('slideEditorModal')">✕</button>
-      </div>
-      <div class="row"><span>Banner BG Color</span><input id="seBgColor" placeholder="#072247 or linear-gradient(...)"></div>
-      <div class="row"><span>Headline</span>
-        <div class="style-pair">
-          <input id="seMain" placeholder="Prepare for Government Jobs">
-          <input type="color" id="seMainColor" value="#ffffff">
-          <select id="seMainFont"></select>
-        </div>
-      </div>
-      <div class="row"><span>Brand Highlight</span>
-        <div class="style-pair">
-          <input id="seBrand" placeholder="Yuva Success Academy">
-          <input type="color" id="seBrandColor" value="#f5b700">
-          <select id="seBrandFont"></select>
-        </div>
-      </div>
-      <div class="row"><span>Ribbon / Ticker</span>
-        <div class="style-pair">
-          <input id="seRibbon" placeholder="Crack Your Dream Exam!">
-          <input type="color" id="seRibbonColor" value="#0a2d5c">
-          <select id="seRibbonFont"></select>
-        </div>
-      </div>
-      <div class="row"><span>Checklist (comma)</span>
-        <div class="style-pair">
-          <input id="seChecks" placeholder="WBPSC, SSC, GD, Rail">
-          <input type="color" id="seChecksColor" value="#ffffff">
-          <select id="seChecksFont"></select>
-        </div>
-      </div>
-      <div class="row"><span>CTA Title</span>
-        <div class="style-pair">
-          <input id="seCtaTitle" placeholder="Join Our Academy">
-          <input type="color" id="seCtaTitleColor" value="#0a2d5c">
-          <select id="seCtaTitleFont"></select>
-        </div>
-      </div>
-      <div class="row"><span>CTA Subtitle</span>
-        <div class="style-pair">
-          <input id="seCtaSub" placeholder="Build a Better Future">
-          <input type="color" id="seCtaSubColor" value="#dc2626">
-          <select id="seCtaSubFont"></select>
-        </div>
-      </div>
-      <div class="row"><span>CTA Text Visibility</span>
-        <label style="display:flex;gap:8px;align-items:center;font-weight:700">
-          <input type="checkbox" id="seCtaShowText" checked> Show CTA Title &amp; Subtitle on Box
-        </label>
-      </div>
-      <div class="row"><span>CTA Box BG</span><input type="color" id="seCtaBg" value="#f5b700"></div>
-      <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
-        <button type="button" class="b del" onclick="deleteCurrentSlide()">Delete This Slide</button>
-        <div style="display:flex;gap:8px">
-          <button type="button" class="b" onclick="closeModal('slideEditorModal')">Cancel</button>
-          <button type="button" class="b ok" onclick="saveSlideEditor()">Apply Slide</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Element Style Editor -->
-  <div class="modal" id="elemStyleModal">
-    <div class="mcard">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong id="esTitle">Edit Element Text, Color &amp; Font</strong>
-        <button type="button" class="b del" onclick="closeModal('elemStyleModal')">✕</button>
-      </div>
-      <div class="row"><span>Text / Label</span><input id="esText" style="padding:8px"></div>
-      <div class="row" id="esUrlRow" style="display:none"><span>Target URL</span><input id="esUrl" placeholder="https://..." style="padding:8px"></div>
-      <div class="row"><span>Text Color</span><input type="color" id="esColor" value="#ffffff"></div>
-      <div class="row" id="esBgRow" style="display:none"><span>Button BG</span><input type="color" id="esBg" value="#ffffff"></div>
-      <div class="row" id="esOverlayRow" style="display:none"><span>Overlay Tint (%)</span><input type="range" id="esOverlay" min="0" max="85" value="65" oninput="esOverlayVal.textContent=this.value+'%'"><small id="esOverlayVal">65%</small></div>
-      <div class="row"><span>Font Style</span><select id="esFont"></select></div>
-      <div style="display:flex;gap:8px;justify-content:space-between">
-        <button type="button" class="b del" onclick="clearElemText()">Hide / Clear</button>
-        <div style="display:flex;gap:8px">
-          <button type="button" class="b" onclick="closeModal('elemStyleModal')">Cancel</button>
-          <button type="button" class="b ok" onclick="saveElemStyle()">Apply</button>
-        </div>
+        <button type="button" class="b" onclick="closeModal('staffLoginModal')">Cancel</button>
+        <button type="button" class="b ok" onclick="verifyStaffLogin()">Login</button>
       </div>
     </div>
   </div>
@@ -361,122 +219,27 @@
   <div class="modal" id="colorModal">
     <div class="mcard">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>Color Picker (Wheel / Hex / Name)</strong>
+        <strong>Color Picker</strong>
         <button type="button" class="b del" onclick="closeModal('colorModal')">✕</button>
       </div>
-      <div class="wheel-wrap">
-        <input type="color" id="colorWheel" class="color-wheel" value="#f8fafc" oninput="syncColorFromWheel()">
-        <div style="flex:1;display:grid;gap:6px">
-          <input type="text" id="colorText" placeholder="#0a2d5c, gold, skyblue" oninput="syncColorFromText()" style="padding:8px;border:1.5px solid var(--navy);border-radius:8px">
-          <small id="colorPreviewTxt">Current: #f8fafc</small>
-        </div>
-      </div>
+      <div class="row"><span>Pick Color</span><input type="color" id="colorWheel" value="#0a2d5c" style="width:72px;height:44px;cursor:pointer" oninput="colorText.value=this.value"></div>
+      <div class="row"><span>Hex / Name</span><input type="text" id="colorText" value="#0a2d5c" style="padding:8px" oninput="syncWheelFromText()"></div>
       <div style="display:flex;gap:8px;justify-content:flex-end">
         <button type="button" class="b" onclick="applyColor('')">Reset</button>
-        <button type="button" class="b ok" onclick="applyColor(colorWheel.value)">Apply</button>
+        <button type="button" class="b ok" onclick="applyColor(colorText.value.trim())">Apply</button>
       </div>
-    </div>
-  </div>
-
-  <div class="modal" id="popupBuilderModal">
-    <div class="mcard wide">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong id="pbTitle">Popup Content Builder</strong>
-        <button type="button" class="b del" onclick="closeModal('popupBuilderModal')">✕</button>
-      </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-        <button type="button" class="b gold" onclick="addPbBlock('text')">+ Text</button>
-        <button type="button" class="b gold" onclick="addPbImg()">+ Image (Full + Adjust)</button>
-        <button type="button" class="b" onclick="addPbBlock('link')">+ Clickable Link</button>
-        <span id="pbSavedBadge" style="font-size:.8rem;font-weight:800;color:#16a34a"></span>
-      </div>
-      <div id="pbList" style="display:grid;gap:10px"></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="b del" onclick="clearPb()">Clear All</button>
-        <button type="button" class="b ok" onclick="savePb()">Save Popup</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="matModal">
-    <div class="mcard wide">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong id="matTitle">Materials</strong>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="b gold staff-only" onclick="addMatBox()">+ Add Box</button>
-          <button type="button" class="b ok staff-only" onclick="saveState()">Save</button>
-          <button type="button" class="b del" onclick="closeModal('matModal')">✕</button>
-        </div>
-      </div>
-      <div class="batch-grid" id="matGrid"></div>
-    </div>
-  </div>
-
-  <div class="modal" id="enrollModal">
-    <div class="mcard wide">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong id="enrollTitle">Course Batches</strong>
-        <div style="display:flex;gap:6px">
-          <button type="button" class="b gold staff-only" onclick="addBatchBox()">+ Add Batch</button>
-          <button type="button" class="b ok staff-only" onclick="saveState()">Save</button>
-          <button type="button" class="b del" onclick="closeModal('enrollModal')">✕</button>
-        </div>
-      </div>
-      <div class="batch-grid" id="enrollGrid"></div>
-    </div>
-  </div>
-
-  <div class="modal" id="contactModal">
-    <div class="mcard">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>Contact Us</strong>
-        <button type="button" class="b del" onclick="closeModal('contactModal')">✕</button>
-      </div>
-      <p style="margin:0">Choose how you want to connect with Yuva Success Academy:</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button type="button" class="btn-enroll" onclick="triggerCall()">Call Now</button>
-        <a id="waModalLink" href="#" target="_blank" rel="noopener" class="btn-enroll" style="background:#16a34a">WhatsApp / Channel</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal" id="viewerModal">
-    <div class="mcard wide">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong id="viewTitle">Details</strong>
-        <button type="button" class="b del" onclick="closeModal('viewerModal')">✕</button>
-      </div>
-      <div id="viewBody" style="display:grid;gap:12px"></div>
     </div>
   </div>
 
   <div class="modal" id="mediaModal">
     <div class="mcard">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong id="mediaTitle">Image Crop &amp; Shape Adjust</strong>
+        <strong id="mediaTitle">Image Upload (Auto Compressed)</strong>
         <button type="button" class="b del" onclick="closeModal('mediaModal')">✕</button>
       </div>
-      <div class="prev" id="mPrev"><span class="prev-hint">Drag image to pan/crop</span></div>
-      <div class="row"><span>Upload Image</span><input type="file" accept="image/*" onchange="onFile(event)"></div>
-      <div class="row"><span>Zoom</span><input type="range" id="mScale" min="0.5" max="2.5" step="0.05" value="1" oninput="syncPrev()"></div>
-      <div class="row"><span>Horizontal</span><input type="range" id="mX" min="-50" max="50" value="0" oninput="syncPrev()"></div>
-      <div class="row"><span>Vertical</span><input type="range" id="mY" min="-50" max="50" value="0" oninput="syncPrev()"></div>
-      <div class="row"><span>Fit Mode</span>
-        <select id="mFit" onchange="syncPrev()">
-          <option value="cover">Full Box Cover (Crop)</option>
-          <option value="contain">Full Image (No Crop)</option>
-        </select>
-      </div>
-      <div class="row" id="mFullCoverRow" style="display:none"><span>Box Coverage</span>
-        <label style="display:flex;gap:8px;align-items:center;font-weight:700">
-          <input type="checkbox" id="mFullCover" checked onchange="syncPrev()"> Cover Entire Yellow CTA Box
-        </label>
-      </div>
-      <div class="row" id="mShowTextRow" style="display:none"><span>CTA Text</span>
-        <label style="display:flex;gap:8px;align-items:center;font-weight:700">
-          <input type="checkbox" id="mShowText" checked onchange="syncPrev()"> Keep "Join Our Academy" Text Visible
-        </label>
-      </div>
+      <div class="prev" id="mPrev"></div>
+      <div class="row"><span>Upload Image</span><input type="file" accept="image/*" onchange="onCompressedFile(event)"></div>
+      <div class="row"><span>Zoom</span><input type="range" id="mScale" min="0.6" max="2" step="0.05" value="1" oninput="syncPrev()"></div>
       <div class="row"><span>Shape</span>
         <select id="mShape" onchange="syncPrev()">
           <option value="card">Rounded Card</option>
@@ -487,25 +250,30 @@
         </select>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end">
-        <button type="button" class="b" onclick="clearImg()">Clear Image</button>
+        <button type="button" class="b" onclick="clearImg()">Clear</button>
         <button type="button" class="b ok" onclick="applyMedia()">Apply</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal" id="enrollModal">
+    <div class="mcard">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong id="enrollTitle">Batches</strong>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="b gold staff-only" onclick="addBatchBox()">+ Add Batch</button>
+          <button type="button" class="b del" onclick="closeModal('enrollModal')">✕</button>
+        </div>
+      </div>
+      <div class="batch-grid" id="enrollGrid"></div>
     </div>
   </div>
 
   <div class="top">
     <div class="wrap">
       <div>Dream Big... Prepare Well... Get Success...</div>
-      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-        <div class="soc-row" id="socialRow"></div>
-        <span style="opacity:.6">|</span>
-        <div class="auth-links">
-          <span id="userBadge" style="color:var(--gold);font-weight:800"></span>
-          <button type="button" onclick="openAuth('login')">Login</button>
-          <span>|</span>
-          <button type="button" onclick="openAuth('register')">Register</button>
-          <button type="button" class="gold-pill" onclick="openPin()">Staff Login</button>
-        </div>
+      <div class="auth-links">
+        <button type="button" class="gold-pill" onclick="openStaffLogin()">Staff Login</button>
       </div>
     </div>
   </div>
@@ -513,7 +281,7 @@
   <header>
     <div class="wrap hdr">
       <div class="brand">
-        <div id="logoSlot" class="logo-hit shape-round" onclick="logoClick()" oncontextmenu="openCtx(event,'logo')"></div>
+        <div id="logoSlot" class="logo-hit shape-round" onclick="isStaff()&&openMedia('logo')" oncontextmenu="openCtx(event,'logo')"></div>
         <div>
           <div class="bname">Yuva <span>Success</span> Academy</div>
           <small style="font-weight:700;color:var(--navy2)">Your Success Our Mission</small>
@@ -526,19 +294,18 @@
   <section class="hero" id="heroBanner" oncontextmenu="openCtx(event,'hero')">
     <button type="button" class="arr l" onclick="cycleSlide(-1)">‹</button>
     <button type="button" class="arr r" onclick="cycleSlide(1)">›</button>
-    <div class="wrap hero-inner" id="heroInner">
-      <div class="hero-copy" id="heroCopyDrag" oncontextmenu="event.stopPropagation();openSlideEditor()">
+    <div class="wrap hero-inner">
+      <div>
         <h1 id="heroTitle"></h1>
         <div class="ribbon" id="heroRibbon"></div>
         <div class="checks" id="heroChecks"></div>
-        <div class="hero-tools" onclick="event.stopPropagation()">
-          <button type="button" class="b gold" onclick="openSlideEditor()">Edit Slide &amp; Fonts</button>
-          <button type="button" class="b gold" onclick="addSlideTheme()">+ New Slide Theme</button>
-          <button type="button" class="b" onclick="openMedia('hero')">Banner BG Image</button>
-          <button type="button" class="b" onclick="openMedia('cta')">CTA Box Image</button>
+        <div class="hero-tools">
+          <button type="button" class="b gold" onclick="editSlideText()">Edit Slide Text</button>
+          <button type="button" class="b" onclick="openMedia('hero')">Banner BG</button>
+          <button type="button" class="b" onclick="openMedia('cta')">CTA Image</button>
         </div>
       </div>
-      <div class="cta-box" id="ctaBox" onclick="ctaClick()" oncontextmenu="event.stopPropagation();openCtx(event,'cta')"></div>
+      <div class="cta-box" id="ctaBox" onclick="isStaff()?openMedia('cta'):coursesSec.scrollIntoView({behavior:'smooth'})" oncontextmenu="event.stopPropagation();openCtx(event,'cta')"></div>
     </div>
     <div class="slide-dots" id="slideDots"></div>
   </section>
@@ -556,8 +323,8 @@
     </aside>
   </div>
 
-  <div class="wrap bot3" id="bot3Grid">
-    <section class="panel" id="featPanel" oncontextmenu="openCtx(event,'featPanel')">
+  <div class="wrap bot3">
+    <section class="panel">
       <div class="phdr"><span>Our Special Features</span></div>
       <ul class="nlist" id="featList"></ul>
     </section>
@@ -565,739 +332,407 @@
     <div class="yt" id="ytBox" oncontextmenu="openCtx(event,'yt')"></div>
   </div>
 
-  <section class="wrap" id="customZone">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-      <strong style="color:var(--navy)">Custom Boxes, Shapes &amp; Banners</strong>
-      <small style="color:#475569">Drag with guide snap • Right-click for image, color, shape</small>
+  <section class="wrap panel" id="successSec">
+    <div class="phdr">
+      <span>🏆 Our Success Students &amp; Reviews</span>
+      <button type="button" class="b gold staff-only" onclick="addSuccessStudent()">+ Add Student</button>
     </div>
-    <div class="custom-grid" id="customGrid"></div>
+    <div class="success-grid" id="successGrid"></div>
   </section>
 
-  <footer id="ftr">
+  <section class="wrap" id="customZone">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong style="color:var(--navy)">Custom Boxes (Drag inside canvas)</strong>
+      <small style="color:#475569">Right-click for image, color, shape, delete</small>
+    </div>
+    <div class="custom-canvas" id="customCanvas"></div>
+  </section>
+
+  <footer>
     <div class="wrap fgrid">
       <div><strong>Yuva <span style="color:var(--gold)">Success</span> Academy</strong><br><small>Your Success Our Mission</small></div>
-      <div><strong>Quick Links</strong><br><small>Home • Courses • Notice • Mock Test</small></div>
-      <div><strong>Contact Us</strong><br><small id="ftrContact">Add Phone | yuvasuccessacademy@gmail.com | West Bengal</small></div>
+      <div><strong>Contact Us</strong><br><small id="ftrContact">yuvasuccessacademy@gmail.com | West Bengal</small></div>
     </div>
     <div class="ftr-bot">
       <div class="wrap">
-        <span>© 2027 Yuva Success Academy. All Rights Reserved.</span>
-        <button type="button" class="b gold" onclick="openPin()">Staff Login</button>
+        <span>© 2027 Yuva Success Academy</span>
+        <button type="button" class="b gold" onclick="openStaffLogin()">Staff Login</button>
       </div>
     </div>
   </footer>
 
   <script>
-    const PIN="2026", KEY="YSA_PORTAL_V13", PREV_KEYS=["YSA_PORTAL_V12","YSA_PORTAL_V11","YSA_PORTAL_V10","YSA_PORTAL_V9","YSA_PORTAL_V8"], AUTH_KEY="YSA_GMAIL_USERS_V1", SNAP_PX=7;
-    const FONTS=[
-      {label:"System Sans",val:'"Segoe UI",system-ui,sans-serif'},
-      {label:"Editorial Serif",val:'Georgia,"Times New Roman",serif'},
-      {label:"Modern Display",val:'"Trebuchet MS","Segoe UI",sans-serif'},
-      {label:"Condensed Bold",val:'Impact,Haettenschweiler,"Arial Narrow",sans-serif'},
-      {label:"Classic Slab",val:'Palatino,"Book Antiqua",serif'},
-      {label:"Monospace",val:'ui-monospace,Consolas,monospace'}
-    ];
-    const SOCIAL_SVG = {
-      YouTube: `<span class="soc-btn" style="background:#ff0000"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff"><path d="M21 7s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C15.4 4.9 12 4.9 12 4.9s-3.4 0-6.2.2c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2.8 8.6 2.8 10.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.2 6 .2 6 .2s3.4 0 6.2-.2c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C23.2 8.6 23 7 23 7zM10 14.5v-5l5 2.5-5 2.5z"/></svg></span>`,
-      Facebook: `<span class="soc-btn" style="background:#1877f2"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.3 1.6-4.3 4.5v3H8v4h2.5V22H14v-8.5z"/></svg></span>`,
-      Telegram: `<span class="soc-btn" style="background:#229ed9"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff"><path d="M20.6 4.2L2.9 11c-1.2.5-1.2 1.1-.2 1.4l4.5 1.4 10.5-6.6c.5-.3.9-.1.6.2l-8.5 7.7-.3 4.6c.5 0 .7-.2 1-.5l2.2-2.1 4.5 3.3c.8.5 1.4.2 1.6-.7l2.9-13.7c.3-1.2-.4-1.7-1.5-1.1z"/></svg></span>`,
-      WhatsApp: `<span class="soc-btn" style="background:#25d366"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.3.8-.3h.6c.2 0 .5 0 .7.5.3.6.9 2.2 1 2.3.1.2.1.4 0 .6-.1.2-.2.3-.4.5l-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1 .3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg></span>`
-    };
-    const SVG_ICONS = {
-      logo: `<svg viewBox="0 0 80 80" width="100%" height="100%"><circle cx="40" cy="40" r="38" fill="#0a2d5c"/><path d="M16 54 Q40 42 64 54 L64 62 Q40 50 16 62 Z" fill="#f5b700"/><polygon points="40,14 46,28 34,28" fill="#f5b700"/><rect x="24" y="30" width="32" height="14" rx="4" fill="#fff"/></svg>`,
-      cta: `<svg viewBox="0 0 180 110" width="100%" height="95"><polygon points="0,110 65,32 115,82 148,48 180,110" fill="#0a2d5c"/><circle cx="132" cy="28" r="16" fill="#fff"/><polygon points="90,14 136,30 90,46 44,30" fill="#0f172a"/><rect x="74" y="42" width="32" height="10" rx="2" fill="#0f172a"/></svg>`,
-      wbpsc: `<svg viewBox="0 0 90 90" width="82" height="82"><circle cx="45" cy="45" r="42" fill="#fff" stroke="#0a2d5c" stroke-width="3"/><rect x="31" y="20" width="28" height="8" rx="3" fill="#b45309"/><rect x="25" y="30" width="40" height="24" rx="5" fill="#d97706"/><circle cx="45" cy="42" r="7" fill="#0a2d5c"/><rect x="20" y="57" width="50" height="9" rx="3" fill="#0a2d5c"/></svg>`,
-      ssc: `<svg viewBox="0 0 90 90" width="82" height="82"><circle cx="45" cy="45" r="42" fill="#fef3c7" stroke="#d97706" stroke-width="4"/><circle cx="45" cy="45" r="26" fill="#0a2d5c"/><text x="45" y="51" text-anchor="middle" fill="#f5b700" font-size="18" font-weight="900">SSC</text></svg>`,
-      rail: `<svg viewBox="0 0 90 90" width="82" height="82"><circle cx="45" cy="45" r="42" fill="#eff6ff" stroke="#dc2626" stroke-width="4"/><circle cx="45" cy="45" r="24" fill="none" stroke="#0a2d5c" stroke-width="5"/><circle cx="45" cy="45" r="8" fill="#dc2626"/></svg>`,
-      psc: `<svg viewBox="0 0 90 90" width="82" height="82"><circle cx="45" cy="45" r="42" fill="#fff" stroke="#16a34a" stroke-width="4"/><text x="45" y="51" text-anchor="middle" fill="#0a2d5c" font-size="18" font-weight="900">PSC</text></svg>`
-    };
-
-    const makeSlide = (bgColor, main, brand, ribbon, checks, ctaTitle, ctaSub, ctaBg="#f5b700") => ({
-      bgImg:"", bgColor,
-      main, mainColor:"#ffffff", mainFont:FONTS[0].val,
-      brand, brandColor:"#f5b700", brandFont:FONTS[0].val,
-      ribbon, ribbonColor:"#0a2d5c", ribbonFont:FONTS[0].val,
-      checks, checksColor:"#ffffff", checksFont:FONTS[0].val,
-      cta:{img:"",scale:1,x:0,y:0,shape:"card",fullCover:true,showText:true,bg:ctaBg,title:ctaTitle,titleColor:"#0a2d5c",titleFont:FONTS[0].val,sub:ctaSub,subColor:"#dc2626",subFont:FONTS[0].val}
-    });
+    const STAFF_ID = "B46729334";
+    const STAFF_PASS = "5550";
+    const KEY = "YSA_PORTAL_V15";
 
     const DEF = {
       maintenanceMode:false,
-      maintenanceMessage:"আমাদের টিম এখন গুরুত্বপূর্ণ আপডেট ও রক্ষণাবেক্ষণের কাজ করছে। যতক্ষণ না কাজ শেষ হচ্ছে, ততক্ষণ কোর্স, ভিডিও বা পোর্টালে অ্যাক্সেস সাময়িকভাবে বন্ধ থাকবে। শীঘ্রই কাজ সম্পূর্ণ হয়ে যাবে—তখন আবার যোগাযোগ করো বা রিফ্রেশ করে দেখো।",
-      socials:[{name:"YouTube",url:"#"},{name:"Facebook",url:"#"},{name:"Telegram",url:"#"},{name:"WhatsApp",url:"#"}],
-      logo:{img:"",scale:1,x:0,y:0,shape:"round",color:""},
+      maintenanceMessage:"আমাদের টিম এখন আপডেটের কাজ করছে। কাজ শেষ হলে অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করো।",
+      contactPhone:"", contactWA:"#", contactText:"yuvasuccessacademy@gmail.com | West Bengal",
+      logo:{img:"",scale:1,shape:"round",color:"#ffffff"},
       slideIdx:0,
       slides:[
-        makeSlide("#072247","Prepare for Government Jobs","Yuva Success Academy","Crack Your Dream Exam!",["WBPSC","SSC","GD","Rail","PSC Clerkship","Other Govt. Exams"],"Join Our Academy","Build a Better Future","#f5b700"),
-        makeSlide("#111827","WBP & KP Special Batch","Yuva Success Academy","Live + Recorded Classes",["WBP Constable","KP SI","Mock Tests","Daily GK"],"Enroll Today","Limited Seats","#eab308"),
-        makeSlide("#064e3b","Daily CBT Mock Test Live","Yuva Success Academy","All India Rank Analysis",["SSC CGL/GD","RRB NTPC","PSC Clerkship","PDF Notes"],"Start Practice","Free Demo Available","#f59e0b")
+        {bgColor:"#072247",bgImg:"",main:"Prepare for Government Jobs",brand:"Yuva Success Academy",ribbon:"Crack Your Dream Exam!",checks:["WBPSC","SSC","GD","Rail","PSC Clerkship","Other Govt. Exams"],cta:{img:"",scale:1,shape:"card",bg:"#f5b700",title:"Join Our Academy",sub:"Build a Better Future",fullCover:true}},
+        {bgColor:"#111827",bgImg:"",main:"WBP & KP Special Batch",brand:"Yuva Success Academy",ribbon:"Live + Recorded Classes",checks:["WBP Constable","KP SI","Mock Tests","Daily GK"],cta:{img:"",scale:1,shape:"card",bg:"#eab308",title:"Enroll Today",sub:"Limited Seats",fullCover:true}}
       ],
-      aboutText:"Yuva Success Academy is a competitive exam preparation portal for WBPSC, SSC, Railway, WBP, and state government examinations.",
-      contactPhone:"",contactWA:"#",
-      nav:[
-        {label:"Home",link:"home",popup:[],materials:[]},
-        {label:"About Us",link:"about",popup:[],materials:[]},
-        {label:"Courses",link:"courses",popup:[],materials:[]},
-        {label:"Free Study Material",link:"materials",popup:[],materials:[]},
-        {label:"Mock Test",link:"mocktest",popup:[],materials:[]},
-        {label:"Contact Us",link:"contact",popup:[],materials:[]}
-      ],
-      strips:[
-        {text:"Live Classes & Recorded Videos",shape:"card",color:"",img:"",popup:[],materials:[]},
-        {text:"Study Material (Free PDF)",shape:"card",color:"",img:"",popup:[],materials:[]},
-        {text:"Mock Test & Quiz",shape:"card",color:"",img:"",popup:[],materials:[]},
-        {text:"Expert Guidance & Strategy",shape:"card",color:"",img:"",popup:[],materials:[]},
-        {text:"Active Community",shape:"card",color:"",img:"",popup:[],materials:[]}
-      ],
+      nav:[{label:"Home",link:"top"},{label:"Courses",link:"coursesSec"},{label:"Success Stories",link:"successSec"},{label:"Notice",link:"noticeSec"}],
+      strips:["Live Classes & Recorded Videos","Study Material (Free PDF)","Mock Test & Quiz","Expert Guidance & Strategy","Active Community"],
       courses:[
-        {key:"wbpsc",title:"WBPSC",sub:"Prelims + Mains",img:"",scale:1,x:0,y:0,shape:"card",logoShape:"round",color:"",popup:[],batches:[]},
-        {key:"ssc",title:"SSC",sub:"Complete Preparation",img:"",scale:1,x:0,y:0,shape:"card",logoShape:"round",color:"",popup:[],batches:[]},
-        {key:"rail",title:"Railway",sub:"NTPC / Group D",img:"",scale:1,x:0,y:0,shape:"card",logoShape:"round",color:"",popup:[],batches:[]},
-        {key:"psc",title:"PSC Clerkship",sub:"Special Batch",img:"",scale:1,x:0,y:0,shape:"card",logoShape:"round",color:"",popup:[],batches:[]}
+        {title:"WBPSC",sub:"Prelims + Mains",img:"",scale:1,shape:"card",color:"",batches:[]},
+        {title:"SSC",sub:"Complete Preparation",img:"",scale:1,shape:"card",color:"",batches:[]},
+        {title:"Railway",sub:"NTPC / Group D",img:"",scale:1,shape:"card",color:"",batches:[]},
+        {title:"PSC Clerkship",sub:"Special Batch",img:"",scale:1,shape:"card",color:"",batches:[]}
       ],
       notices:[
-        {text:"WBP Constable Form Fill Up from 15th January 2027",img:"",top:true,shape:"card",color:"",popup:[]},
-        {text:"PSC Clerkship Exam Date Soon",img:"",top:false,shape:"card",color:"",popup:[]},
-        {text:"Railway NTPC New Vacancy Notification",img:"",top:false,shape:"card",color:"",popup:[]},
-        {text:"SSC GD 2027 Notification Expected Soon",img:"",top:false,shape:"card",color:"",popup:[]},
-        {text:"Study Material Updated",img:"",top:false,shape:"card",color:"",popup:[]}
+        {text:"WBP Constable Form Fill Up Notice",top:true,color:""},
+        {text:"PSC Clerkship Exam Date Soon",top:false,color:""},
+        {text:"Railway NTPC New Vacancy Notification",top:false,color:""}
       ],
       features:[
-        {text:"Expert Faculty & Quality Content",color:"",popup:[]},
-        {text:"Easy Learning with Simple Tricks",color:"",popup:[]},
-        {text:"Regular Mock Test",color:"",popup:[]},
-        {text:"Exam Oriented Study Plan",color:"",popup:[]},
-        {text:"Lifetime Access to Materials",color:"",popup:[]}
+        "Expert Faculty & Quality Content",
+        "Easy Learning with Simple Tricks",
+        "Regular Mock Test",
+        "Exam Oriented Study Plan"
       ],
-      live:{
-        title:"Live Classes",titleColor:"#ffffff",titleFont:FONTS[0].val,
-        text:"Join Our Live Class and Boost Your Preparation!",textColor:"#ffffff",textFont:FONTS[0].val,
-        btnText:"Join Live",btnUrl:"",btnColor:"#0a2d5c",btnBg:"#f5b700",btnFont:FONTS[0].val,
-        img:"",color:"",overlay:65,popup:[]
-      },
-      yt:{
-        title:"Subscribe Our YouTube Channel",titleColor:"#ffffff",titleFont:FONTS[0].val,
-        sub:"Get Free Classes, Tips & Tricks",subColor:"#ffffff",subFont:FONTS[0].val,
-        btnText:"Subscribe Now →",btnColor:"#dc2626",btnBg:"#ffffff",btnFont:FONTS[0].val,
-        url:"#",img:"",color:"",overlay:65,popup:[]
-      },
-      customBoxes:[], freePos:{}, guidesOn:true,
-      contact:"Add Phone | yuvasuccessacademy@gmail.com | West Bengal"
+      live:{title:"Live Classes",text:"Join Our Live Class!",btnText:"Join Live",img:"",color:"#082752",overlay:65},
+      yt:{title:"Subscribe Our YouTube Channel",sub:"Get Free Classes, Tips & Tricks",btnText:"Subscribe Now →",url:"#",img:"",color:"#b91c1c",overlay:65},
+      successStudents:[
+        {name:"অরিজিৎ মণ্ডল",exam:"WBP Constable",rank:"Selected 2026",review:"এখানকার প্র্যাকটিস সেট আর গাইডেন্স আমাকে খুব সাহায্য করেছে।",img:""},
+        {name:"সুমিতা দাস",exam:"SSC MTS",rank:"All India Rank Qualified",review:"সহজ ভাষায় ক্লাস ও নিয়মিত মক টেস্টের জন্যই সাফল্য এসেছে।",img:""}
+      ],
+      customBoxes:[]
     };
 
-    function migrateSlide(s){
-      if(typeof s==="string")return makeSlide("#072247","Prepare for Government Jobs","Yuva Success Academy",s,DEF.slides[0].checks,"Join Our Academy","Build a Better Future");
-      const base=makeSlide("#072247","Prepare for Government Jobs","Yuva Success Academy","Crack Your Dream Exam!",DEF.slides[0].checks,"Join Our Academy","Build a Better Future");
-      return Object.assign(base,s,{cta:Object.assign({},base.cta,(s&&s.cta)||{})});
-    }
+    let state = loadState();
+    let ctxTarget = null, mediaTarget = null, draftImg = "", draftScale = 1, draftShape = "card", enrollIdx = null, toastTimer = null;
+    const ch = ("BroadcastChannel" in window) ? new BroadcastChannel("ysa_maint_sync") : null;
 
-    function loadInitialState(){
-      const raw=localStorage.getItem(KEY) || PREV_KEYS.map(k=>localStorage.getItem(k)).find(Boolean);
-      if(!raw)return JSON.parse(JSON.stringify(DEF));
+    function loadState(){
       try{
-        const p=JSON.parse(raw);
-        const m=Object.assign(JSON.parse(JSON.stringify(DEF)),p);
-        m.live=Object.assign({},DEF.live,p.live||{});
-        m.yt=Object.assign({},DEF.yt,p.yt||{});
-        if(!Array.isArray(p.slides)||!p.slides.length){
-          const legacy=makeSlide("#072247",p.heroTitleMain||DEF.slides[0].main,p.heroBrand||DEF.slides[0].brand,"Crack Your Dream Exam!",p.heroChecks||DEF.slides[0].checks,(p.cta&&p.cta.title)||"Join Our Academy",(p.cta&&p.cta.sub)||"Build a Better Future");
-          legacy.bgImg=p.heroImg||"";
-          if(p.cta&&p.cta.img)legacy.cta.img=p.cta.img;
-          m.slides=[legacy];
-        }else{
-          m.slides=p.slides.map(migrateSlide);
-        }
-        m.slideIdx=Math.min(Math.max(0,m.slideIdx||0),m.slides.length-1);
-        if(Array.isArray(p.features))m.features=p.features.map(f=>typeof f==="string"?{text:f,color:"",popup:[]}:f);
-        if(Array.isArray(p.courses))m.courses=p.courses.map(c=>Object.assign({batches:[],color:"",popup:[]},c));
-        if(Array.isArray(p.nav))m.nav=p.nav.map(n=>Object.assign({materials:[],popup:[]},n));
-        if(Array.isArray(p.strips))m.strips=p.strips.map(s=>Object.assign({materials:[],popup:[],color:"",img:""},s));
-        return m;
-      }catch(e){return JSON.parse(JSON.stringify(DEF));}
+        const raw = localStorage.getItem(KEY);
+        if(!raw) return JSON.parse(JSON.stringify(DEF));
+        return Object.assign(JSON.parse(JSON.stringify(DEF)), JSON.parse(raw));
+      }catch{ return JSON.parse(JSON.stringify(DEF)); }
+    }
+    function isStaff(){ return document.body.classList.contains("staff"); }
+    function notify(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove("show"),2400); }
+    function closeModal(id){ document.getElementById(id).classList.remove("open"); }
+
+    function openStaffLogin(){
+      staffLoginMsg.style.display="none";
+      staffIdInp.value="";
+      staffPassInp.value="";
+      staffLoginModal.classList.add("open");
+      setTimeout(()=>staffIdInp.focus(), 50);
+    }
+    function verifyStaffLogin(){
+      const uid = staffIdInp.value.trim();
+      const pw = staffPassInp.value.trim();
+      if(uid === STAFF_ID && pw === STAFF_PASS){
+        closeModal("staffLoginModal");
+        setStaff(true);
+        notify("Staff Mode Unlocked");
+      }else{
+        staffLoginMsg.style.display="block";
+      }
     }
 
-    let state=loadInitialState();
-    let historyStack=[JSON.stringify(state)], redoStack=[];
-    let ctxTarget=null, mediaTarget=null, draftImg="", draftScale=1, draftX=0, draftY=0, draftShape="card", draftFit="cover", draftFullCover=true, draftShowText=true;
-    let pbRef=null, pbDraft=[], matRef=null, enrollIdx=null, currentUser=sessionStorage.getItem("YSA_USER")||"";
-    let drag=null, rafId=null, swipeStartX=0, toastTimer=null;
-    let panDrag=null;
-
-    function notify(msg){
-      toast.textContent=msg;toast.classList.add("show");
-      clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),2600);
+    function setStaff(on){
+      document.body.classList.toggle("staff",!!on);
+      if(on){ state.maintenanceMode=true; persist(true); }
+      else{ toolDrawer.classList.remove("open"); }
+      ctxMenu.style.display="none"; render();
     }
-
-    function normalizeUrl(u){
-      const s=(u||"").trim();
-      if(!s || s==="#")return "#";
-      if(/^https?:\/\//i.test(s) || /^mailto:/i.test(s) || /^tel:/i.test(s))return s;
-      return "https://"+s;
-    }
-
-    function curSlide(){
-      if(!state.slides.length)state.slides.push(JSON.parse(JSON.stringify(DEF.slides[0])));
-      state.slideIdx=((state.slideIdx%state.slides.length)+state.slides.length)%state.slides.length;
-      return state.slides[state.slideIdx];
-    }
-
-    function populateFontSelects(){
-      const opts=FONTS.map(f=>`<option value='${f.val}'>${f.label}</option>`).join("");
-      ["seMainFont","seBrandFont","seRibbonFont","seChecksFont","seCtaTitleFont","seCtaSubFont","esFont"].forEach(id=>{
-        const el=document.getElementById(id);if(el && !el.options.length)el.innerHTML=opts;
-      });
-    }
-    populateFontSelects();
-
-    function pushHistory(){
-      const snap=JSON.stringify(state);
-      if(historyStack[historyStack.length-1]!==snap){historyStack.push(snap);if(historyStack.length>30)historyStack.shift();redoStack=[];}
-      updateUndoRedo();
-    }
-    function undo(){if(historyStack.length<=1)return;redoStack.push(historyStack.pop());state=JSON.parse(historyStack[historyStack.length-1]);render();notify("Undone");}
-    function redo(){if(!redoStack.length)return;const s=redoStack.pop();historyStack.push(s);state=JSON.parse(s);render();notify("Redone");}
-    function updateUndoRedo(){undoBtn.disabled=historyStack.length<=1;redoBtn.disabled=!redoStack.length;}
-
-    function isStaff(){return document.body.classList.contains("staff");}
-    function persistState(silent=false){
+    function toggleTools(){ toolDrawer.classList.toggle("open"); }
+    function toggleMaintenance(){ state.maintenanceMode=!state.maintenanceMode; persist(true); render(); notify(state.maintenanceMode?"Maint Lock ON":"Maint Lock OFF"); }
+    function persist(silent=false){
       try{
-        localStorage.setItem(KEY,JSON.stringify(state));
-        if(!silent)notify("All changes saved to browser storage!");
+        localStorage.setItem(KEY, JSON.stringify(state));
+        if(ch) ch.postMessage({type:"MAINT", mode:!!state.maintenanceMode, msg:state.maintenanceMessage});
+        if(!silent) notify("Saved successfully!");
         return true;
-      }catch(err){
+      }catch{
         notify("Storage full! Try smaller images.");
         return false;
       }
     }
-    function saveState(){pushHistory();persistState(false);}
-    function saveAndExitStaff(){
-      pushHistory();
-      state.maintenanceMode=false;
-      persistState(true);
-      setStaff(false);
-      notify("Saved & exited Staff Mode. Portal is now open for students!");
-    }
-    function toggleMaintenance(){
-      pushHistory();
-      state.maintenanceMode=!state.maintenanceMode;
-      persistState(true);
-      render();
-      notify(state.maintenanceMode?"Maintenance Lock ON for students":"Maintenance Lock OFF");
-    }
-    function exportState(){
-      const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
-      const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="yuva-portal-state.json";a.click();
-      notify("State exported as JSON");
-    }
-    function importState(){
-      const inp=document.createElement("input");inp.type="file";inp.accept=".json,application/json";
-      inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const p=JSON.parse(r.result);state=Object.assign(JSON.parse(JSON.stringify(DEF)),p);persistState(true);render();notify("JSON imported!");}catch{alert("Invalid JSON file.");}};r.readAsText(f);};
-      inp.click();
-    }
+    function saveState(){ persist(false); }
+    function saveAndExitStaff(){ state.maintenanceMode=false; persist(true); setStaff(false); notify("Saved & exited Staff Mode"); }
 
-    function resetPositions(){pushHistory();state.freePos={};render();notify("Layout positions reset.");}
-    function toggleGuides(){state.guidesOn=!state.guidesOn;applyGuidesUI();}
-    function applyGuidesUI(){document.body.classList.toggle("guides-on",!!state.guidesOn);guideBtn.textContent="Guides: "+(state.guidesOn?"ON":"OFF");}
-    function closeModal(id){document.getElementById(id).classList.remove("open");}
-    function openPin(){pinMsg.style.display="none";pinInp.value="";pinModal.classList.add("open");}
-    function checkPin(){if(pinInp.value.trim()===PIN){closeModal("pinModal");setStaff(true);notify("Staff Mode Enabled");}else{pinMsg.style.display="block";}}
-    function setStaff(on){
-      document.body.classList.toggle("staff",!!on);
-      if(on){
-        state.maintenanceMode=true;
-        persistState(true);
-      }else{
-        toolDrawer.classList.remove("open");
-      }
-      ctxMenu.style.display="none";applyGuidesUI();render();
-    }
-    function toggleTools(){toolDrawer.classList.toggle("open");}
-
-    function cycleSlide(d){
-      if(!state.slides.length)return;
-      heroInner.classList.add("fade");
-      setTimeout(()=>{state.slideIdx=(state.slideIdx+d+state.slides.length)%state.slides.length;renderHero();heroInner.classList.remove("fade");},150);
-    }
-    function goSlide(i){state.slideIdx=i;renderHero();}
-    setInterval(()=>{if(!isStaff() && !state.maintenanceMode && !document.querySelector(".modal.open"))cycleSlide(1);},4500);
-    heroBanner.addEventListener("touchstart",e=>{swipeStartX=e.touches[0].clientX;},{passive:true});
-    heroBanner.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-swipeStartX;if(Math.abs(dx)>45)cycleSlide(dx<0?1:-1);});
-
-    function addSlideTheme(){pushHistory();const s=curSlide();state.slides.push(JSON.parse(JSON.stringify(s)));state.slideIdx=state.slides.length-1;renderHero();openSlideEditor();}
-    function deleteCurrentSlide(){if(state.slides.length<=1){alert("At least one slide is required.");return;}pushHistory();state.slides.splice(state.slideIdx,1);state.slideIdx=0;closeModal("slideEditorModal");renderHero();notify("Slide deleted");}
-    function openSlideEditor(){
-      const s=curSlide();
-      seTitle.textContent=`Hero Slide Theme (${state.slideIdx+1} / ${state.slides.length})`;
-      seBgColor.value=s.bgColor||"#072247";
-      seMain.value=s.main;seMainColor.value=s.mainColor||"#ffffff";seMainFont.value=s.mainFont||FONTS[0].val;
-      seBrand.value=s.brand;seBrandColor.value=s.brandColor||"#f5b700";seBrandFont.value=s.brandFont||FONTS[0].val;
-      seRibbon.value=s.ribbon;seRibbonColor.value=s.ribbonColor||"#0a2d5c";seRibbonFont.value=s.ribbonFont||FONTS[0].val;
-      seChecks.value=(s.checks||[]).join(", ");seChecksColor.value=s.checksColor||"#ffffff";seChecksFont.value=s.checksFont||FONTS[0].val;
-      seCtaTitle.value=s.cta.title;seCtaTitleColor.value=s.cta.titleColor||"#0a2d5c";seCtaTitleFont.value=s.cta.titleFont||FONTS[0].val;
-      seCtaSub.value=s.cta.sub;seCtaSubColor.value=s.cta.subColor||"#dc2626";seCtaSubFont.value=s.cta.subFont||FONTS[0].val;
-      seCtaShowText.checked=s.cta.showText!==false;
-      seCtaBg.value=s.cta.bg||"#f5b700";
-      slideEditorModal.classList.add("open");
-    }
-    function saveSlideEditor(){
-      pushHistory();const s=curSlide();
-      s.bgColor=seBgColor.value.trim()||"#072247";
-      s.main=seMain.value;s.mainColor=seMainColor.value;s.mainFont=seMainFont.value;
-      s.brand=seBrand.value;s.brandColor=seBrandColor.value;s.brandFont=seBrandFont.value;
-      s.ribbon=seRibbon.value;s.ribbonColor=seRibbonColor.value;s.ribbonFont=seRibbonFont.value;
-      s.checks=seChecks.value.split(",").map(x=>x.trim()).filter(Boolean);s.checksColor=seChecksColor.value;s.checksFont=seChecksFont.value;
-      s.cta.title=seCtaTitle.value;s.cta.titleColor=seCtaTitleColor.value;s.cta.titleFont=seCtaTitleFont.value;
-      s.cta.sub=seCtaSub.value;s.cta.subColor=seCtaSubColor.value;s.cta.subFont=seCtaSubFont.value;
-      s.cta.showText=!!seCtaShowText.checked;
-      s.cta.bg=seCtaBg.value;
-      closeModal("slideEditorModal");renderHero();saveState();
-    }
-
-    let esTarget=null;
-    function openElemStyle(e,key){
-      e.stopPropagation();esTarget=key;
-      esUrlRow.style.display="none";esBgRow.style.display="none";esOverlayRow.style.display="none";
-      if(key==="live.title"){esTitle.textContent="Edit Live Title";esText.value=state.live.title;esColor.value=state.live.titleColor||"#ffffff";esFont.value=state.live.titleFont||FONTS[0].val;}
-      else if(key==="live.text"){esTitle.textContent="Edit Live Heading";esText.value=state.live.text;esColor.value=state.live.textColor||"#ffffff";esFont.value=state.live.textFont||FONTS[0].val;}
-      else if(key==="live.btn"){esTitle.textContent="Edit Live Button & Link";esUrlRow.style.display="grid";esBgRow.style.display="grid";esOverlayRow.style.display="grid";esText.value=state.live.btnText||"";esUrl.value=state.live.btnUrl||"";esColor.value=state.live.btnColor||"#0a2d5c";esBg.value=state.live.btnBg||"#f5b700";esOverlay.value=state.live.overlay??65;esOverlayVal.textContent=esOverlay.value+"%";esFont.value=state.live.btnFont||FONTS[0].val;}
-      else if(key==="yt.title"){esTitle.textContent="Edit YouTube Heading";esText.value=state.yt.title;esColor.value=state.yt.titleColor||"#ffffff";esFont.value=state.yt.titleFont||FONTS[0].val;}
-      else if(key==="yt.sub"){esTitle.textContent="Edit YouTube Subtitle";esText.value=state.yt.sub;esColor.value=state.yt.subColor||"#ffffff";esFont.value=state.yt.subFont||FONTS[0].val;}
-      else if(key==="yt.btn"){esTitle.textContent="Edit YouTube Button, URL & Overlay";esUrlRow.style.display="grid";esBgRow.style.display="grid";esOverlayRow.style.display="grid";esText.value=state.yt.btnText||"Subscribe Now →";esUrl.value=state.yt.url||"";esColor.value=state.yt.btnColor||"#dc2626";esBg.value=state.yt.btnBg||"#ffffff";esOverlay.value=state.yt.overlay??65;esOverlayVal.textContent=esOverlay.value+"%";esFont.value=state.yt.btnFont||FONTS[0].val;}
-      elemStyleModal.classList.add("open");
-    }
-    function clearElemText(){esText.value="";saveElemStyle();}
-    function saveElemStyle(){
-      pushHistory();
-      if(esTarget==="live.title"){state.live.title=esText.value;state.live.titleColor=esColor.value;state.live.titleFont=esFont.value;}
-      else if(esTarget==="live.text"){state.live.text=esText.value;state.live.textColor=esColor.value;state.live.textFont=esFont.value;}
-      else if(esTarget==="live.btn"){state.live.btnText=esText.value;state.live.btnUrl=esUrl.value.trim();state.live.btnColor=esColor.value;state.live.btnBg=esBg.value;state.live.overlay=+esOverlay.value;state.live.btnFont=esFont.value;}
-      else if(esTarget==="yt.title"){state.yt.title=esText.value;state.yt.titleColor=esColor.value;state.yt.titleFont=esFont.value;}
-      else if(esTarget==="yt.sub"){state.yt.sub=esText.value;state.yt.subColor=esColor.value;state.yt.subFont=esFont.value;}
-      else if(esTarget==="yt.btn"){state.yt.btnText=esText.value;state.yt.url=esUrl.value.trim()||"#";state.yt.btnColor=esColor.value;state.yt.btnBg=esBg.value;state.yt.overlay=+esOverlay.value;state.yt.btnFont=esFont.value;}
-      closeModal("elemStyleModal");render();notify("Updated!");
-    }
-
-    function ctaClick(){if(isStaff())openMedia("cta");else coursesSec.scrollIntoView({behavior:"smooth"});}
-
-    function openAuth(mode){authTitle.textContent=mode==="register"?"Student Register (Gmail)":"Student Login (Gmail)";authMsg.textContent="";authEmail.value="";authModal.classList.add("open");}
-    function doAuth(mode){
-      const email=authEmail.value.trim().toLowerCase();
-      if(!email.includes("@")){authMsg.textContent="Enter a valid Gmail address.";return;}
-      const users=JSON.parse(localStorage.getItem(AUTH_KEY)||"[]");
-      if(mode==="register"){
-        if(users.includes(email)){authMsg.textContent="This Gmail is already registered. Please Login.";return;}
-        users.push(email);localStorage.setItem(AUTH_KEY,JSON.stringify(users));
-        currentUser=email;sessionStorage.setItem("YSA_USER",email);closeModal("authModal");render();notify("Registered and logged in!");
-      }else{
-        if(!users.includes(email)){authMsg.textContent="Gmail not found. Please Register first.";return;}
-        currentUser=email;sessionStorage.setItem("YSA_USER",email);closeModal("authModal");render();notify("Welcome back!");
-      }
-    }
-
-    function getItemByPath(path){
-      const [k,i]=path.split(":");
-      if(k==="nav")return state.nav[i];if(k==="strip")return state.strips[i];if(k==="course")return state.courses[i];
-      if(k==="notice")return state.notices[i];if(k==="feat")return state.features[i];if(k==="live")return state.live;
-      if(k==="yt")return state.yt;if(k==="custom")return state.customBoxes[i];if(k==="logo")return state.logo;
-      if(k==="cta")return {color:curSlide().cta.bg};if(k==="hero")return {color:curSlide().bgColor};
-      if(k==="featPanel")return {text:"Our Special Features"};
-      return null;
-    }
-
-    function dualBtns(path){
-      const obj=getItemByPath(path), has=obj && Array.isArray(obj.popup) && obj.popup.length>0, canMat=obj && Array.isArray(obj.materials);
-      return `<span class="dual-edit" onpointerdown="event.stopPropagation()" onclick="event.stopPropagation()">
-        <button type="button" class="eb" title="Edit Text" onclick="editLabel('${path}')">✎</button>
-        <button type="button" class="eb ${has?'has':''}" title="Popup Content" onclick="openPopupBuilder('${path}')">⊞</button>
-        <button type="button" class="eb" title="Color Picker" onclick="openColor('${path}')">🎨</button>
-        ${canMat?`<button type="button" class="eb" title="Materials" onclick="openMat('${path}')">📚</button>`:""}
-      </span>`;
-    }
-
-    function editLabel(path){
-      pushHistory();const obj=getItemByPath(path);if(!obj)return;
-      if("label" in obj)obj.label=prompt("Menu label:",obj.label)??obj.label;
-      else if("title" in obj)obj.title=prompt("Title:",obj.title)??obj.title;
-      else if("text" in obj)obj.text=prompt("Text:",obj.text)??obj.text;
-      render();notify("Text updated");
-    }
-
-    function handleNav(e,i){
-      e.preventDefault();const n=state.nav[i];
-      if(n.popup && n.popup.length){openViewer(n.label,n.popup);return;}
-      if(n.link==="home"){window.scrollTo({top:0,behavior:"smooth"});return;}
-      if(n.link==="about"){openViewer("About Yuva Success Academy",[{type:"text",val:state.aboutText}]);return;}
-      if(n.link==="courses"){coursesSec.scrollIntoView({behavior:"smooth"});return;}
-      if(n.link==="materials"){openMat("nav:"+i,"Free Study Material");return;}
-      if(n.link==="mocktest"){openMat("nav:"+i,"Mock Test");return;}
-      if(n.link==="contact"){openContact();return;}
-      const target=document.querySelector(n.link);if(target)target.scrollIntoView({behavior:"smooth"});
-    }
-
-    function openContact(){waModalLink.href=normalizeUrl(state.contactWA||"#");contactModal.classList.add("open");}
-    function triggerCall(){
-      const num=(state.contactPhone||"").replace(/[^\d+]/g,"");
-      if(!num){alert("Set a call number in Staff Mode → Contact / WA first.");return;}
-      if(!/Android|iPhone|iPad/i.test(navigator.userAgent))alert("Desktop calling may not be supported. Number: "+num);
-      window.location.href="tel:"+num;
-    }
-    function editContactSetup(){
-      pushHistory();
-      state.contactPhone=prompt("Call Number (e.g. +919876543210):",state.contactPhone||"")??state.contactPhone;
-      state.contactWA=prompt("WhatsApp / Channel Link:",state.contactWA||"#")??state.contactWA;
-      state.aboutText=prompt("About Us Text:",state.aboutText)??state.aboutText;
-      state.maintenanceMessage=prompt("Maintenance Popup Message:",state.maintenanceMessage)??state.maintenanceMessage;
-      render();saveState();
-    }
-
-    function onItemClick(e,path,fallbackFn){
-      if(isStaff())return;
-      const obj=getItemByPath(path);
-      if(obj && Array.isArray(obj.popup) && obj.popup.length>0){e.preventDefault();e.stopPropagation();openViewer(obj.label||obj.title||obj.text||"Details",obj.popup);return;}
-      if(obj && Array.isArray(obj.materials) && obj.materials.length>0){e.preventDefault();e.stopPropagation();openMat(path);return;}
-      if(fallbackFn)fallbackFn(e);
-    }
-
-    function openViewer(title,blocks){
-      viewTitle.textContent=title;
-      viewBody.innerHTML=blocks.map(b=>{
-        if(b.type==="img"){
-          const sc=b.scale||1, ox=b.x||0, oy=b.y||0, mh=b.maxH||420, fit=b.fit||"contain";
-          return `<div>
-            <div class="view-img-frame" style="max-height:${mh}px">
-              <img src="${b.val}" style="width:100%;height:${fit==='cover'?mh+'px':'auto'};max-height:${mh}px;object-fit:${fit};transform:translate(${ox}%,${oy}%) scale(${sc})">
-            </div>
-            ${b.caption?`<p style="margin:6px 0 0;font-weight:700;color:var(--navy)">${b.caption}</p>`:""}
-          </div>`;
+    if(ch){
+      ch.onmessage = (e)=>{
+        if(e.data && e.data.type==="MAINT" && !isStaff()){
+          state.maintenanceMode=!!e.data.mode;
+          if(e.data.msg) state.maintenanceMessage=e.data.msg;
+          render();
         }
-        if(b.type==="link"){
-          const href=normalizeUrl(b.val);
-          return `<a href="${href}" target="_blank" rel="noopener" class="btn-enroll" style="text-align:center">${b.label||href} →</a>`;
-        }
-        return `<p style="margin:0;line-height:1.65;white-space:pre-line">${b.val}</p>`;
-      }).join("");
-      viewerModal.classList.add("open");
+      };
     }
 
-    function openPopupBuilder(path){
-      const obj=getItemByPath(path);if(!obj)return;
-      pbRef=obj;pbDraft=JSON.parse(JSON.stringify(obj.popup||[]));
-      pbSavedBadge.textContent="";
-      pbTitle.textContent="Popup Content: "+(obj.label||obj.title||obj.text||path);
-      renderPb();popupBuilderModal.classList.add("open");
-    }
-    function renderPb(){
-      pbList.innerHTML=pbDraft.map((b,i)=>{
-        if(b.type==="img"){
-          const sc=b.scale||1, ox=b.x||0, oy=b.y||0, mh=b.maxH||320, fit=b.fit||"contain";
-          return `<div class="blk">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <strong>IMAGE (Full / Adjustable)</strong>
-              <button type="button" class="b del" onclick="pbDraft.splice(${i},1);renderPb()">Delete</button>
-            </div>
-            <div class="pb-img-frame" style="height:180px">
-              <img id="pbPrev_${i}" src="${b.val}" style="width:100%;height:100%;object-fit:${fit};transform:translate(${ox}%,${oy}%) scale(${sc})">
-            </div>
-            <div class="row"><span>Display Mode</span>
-              <select onchange="pbDraft[${i}].fit=this.value;renderPb()">
-                <option value="contain" ${fit==='contain'?'selected':''}>Full Image (No Crop)</option>
-                <option value="cover" ${fit==='cover'?'selected':''}>Crop / Fill Frame</option>
-              </select>
-            </div>
-            <div class="row"><span>Zoom (${sc}x)</span><input type="range" min="0.5" max="2.5" step="0.05" value="${sc}" oninput="pbDraft[${i}].scale=+this.value;syncPbImg(${i})"></div>
-            <div class="row"><span>Left / Right</span><input type="range" min="-45" max="45" value="${ox}" oninput="pbDraft[${i}].x=+this.value;syncPbImg(${i})"></div>
-            <div class="row"><span>Up / Down</span><input type="range" min="-45" max="45" value="${oy}" oninput="pbDraft[${i}].y=+this.value;syncPbImg(${i})"></div>
-            <div class="row"><span>Max Height (${mh}px)</span><input type="range" min="160" max="620" step="10" value="${mh}" oninput="pbDraft[${i}].maxH=+this.value"></div>
-            <input value="${b.caption||''}" placeholder="Optional caption below image..." oninput="pbDraft[${i}].caption=this.value" style="padding:7px">
-          </div>`;
-        }
-        if(b.type==="link"){
-          return `<div class="blk">
-            <div style="display:flex;justify-content:space-between"><strong>CLICKABLE LINK</strong><button type="button" class="b del" onclick="pbDraft.splice(${i},1);renderPb()">Delete</button></div>
-            <input value="${b.label||''}" placeholder="Button text (e.g. Join Live Class)" oninput="pbDraft[${i}].label=this.value" style="padding:7px">
-            <input value="${b.val||''}" placeholder="https://youtube.com/..." oninput="pbDraft[${i}].val=this.value" style="padding:7px">
-          </div>`;
-        }
-        return `<div class="blk">
-          <div style="display:flex;justify-content:space-between"><strong>TEXT</strong><button type="button" class="b del" onclick="pbDraft.splice(${i},1);renderPb()">Delete</button></div>
-          <textarea rows="3" oninput="pbDraft[${i}].val=this.value" style="padding:7px">${b.val||''}</textarea>
-        </div>`;
-      }).join("")||"<small>No popup blocks added yet.</small>";
-    }
-    function syncPbImg(i){
-      const el=document.getElementById("pbPrev_"+i), b=pbDraft[i];
-      if(el&&b)el.style.transform=`translate(${b.x||0}%,${b.y||0}%) scale(${b.scale||1})`;
-    }
-    function addPbBlock(type){pbDraft.push(type==="link"?{type,label:"Open Link",val:"https://"}:{type,val:""});renderPb();}
-    function addPbImg(){const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{pbDraft.push({type:"img",val:r.result,scale:1,x:0,y:0,maxH:420,fit:"contain",caption:""});renderPb();};r.readAsDataURL(f);};inp.click();}
-    function clearPb(){pbDraft=[];renderPb();}
-    function savePb(){
-      pushHistory();
-      pbRef.popup=pbDraft;
-      pbSavedBadge.textContent="✓ Saved!";
-      render();
-      saveState();
-      setTimeout(()=>closeModal("popupBuilderModal"),550);
+    function compressImage(file, maxW=900, quality=0.72, cb){
+      const reader = new FileReader();
+      reader.onload = ()=>{
+        const img = new Image();
+        img.onload = ()=>{
+          const ratio = Math.min(1, maxW / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * ratio));
+          canvas.height = Math.max(1, Math.round(img.height * ratio));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
     }
 
-    function openMat(path,customTitle){
-      const obj=getItemByPath(path);if(!obj)return;
-      if(!Array.isArray(obj.materials))obj.materials=[];
-      matRef=obj;matTitle.textContent=customTitle||obj.label||obj.text||"Materials";
-      renderMat();matModal.classList.add("open");
-    }
-    function addMatBox(){pushHistory();const title=prompt("Material title:","Free PDF Note")||"Material";matRef.materials.push({title,note:"",color:"#f8fafc"});renderMat();}
-    function renderMat(){
-      const list=matRef.materials||[];
-      if(!list.length){matGrid.innerHTML="<p>No materials added yet.</p>";return;}
-      matGrid.innerHTML=list.map((m,i)=>`<div class="batch-box" style="background:${m.color||'#f8fafc'}"><strong>${m.title}</strong><small>${m.note||""}</small><div class="dual-edit" style="display:${isStaff()?'inline-flex':'none'}"><button type="button" class="eb" onclick="matRef.materials[${i}].title=prompt('Title:',matRef.materials[${i}].title)??matRef.materials[${i}].title;renderMat()">✎</button><button type="button" class="eb" onclick="matRef.materials[${i}].color=prompt('Color:',matRef.materials[${i}].color||'#f8fafc')||matRef.materials[${i}].color;renderMat()">🎨</button><button type="button" class="eb" style="background:#dc2626" onclick="matRef.materials.splice(${i},1);renderMat()">×</button></div></div>`).join("");
+    function cycleSlide(d){ state.slideIdx=(state.slideIdx+d+state.slides.length)%state.slides.length; renderHero(); }
+    function editSlideText(){
+      const s = state.slides[state.slideIdx];
+      s.main = prompt("Headline:", s.main) ?? s.main;
+      s.ribbon = prompt("Ribbon:", s.ribbon) ?? s.ribbon;
+      s.cta.title = prompt("CTA Title:", s.cta.title) ?? s.cta.title;
+      s.cta.sub = prompt("CTA Subtitle:", s.cta.sub) ?? s.cta.sub;
+      renderHero(); persist(true);
     }
 
-    function openEnroll(i){
-      enrollIdx=i;const c=state.courses[i];if(!Array.isArray(c.batches))c.batches=[];
-      enrollTitle.textContent=c.title+" Batches";renderEnroll();enrollModal.classList.add("open");
+    document.addEventListener("click", ()=>ctxMenu.style.display="none");
+    function openCtx(e, target){
+      if(!isStaff()) return;
+      e.preventDefault(); e.stopPropagation();
+      ctxTarget = target;
+      ctxMenu.style.left = Math.min(e.clientX, window.innerWidth-220)+"px";
+      ctxMenu.style.top = Math.min(e.clientY, window.innerHeight-260)+"px";
+      ctxMenu.style.display = "block";
     }
-    function addBatchBox(){pushHistory();const title=prompt("Batch name:",state.courses[enrollIdx].title+" Special Batch")||"Batch";state.courses[enrollIdx].batches.push({title,info:"Live + Recorded",color:"#f8fafc"});renderEnroll();}
-    function renderEnroll(){
-      const c=state.courses[enrollIdx], list=c.batches||[];
-      if(!list.length && !isStaff()){enrollGrid.innerHTML="<div style='grid-column:1/-1;padding:18px;text-align:center;font-weight:800;color:var(--navy)'>No batches available right now. New batches will be announced soon.</div>";return;}
-      enrollGrid.innerHTML=list.map((b,bi)=>`<div class="batch-box" style="background:${b.color||'#f8fafc'}"><strong>${b.title}</strong><small>${b.info||""}</small><div class="dual-edit" style="display:${isStaff()?'inline-flex':'none'}"><button type="button" class="eb" onclick="state.courses[${enrollIdx}].batches[${bi}].title=prompt('Batch name:',state.courses[${enrollIdx}].batches[${bi}].title)??state.courses[${enrollIdx}].batches[${bi}].title;renderEnroll()">✎</button><button type="button" class="eb" onclick="state.courses[${enrollIdx}].batches[${bi}].color=prompt('Color:',state.courses[${enrollIdx}].batches[${bi}].color||'#f8fafc')||state.courses[${enrollIdx}].batches[${bi}].color;renderEnroll()">🎨</button><button type="button" class="eb" style="background:#dc2626" onclick="state.courses[${enrollIdx}].batches.splice(${bi},1);renderEnroll()">×</button></div></div>`).join("");
+
+    function ctxAction(act){
+      const t = ctxTarget; ctxMenu.style.display="none"; if(!t) return;
+      if(act==="img"){ openMedia(t); return; }
+      if(act==="color"){ openColor(t); return; }
+      const sh = act.startsWith("shape-") ? act.replace("shape-","") : null;
+      if(t==="hero"){ if(act==="reset"||act==="del") state.slides[state.slideIdx].bgImg=""; }
+      else if(t==="cta"){ const c=state.slides[state.slideIdx].cta; if(sh)c.shape=sh; if(act==="reset"){c.img="";c.shape="card";} }
+      else if(t==="logo"){ if(sh)state.logo.shape=sh; if(act==="reset"){state.logo.img="";state.logo.shape="round";} }
+      else if(t==="live"){ if(act==="reset"||act==="del") state.live.img=""; }
+      else if(t==="yt"){ if(act==="reset"||act==="del") state.yt.img=""; }
+      else if(t.startsWith("course:")){ const c=state.courses[t.split(":")[1]]; if(sh)c.shape=sh; if(act==="reset"){c.img="";c.color="";c.shape="card";} if(act==="del")state.courses.splice(t.split(":")[1],1); }
+      else if(t.startsWith("notice:")){ const i=t.split(":")[1]; if(act==="del")state.notices.splice(i,1); if(act==="reset")state.notices[i].color=""; }
+      else if(t.startsWith("custom:")){ const i=t.split(":")[1]; if(sh)state.customBoxes[i].shape=sh; if(act==="del")state.customBoxes.splice(i,1); if(act==="reset"){state.customBoxes[i].x=0;state.customBoxes[i].y=0;state.customBoxes[i].color="";} }
+      render(); persist(true);
     }
 
     let colorTarget=null;
-    function openColor(path){colorTarget=path;const obj=getItemByPath(path), cur=(obj && obj.color)||"#f8fafc";colorWheel.value=cur.startsWith("#")?cur:"#f8fafc";colorText.value=cur;colorPreviewTxt.textContent="Current: "+cur;colorModal.classList.add("open");}
-    function syncColorFromWheel(){colorText.value=colorWheel.value;colorPreviewTxt.textContent="Current: "+colorWheel.value;}
-    function syncColorFromText(){const v=colorText.value.trim();colorPreviewTxt.textContent="Current: "+v;const test=document.createElement("div");test.style.color=v;if(test.style.color){const s=document.createElement("canvas").getContext("2d");s.fillStyle=v;colorWheel.value=s.fillStyle;}}
+    function openColor(target){
+      colorTarget=target;
+      let cur="#0a2d5c";
+      if(target==="hero") cur=state.slides[state.slideIdx].bgColor||"#072247";
+      else if(target==="cta") cur=state.slides[state.slideIdx].cta.bg||"#f5b700";
+      else if(target==="live") cur=state.live.color||"#082752";
+      else if(target==="yt") cur=state.yt.color||"#b91c1c";
+      else if(target.startsWith("course:")) cur=state.courses[target.split(":")[1]].color||"#f8fafc";
+      else if(target.startsWith("notice:")) cur=state.notices[target.split(":")[1]].color||"#f8fafc";
+      else if(target.startsWith("custom:")) cur=state.customBoxes[target.split(":")[1]].color||"#ffffff";
+      colorWheel.value = cur.startsWith("#") && cur.length===7 ? cur : "#0a2d5c";
+      colorText.value = cur;
+      colorModal.classList.add("open");
+    }
+    function syncWheelFromText(){
+      const v=colorText.value.trim();
+      const d=document.createElement("div"); d.style.color=v;
+      if(d.style.color){ const c=document.createElement("canvas").getContext("2d"); c.fillStyle=v; colorWheel.value=c.fillStyle; }
+    }
     function applyColor(val){
-      pushHistory();
-      if(colorTarget==="hero")curSlide().bgColor=val||"#072247";
-      else if(colorTarget==="cta")curSlide().cta.bg=val||"#f5b700";
-      else{const obj=getItemByPath(colorTarget);if(obj)obj.color=val;}
-      closeModal("colorModal");render();notify("Color applied");
+      const v = val || "";
+      if(colorTarget==="hero") state.slides[state.slideIdx].bgColor = v || "#072247";
+      else if(colorTarget==="cta") state.slides[state.slideIdx].cta.bg = v || "#f5b700";
+      else if(colorTarget==="live") state.live.color = v || "#082752";
+      else if(colorTarget==="yt") state.yt.color = v || "#b91c1c";
+      else if(colorTarget.startsWith("course:")) state.courses[colorTarget.split(":")[1]].color = v;
+      else if(colorTarget.startsWith("notice:")) state.notices[colorTarget.split(":")[1]].color = v;
+      else if(colorTarget.startsWith("custom:")) state.customBoxes[colorTarget.split(":")[1]].color = v;
+      closeModal("colorModal"); render(); persist(true); notify("Color applied");
     }
 
-    function bindSmoothDrag(el,key,swapFn){
-      if(!el)return;
-      el.dataset.drag=key;const pos=state.freePos[key]||{x:0,y:0};el.style.transform=`translate3d(${pos.x}px,${pos.y}px,0)`;
-      el.onpointerdown=(e)=>{if(!isStaff()||e.button!==0||e.target.closest("button,input,textarea,select"))return;e.stopPropagation();el.setPointerCapture(e.pointerId);drag={el,key,swapFn,startX:e.clientX,startY:e.clientY,baseX:pos.x,baseY:pos.y,dx:0,dy:0,moved:false,targetEl:null};el.classList.add("dragging");};
-      el.onpointermove=(e)=>{if(!drag||drag.el!==el)return;const rawDx=e.clientX-drag.startX, rawDy=e.clientY-drag.startY;if(Math.hypot(rawDx,rawDy)>4)drag.moved=true;if(rafId)cancelAnimationFrame(rafId);rafId=requestAnimationFrame(()=>stepDrag(e.clientX,e.clientY,rawDx,rawDy));};
-      el.onpointerup=()=>{if(!drag||drag.el!==el)return;el.classList.remove("dragging");clearGuides();document.querySelectorAll(".swap-target").forEach(n=>n.classList.remove("swap-target"));const d=drag;drag=null;if(!d.moved)return;pushHistory();if(d.targetEl && d.swapFn){d.swapFn(d.key,d.targetEl.dataset.drag);delete state.freePos[d.key];delete state.freePos[d.targetEl.dataset.drag];render();}else{state.freePos[d.key]={x:Math.round(d.baseX+d.dx),y:Math.round(d.baseY+d.dy)};el.style.transform=`translate3d(${state.freePos[d.key].x}px,${state.freePos[d.key].y}px,0)`;}};
+    function openMedia(target){
+      mediaTarget=target; draftScale=1; draftShape="card"; draftImg="";
+      const s=state.slides[state.slideIdx];
+      if(target==="logo"){ draftImg=state.logo.img; draftScale=state.logo.scale||1; draftShape=state.logo.shape||"round"; }
+      else if(target==="hero"){ draftImg=s.bgImg||""; draftShape="square"; }
+      else if(target==="cta"){ draftImg=s.cta.img||""; draftScale=s.cta.scale||1; draftShape=s.cta.shape||"card"; }
+      else if(target==="live"){ draftImg=state.live.img||""; }
+      else if(target==="yt"){ draftImg=state.yt.img||""; }
+      else if(target.startsWith("course:")){ const c=state.courses[target.split(":")[1]]; draftImg=c.img||""; draftScale=c.scale||1; draftShape=c.shape||"card"; }
+      else if(target.startsWith("custom:")){ const b=state.customBoxes[target.split(":")[1]]; draftImg=b.img||""; draftShape=b.shape||"card"; }
+      else if(target.startsWith("student:")){ const st=state.successStudents[target.split(":")[1]]; draftImg=st.img||""; draftShape="round"; }
+      mScale.value=draftScale; mShape.value=draftShape; syncPrev(); mediaModal.classList.add("open");
     }
-    function stepDrag(cx,cy,rawDx,rawDy){
-      if(!drag)return;let dx=rawDx, dy=rawDy;const guides=[];
-      if(state.guidesOn){
-        const elRect=drag.el.getBoundingClientRect(), others=[...document.querySelectorAll("[data-drag]")].filter(o=>o!==drag.el);
-        let bestY=null, bestX=null;
-        for(const o of others){const r=o.getBoundingClientRect();if(Math.abs(r.top-elRect.top)<SNAP_PX && (!bestY || Math.abs(r.top-elRect.top)<bestY.diff))bestY={diff:r.top-elRect.top,y:r.top,label:"TOP ALIGN"};if(Math.abs(r.left-elRect.left)<SNAP_PX && (!bestX || Math.abs(r.left-elRect.left)<bestX.diff))bestX={diff:r.left-elRect.left,x:r.left,label:"LEFT ALIGN"};}
-        if(bestY){dy-=bestY.diff;guides.push(`<div class="g-line-h" style="top:${bestY.y}px"></div><div class="g-tag" style="left:${cx}px;top:${bestY.y}px">${bestY.label}</div>`);}
-        if(bestX){dx-=bestX.diff;guides.push(`<div class="g-line-v" style="left:${bestX.x}px"></div>`);}
-      }
-      drag.dx=dx;drag.dy=dy;drag.el.style.transform=`translate3d(${drag.baseX+dx}px,${drag.baseY+dy}px,0)`;
-      guideLayer.innerHTML=guides.join("");guideLayer.classList.toggle("active",guides.length>0);
-      drag.el.style.pointerEvents="none";const hit=document.elementFromPoint(cx,cy)?.closest("[data-drag]");drag.el.style.pointerEvents="";
-      if(drag.targetEl && drag.targetEl!==hit)drag.targetEl.classList.remove("swap-target");
-      drag.targetEl=(hit && hit!==drag.el && hit.dataset.drag.split(":")[0]===drag.key.split(":")[0])?hit:null;
-      if(drag.targetEl)drag.targetEl.classList.add("swap-target");
+    function onCompressedFile(e){
+      const f=e.target.files[0]; if(!f) return;
+      compressImage(f, 880, 0.72, (dataUrl)=>{ draftImg=dataUrl; syncPrev(); });
     }
-    function clearGuides(){guideLayer.innerHTML="";guideLayer.classList.remove("active");}
-    function swapArrays(arr,a,b){const [,ia]=a.split(":"),[,ib]=b.split(":");if(arr[ia]!==undefined && arr[ib]!==undefined)[arr[ia],arr[ib]]=[arr[ib],arr[ia]];}
-
-    document.addEventListener("click",()=>{ctxMenu.style.display="none";});
-    function openCtx(e,target){if(!isStaff())return;e.preventDefault();e.stopPropagation();ctxTarget=target;ctxMenu.style.left=Math.min(e.clientX,window.innerWidth-230)+"px";ctxMenu.style.top=Math.min(e.clientY,window.innerHeight-280)+"px";ctxMenu.style.display="block";}
-    function logoClick(){if(isStaff())openMedia("logo");}
-    function courseLogoClick(e,i){if(isStaff()){e.stopPropagation();openMedia("course-logo:"+i);}}
-
-    function ctxAction(act){
-      const t=ctxTarget;ctxMenu.style.display="none";if(!t)return;
-      if(act==="img"){openMedia(t);return;}
-      if(act==="color"){openColor(t);return;}
-      pushHistory();const sh=act.startsWith("shape-")?act.replace("shape-",""):null;
-      if(t==="hero"){if(act==="size"||act==="del")curSlide().bgImg="";}
-      else if(t==="cta"){const cta=curSlide().cta;if(sh)cta.shape=sh;if(act==="size"){cta.img="";cta.scale=1;cta.x=0;cta.y=0;cta.shape="card";cta.fullCover=true;cta.showText=true;}}
-      else if(t==="live"){if(act==="size"||act==="del")state.live.img="";}
-      else if(t==="yt"){if(act==="size"||act==="del")state.yt.img="";}
-      else if(t.startsWith("strip:")){const s=state.strips[t.split(":")[1]];if(sh)s.shape=sh;if(act==="size"){s.shape="card";s.img="";}if(act==="del")state.strips.splice(t.split(":")[1],1);}
-      else if(t.startsWith("course:")){const c=state.courses[t.split(":")[1]];if(sh)c.shape=sh;if(act==="size"){c.scale=1;c.x=0;c.y=0;c.shape="card";}if(act==="del")state.courses.splice(t.split(":")[1],1);}
-      else if(t.startsWith("course-logo:")){const c=state.courses[t.split(":")[1]];if(sh)c.logoShape=sh;if(act==="size"){c.scale=1;c.x=0;c.y=0;c.logoShape="round";}}
-      else if(t.startsWith("notice:")){const n=state.notices[t.split(":")[1]];if(sh)n.shape=sh;if(act==="size")n.shape="card";if(act==="del")state.notices.splice(t.split(":")[1],1);}
-      else if(t==="logo"){if(sh)state.logo.shape=sh;if(act==="size"){state.logo.scale=1;state.logo.x=0;state.logo.y=0;state.logo.shape="round";}}
-      else if(t==="featPanel"){if(act==="del")featPanel.style.display="none";if(act==="size")featPanel.style.display="";}
-      else if(t.startsWith("custom:")){const i=t.split(":")[1];if(sh)state.customBoxes[i].shape=sh;if(act==="del")state.customBoxes.splice(i,1);}
-      render();
-    }
-
-    mPrev.onpointerdown=(e)=>{if(!draftImg)return;mPrev.setPointerCapture(e.pointerId);panDrag={startX:e.clientX,startY:e.clientY,baseX:draftX,baseY:draftY};mPrev.classList.add("panning");};
-    mPrev.onpointermove=(e)=>{if(!panDrag)return;const dx=(e.clientX-panDrag.startX)*0.25, dy=(e.clientY-panDrag.startY)*0.25;draftX=Math.max(-50,Math.min(50,Math.round(panDrag.baseX+dx)));draftY=Math.max(-50,Math.min(50,Math.round(panDrag.baseY+dy)));mX.value=draftX;mY.value=draftY;syncPrev();};
-    mPrev.onpointerup=()=>{panDrag=null;mPrev.classList.remove("panning");};
-
-    function openMedia(t){
-      mediaTarget=t;const s=curSlide();draftFit="cover";draftFullCover=s.cta.fullCover!==false;draftShowText=s.cta.showText!==false;
-      mFullCoverRow.style.display=t==="cta"?"grid":"none";
-      mShowTextRow.style.display=t==="cta"?"grid":"none";
-      if(t==="logo"){mediaTitle.textContent="Logo Image & Shape";draftImg=state.logo.img;draftScale=state.logo.scale;draftX=state.logo.x;draftY=state.logo.y;draftShape=state.logo.shape;}
-      else if(t==="hero"){mediaTitle.textContent=`Slide ${state.slideIdx+1} Banner BG Image`;draftImg=s.bgImg||"";draftScale=1;draftX=0;draftY=0;draftShape="square";}
-      else if(t==="cta"){mediaTitle.textContent=`Slide ${state.slideIdx+1} CTA Box Crop`;draftImg=s.cta.img;draftScale=s.cta.scale||1;draftX=s.cta.x||0;draftY=s.cta.y||0;draftShape=s.cta.shape||"card";}
-      else if(t==="live"){mediaTitle.textContent="Live Classes Card Image";draftImg=state.live.img||"";draftScale=1;draftX=0;draftY=0;draftShape="card";}
-      else if(t==="yt"){mediaTitle.textContent="YouTube Card Image";draftImg=state.yt.img||"";draftScale=1;draftX=0;draftY=0;draftShape="card";}
-      else if(t.startsWith("strip:")){const st=state.strips[t.split(":")[1]];mediaTitle.textContent="Feature Strip Card Image";draftImg=st.img||"";draftScale=1;draftX=0;draftY=0;draftShape=st.shape||"card";}
-      else if(t.startsWith("notice:")){const n=state.notices[t.split(":")[1]];mediaTitle.textContent="Notice Image";draftImg=n.img;draftScale=1;draftX=0;draftY=0;draftShape=n.shape||"card";}
-      else if(t.startsWith("custom:")){const b=state.customBoxes[t.split(":")[1]];mediaTitle.textContent="Custom Box Image";draftImg=b.img||"";draftScale=1;draftX=0;draftY=0;draftShape=b.shape||"card";draftFit="contain";}
-      else if(t.startsWith("course:")||t.startsWith("course-logo:")){const c=state.courses[t.split(":")[1]];mediaTitle.textContent=c.title+" Logo Image";draftImg=c.img;draftScale=c.scale;draftX=c.x;draftY=c.y;draftShape=c.logoShape||"round";}
-      mScale.value=draftScale;mX.value=draftX;mY.value=draftY;mShape.value=draftShape;mFit.value=draftFit;
-      mFullCover.checked=draftFullCover;mShowText.checked=draftShowText;
-      syncPrev();mediaModal.classList.add("open");
-    }
-    function onFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{draftImg=r.result;syncPrev();};r.readAsDataURL(f);}
-    function clearImg(){draftImg="";draftScale=1;draftX=0;draftY=0;syncPrev();}
+    function clearImg(){ draftImg=""; syncPrev(); }
     function syncPrev(){
-      draftScale=+mScale.value;draftX=+mX.value;draftY=+mY.value;draftShape=mShape.value;draftFit=mFit.value;
-      draftFullCover=!!mFullCover.checked;draftShowText=!!mShowText.checked;
-      const fallback=mediaTarget==="cta"?SVG_ICONS.cta:SVG_ICONS.logo;
-      const isCtaFull=mediaTarget==="cta" && draftImg && draftFullCover;
-      const textOverlay=(mediaTarget==="cta" && draftShowText)?`<div style="position:relative;z-index:2;color:${isCtaFull?'#fff':'var(--navy)'};font-weight:900;text-align:center;text-shadow:${isCtaFull?'0 2px 8px rgba(0,0,0,.75)':'none'}">${curSlide().cta.title}</div>`:"";
-      mPrev.innerHTML=`
-        <div class="logo-hit shape-${draftShape}" style="width:${isCtaFull?'100%':'155px'};height:${isCtaFull?'100%':'135px'};position:relative;display:grid;place-items:center">
-          ${draftImg?`<img src="${draftImg}" style="position:${isCtaFull?'absolute':'static'};inset:0;width:100%;height:100%;object-fit:${draftFit};transform:translate(${draftX}%,${draftY}%) scale(${draftScale});pointer-events:none">`:fallback}
-          ${textOverlay}
-        </div>
-        <span class="prev-hint">Drag image to pan/crop</span>`;
+      draftScale=+mScale.value; draftShape=mShape.value;
+      mPrev.innerHTML = draftImg
+        ? `<img class="shape-${draftShape}" src="${draftImg}" style="max-width:100%;max-height:170px;transform:scale(${draftScale})">`
+        : `<span style="color:#fff;font-weight:700">No image selected</span>`;
     }
     function applyMedia(){
-      pushHistory();const s=curSlide();
-      if(mediaTarget==="logo"){state.logo.img=draftImg;state.logo.scale=draftScale;state.logo.x=draftX;state.logo.y=draftY;state.logo.shape=draftShape;}
-      else if(mediaTarget==="hero"){s.bgImg=draftImg;}
-      else if(mediaTarget==="cta"){s.cta.img=draftImg;s.cta.scale=draftScale;s.cta.x=draftX;s.cta.y=draftY;s.cta.shape=draftShape;s.cta.fullCover=draftFullCover;s.cta.showText=draftShowText;}
-      else if(mediaTarget==="live"){state.live.img=draftImg;}
-      else if(mediaTarget==="yt"){state.yt.img=draftImg;}
-      else if(mediaTarget.startsWith("strip:")){const st=state.strips[mediaTarget.split(":")[1]];st.img=draftImg;st.shape=draftShape;}
-      else if(mediaTarget.startsWith("notice:")){const n=state.notices[mediaTarget.split(":")[1]];n.img=draftImg;n.shape=draftShape;}
-      else if(mediaTarget.startsWith("custom:")){const b=state.customBoxes[mediaTarget.split(":")[1]];b.img=draftImg;b.shape=draftShape;}
-      else if(mediaTarget.startsWith("course:")||mediaTarget.startsWith("course-logo:")){const c=state.courses[mediaTarget.split(":")[1]];c.img=draftImg;c.scale=draftScale;c.x=draftX;c.y=draftY;c.logoShape=draftShape;}
-      closeModal("mediaModal");render();saveState();
+      const s=state.slides[state.slideIdx];
+      if(mediaTarget==="logo"){ state.logo.img=draftImg; state.logo.scale=draftScale; state.logo.shape=draftShape; }
+      else if(mediaTarget==="hero"){ s.bgImg=draftImg; }
+      else if(mediaTarget==="cta"){ s.cta.img=draftImg; s.cta.scale=draftScale; s.cta.shape=draftShape; }
+      else if(mediaTarget==="live"){ state.live.img=draftImg; }
+      else if(mediaTarget==="yt"){ state.yt.img=draftImg; }
+      else if(mediaTarget.startsWith("course:")){ const c=state.courses[mediaTarget.split(":")[1]]; c.img=draftImg; c.scale=draftScale; c.shape=draftShape; }
+      else if(mediaTarget.startsWith("custom:")){ const b=state.customBoxes[mediaTarget.split(":")[1]]; b.img=draftImg; b.shape=draftShape; }
+      else if(mediaTarget.startsWith("student:")){ state.successStudents[mediaTarget.split(":")[1]].img=draftImg; }
+      closeModal("mediaModal"); render(); persist(true);
     }
 
-    function addNav(){pushHistory();const label=prompt("Menu label:");if(!label)return;const link=prompt("Target (home/about/courses/materials/mocktest/contact):","courses")||"courses";state.nav.push({label,link,popup:[],materials:[]});render();notify("Menu item added");}
-    function addCustomBox(type){pushHistory();const title=prompt("Box title:",type==="banner"?"Announcement Banner":"Custom Box")||"Custom Box";state.customBoxes.push({type,title,img:"",color:"",shape:type==="round"?"round":(type==="star"?"star":(type==="heart"?"heart":"card")),popup:[]});render();notify("Custom box added");}
-    function addCourse(){pushHistory();const title=prompt("Course title:");if(!title)return;const sub=prompt("Subtitle:","Special Batch")||"";state.courses.push({key:"psc",title,sub,img:"",scale:1,x:0,y:0,shape:"card",logoShape:"round",color:"",popup:[],batches:[]});render();notify("Course added");}
-    function addNotice(){pushHistory();const text=prompt("Notice text:");if(!text)return;state.notices.forEach(n=>n.top=false);state.notices.unshift({text,img:"",top:true,shape:"card",color:"",popup:[]});render();notify("Notice added");}
-    function editSocials(){pushHistory();state.socials.forEach(s=>{s.url=prompt(s.name+" URL:",s.url)??s.url;});render();notify("Social links updated");}
-    function editFooter(){pushHistory();state.contact=prompt("Footer contact line:",state.contact)??state.contact;render();notify("Footer updated");}
+    function addCourse(){ const title=prompt("Course name:"); if(!title) return; state.courses.push({title,sub:"Special Batch",img:"",scale:1,shape:"card",color:"",batches:[]}); render(); persist(true); }
+    function addNotice(){ const text=prompt("Notice text:"); if(!text) return; state.notices.forEach(n=>n.top=false); state.notices.unshift({text,top:true,color:""}); render(); persist(true); }
+    function addSuccessStudent(){
+      const name=prompt("Student Name:","রাহুল বিশ্বাস"); if(!name) return;
+      const exam=prompt("Exam / Post:","WBP SI") || "Govt. Exam";
+      const review=prompt("Review:","খুব ভালো গাইডেন্স পেয়েছি।") || "";
+      state.successStudents.unshift({name,exam,rank:"Selected",review,img:""});
+      render(); persist(true);
+    }
+    function addCustomBox(type){
+      const title=prompt("Box label:", type==="banner"?"Announcement Banner":"Custom Box") || "Box";
+      state.customBoxes.push({type,title,img:"",color:"#ffffff",shape:type==="round"?"round":"card",x:0,y:0});
+      render(); persist(true);
+    }
+    function resetCustomPos(){ state.customBoxes.forEach(b=>{b.x=0;b.y=0;}); render(); persist(true); }
+    function editContactSetup(){
+      state.contactPhone = prompt("Phone:", state.contactPhone||"") ?? state.contactPhone;
+      state.contactWA = prompt("WhatsApp Link:", state.contactWA||"#") ?? state.contactWA;
+      state.contactText = prompt("Footer Contact:", state.contactText) ?? state.contactText;
+      state.maintenanceMessage = prompt("Maintenance Popup Text:", state.maintenanceMessage) ?? state.maintenanceMessage;
+      render(); persist(true);
+    }
+    function triggerCall(){
+      const num=(state.contactPhone||"").replace(/[^\d+]/g,"");
+      if(!num){ alert("Staff Mode → Contact / WA-তে ফোন নম্বর সেট করো।"); return; }
+      window.location.href="tel:"+num;
+    }
+    function openEnroll(i){
+      enrollIdx=i; const c=state.courses[i];
+      enrollTitle.textContent=c.title+" Batches";
+      renderEnroll(); enrollModal.classList.add("open");
+    }
+    function addBatchBox(){
+      const title=prompt("Batch name:") || "New Batch";
+      state.courses[enrollIdx].batches.push({title,info:"Live + Recorded"});
+      renderEnroll(); persist(true);
+    }
+    function renderEnroll(){
+      const list=state.courses[enrollIdx].batches||[];
+      enrollGrid.innerHTML = list.length
+        ? list.map(b=>`<div class="batch-box"><strong>${b.title}</strong><small>${b.info||""}</small></div>`).join("")
+        : "<div style='grid-column:1/-1;text-align:center;font-weight:700'>No batches available right now.</div>";
+    }
+
+    function bindCanvasDrag(el, idx){
+      if(!isStaff()) return;
+      let startX=0, startY=0, baseX=state.customBoxes[idx].x||0, baseY=state.customBoxes[idx].y||0, moved=false;
+      el.onpointerdown=(e)=>{
+        if(e.button!==0) return;
+        e.stopPropagation(); moved=false; startX=e.clientX; startY=e.clientY;
+        baseX=state.customBoxes[idx].x||0; baseY=state.customBoxes[idx].y||0;
+        el.setPointerCapture(e.pointerId);
+        const onMove=(ev)=>{
+          const dx=ev.clientX-startX, dy=ev.clientY-startY;
+          if(Math.hypot(dx,dy)>4) moved=true;
+          el.style.transform=`translate(${baseX+dx}px,${baseY+dy}px)`;
+        };
+        const onUp=(ev)=>{
+          el.releasePointerCapture(ev.pointerId);
+          el.removeEventListener("pointermove",onMove);
+          el.removeEventListener("pointerup",onUp);
+          if(moved){
+            state.customBoxes[idx].x = Math.round(baseX+(ev.clientX-startX));
+            state.customBoxes[idx].y = Math.round(baseY+(ev.clientY-startY));
+            persist(true);
+          }
+        };
+        el.addEventListener("pointermove",onMove);
+        el.addEventListener("pointerup",onUp);
+      };
+    }
 
     function renderHero(){
-      const s=curSlide();
-      const baseBg=s.bgColor||"#072247";
-      heroBanner.style.backgroundColor=baseBg;
-      heroBanner.style.backgroundImage=s.bgImg?`linear-gradient(rgba(7,34,71,.58),rgba(7,34,71,.58)),url('${s.bgImg}')`:"";
-
-      heroTitle.style.fontFamily=s.mainFont||FONTS[0].val;
-      heroTitle.style.color=s.mainColor||"#ffffff";
-      heroTitle.innerHTML=`${s.main}<br><span style="color:${s.brandColor||'#f5b700'};font-family:${s.brandFont||FONTS[0].val}">${s.brand}</span>`;
-
-      heroRibbon.textContent=s.ribbon||"";
-      heroRibbon.style.color=s.ribbonColor||"#0a2d5c";
-      heroRibbon.style.fontFamily=s.ribbonFont||FONTS[0].val;
-
-      heroChecks.style.color=s.checksColor||"#ffffff";
-      heroChecks.style.fontFamily=s.checksFont||FONTS[0].val;
+      const s=state.slides[state.slideIdx];
+      heroBanner.style.backgroundColor=s.bgColor||"#072247";
+      heroBanner.style.backgroundImage=s.bgImg?`linear-gradient(rgba(7,34,71,.55),rgba(7,34,71,.55)),url('${s.bgImg}')`:"";
+      heroTitle.innerHTML=`${s.main}<br><span style="color:var(--gold)">${s.brand}</span>`;
+      heroRibbon.textContent=s.ribbon;
       heroChecks.innerHTML=(s.checks||[]).map(x=>`<div>✔ ${x}</div>`).join("");
-
-      const cta=s.cta;
-      const isFull=!!(cta.img && cta.fullCover!==false);
-      ctaBox.className=`cta-box shape-${cta.shape||'card'} ${isFull?'full-cover':''}`;
-      ctaBox.style.background=cta.bg||"var(--gold)";
-      const textHtml=cta.showText!==false?`
-        <div style="font-size:1.25rem;color:${isFull?'#ffffff':(cta.titleColor||'#0a2d5c')};font-family:${cta.titleFont||FONTS[0].val}">${cta.title}</div>
-        <small style="color:${isFull?'#fde047':(cta.subColor||'#dc2626')};font-family:${cta.subFont||FONTS[0].val}">${cta.sub}</small>
-      `:"";
-      ctaBox.innerHTML=`
-        ${isFull?`<img class="cta-bg-img" src="${cta.img}" style="transform:translate(${cta.x||0}%,${cta.y||0}%) scale(${cta.scale||1})">`:""}
-        <div class="cta-content ${isFull && cta.showText!==false?'has-overlay':''}">
-          ${!isFull?(cta.img?`<img src="${cta.img}" style="width:100%;max-height:115px;object-fit:contain;border-radius:8px;transform:translate(${cta.x||0}%,${cta.y||0}%) scale(${cta.scale||1})">`:SVG_ICONS.cta):""}
-          ${textHtml}
-        </div>`;
-
-      slideDots.innerHTML=state.slides.map((_,i)=>`<button type="button" class="sdot ${i===state.slideIdx?'on':''}" onclick="goSlide(${i})" aria-label="Slide ${i+1}"></button>`).join("");
-
-      bindSmoothDrag(heroCopyDrag,"heroCopy:0");
-      bindSmoothDrag(ctaBox,"heroCta:0");
+      ctaBox.className=`cta-box shape-${s.cta.shape||'card'} ${s.cta.img?'full-cover':''}`;
+      ctaBox.style.background=s.cta.bg||"var(--gold)";
+      ctaBox.innerHTML=`${s.cta.img?`<img class="cta-bg-img" src="${s.cta.img}" style="transform:scale(${s.cta.scale||1})">`:""}<div class="cta-content ${s.cta.img?'has-overlay':''}"><div style="font-size:1.25rem">${s.cta.title}</div><small>${s.cta.sub}</small></div>`;
+      slideDots.innerHTML=state.slides.map((_,i)=>`<button type="button" class="sdot ${i===state.slideIdx?'on':''}" onclick="state.slideIdx=${i};renderHero()"></button>`).join("");
     }
 
     function render(){
       document.body.classList.toggle("maint-locked",!!state.maintenanceMode);
       maintBtn.textContent="Maint Lock: "+(state.maintenanceMode?"ON":"OFF");
-      maintBtn.classList.toggle("active-toggle",!!state.maintenanceMode);
-      maintMessage.textContent=state.maintenanceMessage||DEF.maintenanceMessage;
-
-      applyGuidesUI();updateUndoRedo();
-      fabWaLink.href=normalizeUrl(state.contactWA||"#");
+      maintMessage.textContent=state.maintenanceMessage;
+      fabWaLink.href=state.contactWA||"#";
       document.querySelectorAll(".staff-only").forEach(el=>el.style.display=isStaff()?"inline-block":"none");
       document.body.classList.toggle("has-custom",state.customBoxes.length>0);
-      userBadge.textContent=currentUser?("Hi, "+currentUser.split("@")[0]):"";
-      socialRow.innerHTML=state.socials.map(s=>`<a href="${normalizeUrl(s.url||'#')}" target="_blank" rel="noopener" title="${s.name}">${SOCIAL_SVG[s.name]||s.name}</a>`).join("");
 
-      logoSlot.className="logo-hit shape-"+state.logo.shape;
+      logoSlot.className=`logo-hit shape-${state.logo.shape||'round'}`;
       logoSlot.style.background=state.logo.color||"#fff";
-      logoSlot.innerHTML=state.logo.img?`<img src="${state.logo.img}" style="width:100%;height:100%;object-fit:cover;transform:translate(${state.logo.x}%,${state.logo.y}%) scale(${state.logo.scale})">`:SVG_ICONS.logo;
+      logoSlot.innerHTML=state.logo.img?`<img src="${state.logo.img}" style="width:100%;height:100%;object-fit:cover;transform:scale(${state.logo.scale||1})">`:`<strong style="color:var(--navy)">YSA</strong>`;
 
-      navRow.innerHTML=state.nav.map((n,i)=>`<span class="nav-item" id="nav-${i}"><a href="#" class="${i===0?'on':''}" onclick="handleNav(event,${i})">${n.label}</a>${dualBtns("nav:"+i)}</span>`).join("");
-      state.nav.forEach((_,i)=>bindSmoothDrag(document.getElementById("nav-"+i),"nav:"+i,(a,b)=>swapArrays(state.nav,a,b)));
-
+      navRow.innerHTML=state.nav.map((n,i)=>`<span class="nav-item"><a href="#${n.link}" class="${i===0?'on':''}">${n.label}</a></span>`).join("");
       renderHero();
 
-      const icos=["▶","📄","📋","🏆","👥"];
-      stripGrid.innerHTML=state.strips.map((s,i)=>{
-        const bgStyle=s.img?`background-image:linear-gradient(rgba(255,255,255,.84),rgba(255,255,255,.84)),url('${s.img}');`:(s.color?`background:${s.color};`:"");
-        return `<div class="sitem shape-${s.shape}" id="strip-${i}" style="${bgStyle}" onclick="onItemClick(event,'strip:${i}')" oncontextmenu="openCtx(event,'strip:${i}')"><span style="font-size:1.2rem">${icos[i%icos.length]}</span><span style="flex:1">${s.text}</span>${dualBtns("strip:"+i)}</div>`;
-      }).join("");
-      state.strips.forEach((_,i)=>bindSmoothDrag(document.getElementById("strip-"+i),"strip:"+i,(a,b)=>swapArrays(state.strips,a,b)));
+      stripGrid.innerHTML=state.strips.map(t=>`<div class="sitem"><span>★</span><span>${t}</span></div>`).join("");
 
-      coursesGrid.innerHTML=state.courses.map((c,i)=>{
-        const art=c.img?`<img src="${c.img}" style="width:100%;height:100%;object-fit:cover;transform:translate(${c.x}%,${c.y}%) scale(${c.scale})">`:(SVG_ICONS[c.key]||SVG_ICONS.psc);
-        return `<div class="ccard shape-${c.shape}" id="course-${i}" style="${c.color?`background:${c.color}`:''}" onclick="onItemClick(event,'course:${i}')" oncontextmenu="openCtx(event,'course:${i}')"><div class="logo-hit shape-${c.logoShape}" onclick="courseLogoClick(event,${i})" oncontextmenu="openCtx(event,'course-logo:${i}')">${art}</div><strong>${c.title}</strong><small>${c.sub}</small><button type="button" class="btn-enroll" onclick="event.stopPropagation();openEnroll(${i})">Enroll Now →</button>${dualBtns("course:"+i)}</div>`;
-      }).join("");
-      state.courses.forEach((_,i)=>bindSmoothDrag(document.getElementById("course-"+i),"course:"+i,(a,b)=>swapArrays(state.courses,a,b)));
+      coursesGrid.innerHTML=state.courses.map((c,i)=>`
+        <div class="ccard shape-${c.shape||'card'}" style="${c.color?`background:${c.color}`:''}" oncontextmenu="openCtx(event,'course:${i}')">
+          <div class="logo-hit shape-round" onclick="isStaff()&&openMedia('course:${i}')">${c.img?`<img src="${c.img}" style="width:100%;height:100%;object-fit:cover">`:`<strong>${c.title}</strong>`}</div>
+          <strong>${c.title}</strong><small>${c.sub}</small>
+          <button type="button" class="btn-enroll" onclick="openEnroll(${i})">Enroll Now →</button>
+        </div>`).join("");
 
-      noticeList.innerHTML=state.notices.map((n,i)=>`<li class="shape-${n.shape} ${n.top?'top-notice':''}" id="notice-${i}" style="${n.color?`background:${n.color}`:''}" onclick="onItemClick(event,'notice:${i}')" oncontextmenu="openCtx(event,'notice:${i}')"><div class="n-top"><span class="badge">${n.top?'LATEST':'NEW'}</span><span style="flex:1">${n.text}</span>${dualBtns("notice:"+i)}</div>${n.img?`<img class="n-thumb" src="${n.img}" alt="">`:""}</li>`).join("");
-      state.notices.forEach((_,i)=>bindSmoothDrag(document.getElementById("notice-"+i),"notice:"+i,(a,b)=>swapArrays(state.notices,a,b)));
+      noticeList.innerHTML=state.notices.map((n,i)=>`<li class="${n.top?'top-notice':''}" style="${n.color?`background:${n.color}`:''}" oncontextmenu="openCtx(event,'notice:${i}')"><div class="n-top"><span class="badge">${n.top?'LATEST':'NEW'}</span><span>${n.text}</span></div></li>`).join("");
+      featList.innerHTML=state.features.map(f=>`<li style="min-height:auto;padding:8px">✔ ${f}</li>`).join("");
 
-      featList.innerHTML=state.features.map((f,i)=>`<li style="min-height:auto;padding:8px;${f.color?`background:${f.color}`:''}" id="feat-${i}" onclick="onItemClick(event,'feat:${i}')"><div class="n-top">✔ <span style="flex:1">${f.text}</span>${dualBtns("feat:"+i)}</div></li>`).join("");
-      state.features.forEach((_,i)=>bindSmoothDrag(document.getElementById("feat-"+i),"feat:"+i,(a,b)=>swapArrays(state.features,a,b)));
+      liveBox.style.backgroundColor=state.live.color||"#082752";
+      liveBox.style.backgroundImage=state.live.img?`linear-gradient(rgba(8,39,82,.65),rgba(20,77,148,.65)),url('${state.live.img}')`:"";
+      liveBox.innerHTML=`<strong>${state.live.title}</strong><div style="font-size:1.2rem;font-weight:900">${state.live.text}</div><button type="button" class="btn-enroll" style="background:var(--gold);color:var(--navy);width:max-content">${state.live.btnText}</button>`;
 
-      const liveOv=((state.live.overlay??65)/100).toFixed(2);
-      liveBox.style.backgroundColor=state.live.color||"";
-      liveBox.style.backgroundImage=state.live.img?`linear-gradient(rgba(8,39,82,${liveOv}),rgba(20,77,148,${liveOv})),url('${state.live.img}')`:"";
-      liveBox.innerHTML=`
-        <div class="el-chip" id="liveTitleEl"><strong style="color:${state.live.titleColor||'#fff'};font-family:${state.live.titleFont||FONTS[0].val}">${state.live.title}</strong><span class="dual-edit"><button type="button" class="eb" onclick="openElemStyle(event,'live.title')">✎</button></span></div>
-        <div class="el-chip" id="liveTextEl"><div style="font-size:1.25rem;font-weight:900;color:${state.live.textColor||'#fff'};font-family:${state.live.textFont||FONTS[0].val}">${state.live.text}</div><span class="dual-edit"><button type="button" class="eb" onclick="openElemStyle(event,'live.text')">✎</button></span></div>
-        <div class="el-chip" id="liveBtnEl">${state.live.btnText?`<a href="${normalizeUrl(state.live.btnUrl||'#')}" ${state.live.btnUrl?'target="_blank" rel="noopener"':''} onclick="if(!state.live.btnUrl)event.preventDefault();event.stopPropagation()" class="btn-enroll" style="background:${state.live.btnBg||'#f5b700'};color:${state.live.btnColor||'#0a2d5c'};font-family:${state.live.btnFont||FONTS[0].val}">${state.live.btnText}</a>`:""}<span class="dual-edit"><button type="button" class="eb" onclick="openElemStyle(event,'live.btn')">✎</button></span></div>
-        <div>${dualBtns("live:0")}</div>`;
-      liveBox.onclick=(e)=>onItemClick(e,"live:0");
-      bindSmoothDrag(liveBox,"live:0");
-      bindSmoothDrag(document.getElementById("liveTitleEl"),"liveTitle:0");
-      bindSmoothDrag(document.getElementById("liveTextEl"),"liveText:0");
-      bindSmoothDrag(document.getElementById("liveBtnEl"),"liveBtn:0");
+      ytBox.style.backgroundColor=state.yt.color||"#b91c1c";
+      ytBox.style.backgroundImage=state.yt.img?`linear-gradient(rgba(185,28,28,.65),rgba(185,28,28,.65)),url('${state.yt.img}')`:"";
+      ytBox.innerHTML=`<strong>${state.yt.title}</strong><small>${state.yt.sub}</small><a href="${state.yt.url||'#'}" target="_blank" rel="noopener">${state.yt.btnText}</a>`;
 
-      const ytOv=((state.yt.overlay??65)/100).toFixed(2);
-      ytBox.style.backgroundColor=state.yt.color||"";
-      ytBox.style.backgroundImage=state.yt.img?`linear-gradient(rgba(185,28,28,${ytOv}),rgba(185,28,28,${ytOv})),url('${state.yt.img}')`:"";
-      ytBox.innerHTML=`
-        <div class="el-chip" id="ytTitleEl"><strong style="font-size:1.2rem;color:${state.yt.titleColor||'#fff'};font-family:${state.yt.titleFont||FONTS[0].val}">${state.yt.title}</strong><span class="dual-edit"><button type="button" class="eb" onclick="openElemStyle(event,'yt.title')">✎</button></span></div>
-        <div class="el-chip" id="ytSubEl"><div style="font-size:.9rem;color:${state.yt.subColor||'#fff'};font-family:${state.yt.subFont||FONTS[0].val}">${state.yt.sub}</div><span class="dual-edit"><button type="button" class="eb" onclick="openElemStyle(event,'yt.sub')">✎</button></span></div>
-        <div class="el-chip" id="ytBtnEl">${state.yt.btnText?`<a href="${normalizeUrl(state.yt.url||'#')}" target="_blank" rel="noopener" onclick="event.stopPropagation()" style="background:${state.yt.btnBg||'#fff'};color:${state.yt.btnColor||'#dc2626'};font-family:${state.yt.btnFont||FONTS[0].val}">${state.yt.btnText}</a>`:""}<span class="dual-edit"><button type="button" class="eb" onclick="openElemStyle(event,'yt.btn')">✎</button></span></div>
-        <div>${dualBtns("yt:0")}</div>`;
-      ytBox.onclick=(e)=>onItemClick(e,"yt:0");
-      bindSmoothDrag(ytBox,"yt:0");
-      bindSmoothDrag(document.getElementById("ytTitleEl"),"ytTitle:0");
-      bindSmoothDrag(document.getElementById("ytSubEl"),"ytSub:0");
-      bindSmoothDrag(document.getElementById("ytBtnEl"),"ytBtn:0");
+      successGrid.innerHTML=state.successStudents.map((st,i)=>`
+        <div class="scard">
+          <div class="scard-top">
+            <img class="savatar" src="${st.img||'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22><rect width=%2264%22 height=%2264%22 fill=%22%230a2d5c%22/><text x=%2232%22 y=%2240%22 fill=%22%23f5b700%22 font-size=%2222%22 text-anchor=%22middle%22>★</text></svg>'}" onclick="isStaff()&&openMedia('student:${i}')" style="cursor:${isStaff()?'pointer':'default'}">
+            <div><strong>${st.name}</strong><br><small>${st.exam}</small><br><span class="srank">${st.rank}</span></div>
+          </div>
+          <small style="color:#334155;line-height:1.5">${st.review}</small>
+          <div class="dual-edit" style="display:${isStaff()?'flex':'none'};gap:6px">
+            <button type="button" class="eb" onclick="state.successStudents[${i}].name=prompt('Name:',state.successStudents[${i}].name)??state.successStudents[${i}].name;state.successStudents[${i}].review=prompt('Review:',state.successStudents[${i}].review)??state.successStudents[${i}].review;render();persist(true)">✎ Edit</button>
+            <button type="button" class="eb" style="background:#dc2626" onclick="state.successStudents.splice(${i},1);render();persist(true)">Delete</button>
+          </div>
+        </div>`).join("");
 
-      customGrid.innerHTML=state.customBoxes.map((b,i)=>{
-        const cls=`cbox ${b.type==="round"?"round-box":""} ${b.type==="banner"?"banner-box":""} shape-${b.shape||"card"}`;
-        return `<div class="${cls}" id="custom-${i}" style="${b.color?`background:${b.color}`:''}" onclick="onItemClick(event,'custom:${i}',()=>isStaff()&&openMedia('custom:${i}'))" oncontextmenu="openCtx(event,'custom:${i}')">${b.img?`<img src="${b.img}" alt="">`:""}<strong>${b.title}</strong>${dualBtns("custom:"+i)}</div>`;
-      }).join("");
-      state.customBoxes.forEach((_,i)=>bindSmoothDrag(document.getElementById("custom-"+i),"custom:"+i,(a,b)=>swapArrays(state.customBoxes,a,b)));
+      customCanvas.innerHTML=state.customBoxes.map((b,i)=>`
+        <div class="cbox ${b.type==='round'?'round-box':''} ${b.type==='banner'?'banner-box':''} shape-${b.shape||'card'}" id="cbox-${i}" style="background:${b.color||'#fff'};transform:translate(${b.x||0}px,${b.y||0}px)" oncontextmenu="openCtx(event,'custom:${i}')">
+          ${b.img?`<img src="${b.img}" alt="">`:""}<strong>${b.title}</strong>
+        </div>`).join("");
+      state.customBoxes.forEach((_,i)=>bindCanvasDrag(document.getElementById("cbox-"+i),i));
 
-      ftrContact.textContent=state.contact+(state.contactPhone?` | Tel: ${state.contactPhone}`:"");
+      ftrContact.textContent=state.contactText+(state.contactPhone?` | Tel: ${state.contactPhone}`:"");
     }
     render();
   </script>
